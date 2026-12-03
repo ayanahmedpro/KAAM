@@ -11,7 +11,7 @@ In Pakistan, skilled workers often gather at a known spot each morning and wait 
 1. A customer posts a job with the task details and the price they are offering.
 2. Nearby workers get a notification and send an offer.
 3. The customer compares offers and worker ratings, then accepts one.
-4. A 4-digit arrival PIN is generated. The worker enters it at the door to start the job.
+4. A 4-digit arrival PIN is generated. The worker matches it at the door to start the job.
 5. The worker uploads an after photo. The customer confirms and pays.
 
 ## Features
