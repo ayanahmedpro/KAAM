@@ -192,7 +192,17 @@ async function executeKaamAiFetch(params: {
   try {
     const contentType = res.headers.get('content-type') || '';
     if (!contentType.includes('text/event-stream') || !res.body) {
-      const json = (await res.json()) as KaamAiChatApiResponse;
+      const text = await res.text();
+      let json: KaamAiChatApiResponse;
+      try {
+        json = JSON.parse(text) as KaamAiChatApiResponse;
+      } catch {
+        throw new Error(
+          text.trim().startsWith('<')
+            ? 'Kaam AI upstream service is starting up. Please tap Retry.'
+            : text.slice(0, 180) || 'Kaam AI service response error.'
+        );
+      }
       if (!res.ok || !json.ok) {
         const msg = json.error || 'Kaam AI could not process your request right now.';
         const err = new Error(msg) as Error & { status?: number };

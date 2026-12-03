@@ -358,7 +358,13 @@ export function InboxPanel({
         body: JSON.stringify({ audioDataUrl: voiceDataUrl }),
       });
       if (!response.ok) return '';
-      const json = (await response.json()) as { ok?: boolean; transcript?: string };
+      const text = await response.text();
+      let json: { ok?: boolean; transcript?: string };
+      try {
+        json = JSON.parse(text) as typeof json;
+      } catch {
+        return '';
+      }
       return json.ok && typeof json.transcript === 'string' ? json.transcript.trim() : '';
     } catch {
       return '';

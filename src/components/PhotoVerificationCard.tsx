@@ -57,12 +57,18 @@ export function PhotoVerificationCard({
           afterPhotos: effectiveAfterPhotos.slice(0, 2),
         }),
       });
-      const json = (await response.json()) as {
+      const text = await response.text();
+      let json: {
         ok?: boolean;
         verdict?: string;
         summary?: string;
         error?: string;
       };
+      try {
+        json = JSON.parse(text) as typeof json;
+      } catch {
+        throw new Error(text.trim().startsWith('<') ? 'Service is starting up. Please tap Retry.' : text.slice(0, 180) || 'Could not verify photos.');
+      }
       if (!response.ok || !json.ok) {
         throw new Error(json.error || 'Could not verify Before & After photos right now.');
       }
