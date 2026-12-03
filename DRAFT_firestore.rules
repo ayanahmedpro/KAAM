@@ -1,0 +1,1951 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() && request.auth.token.email == 'ayanahmadpro75@gmail.com';
+    }
+
+    function isStaff() {
+      return isBootstrappedAdmin()
+        || (
+          isVerified()
+          && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+          && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true
+        );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTrade(trade) {
+      return trade in [
+        'plumber',
+        'carpenter',
+        'cleaner',
+        'ironer',
+        'electrician',
+        'painter',
+        'ac_repair',
+        'handyman',
+        'other'
+      ];
+    }
+
+    function isValidAdmin(data) {
+      return data.keys().hasAll([
+          'uid',
+          'email',
+          'displayName',
+          'role',
+          'active',
+          'addedBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'email',
+          'displayName',
+          'role',
+          'active',
+          'addedBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 120
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.role in ['admin', 'moderator']
+        && data.active is bool
+        && data.addedBy is string && data.addedBy.size() >= 1 && data.addedBy.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTrustedContact(item) {
+      return item is map
+        && item.keys().hasAll(['id', 'name', 'phone', 'relation'])
+        && item.keys().hasOnly(['id', 'name', 'phone', 'relation'])
+        && isValidId(item.id)
+        && item.name is string && item.name.size() >= 2 && item.name.size() <= 60
+        && item.phone is string && item.phone.size() >= 5 && item.phone.size() <= 30
+        && item.relation is string && item.relation.size() <= 40;
+    }
+
+    function isValidTrustedContactsList(list) {
+      return list is list
+        && list.size() <= 5
+        && (list.size() < 1 || isValidTrustedContact(list[0]))
+        && (list.size() < 2 || isValidTrustedContact(list[1]))
+        && (list.size() < 3 || isValidTrustedContact(list[2]))
+        && (list.size() < 4 || isValidTrustedContact(list[3]))
+        && (list.size() < 5 || isValidTrustedContact(list[4]));
+    }
+
+    function isValidSavedPlace(item) {
+      return item is map
+        && item.keys().hasAll(['id', 'label', 'city', 'area', 'address'])
+        && item.keys().hasOnly(['id', 'label', 'city', 'area', 'address', 'lat', 'lng'])
+        && isValidId(item.id)
+        && item.label is string && item.label.size() >= 1 && item.label.size() <= 40
+        && item.city is string && item.city.size() >= 2 && item.city.size() <= 60
+        && item.area is string && item.area.size() >= 2 && item.area.size() <= 100
+        && item.address is string && item.address.size() <= 200
+        && (!('lat' in item) || (item.lat is number && item.lat >= -90 && item.lat <= 90))
+        && (!('lng' in item) || (item.lng is number && item.lng >= -180 && item.lng <= 180));
+    }
+
+    function isValidSavedPlacesList(list) {
+      return list is list
+        && list.size() <= 6
+        && (list.size() < 1 || isValidSavedPlace(list[0]))
+        && (list.size() < 2 || isValidSavedPlace(list[1]))
+        && (list.size() < 3 || isValidSavedPlace(list[2]))
+        && (list.size() < 4 || isValidSavedPlace(list[3]))
+        && (list.size() < 5 || isValidSavedPlace(list[4]))
+        && (list.size() < 6 || isValidSavedPlace(list[5]));
+    }
+
+    function isValidUser(data) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'email',
+          'phone',
+          'defaultArea',
+          'address',
+          'accountType',
+          'acceptedTermsAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'email',
+          'phone',
+          'defaultArea',
+          'address',
+          'accountType',
+          'cnicSubmitted',
+          'verificationStatus',
+          'verificationNotes',
+          'verifiedBy',
+          'verifiedAt',
+          'favoriteWorkerIds',
+          'trustedContacts',
+          'savedPlaces',
+          'referralCode',
+          'referredByCode',
+          'referralCreditPkr',
+          'referralCount',
+          'acceptedTermsAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 120
+        && data.phone is string && data.phone.size() <= 30
+        && data.defaultArea is string && data.defaultArea.size() <= 100
+        && data.address is string && data.address.size() <= 200
+        && data.accountType in ['customer', 'worker', 'both']
+        && (!('cnicSubmitted' in data) || data.cnicSubmitted is bool)
+        && (!('verificationStatus' in data) || data.verificationStatus in ['pending', 'approved', 'rejected'])
+        && (!('verificationNotes' in data) || (data.verificationNotes is string && data.verificationNotes.size() <= 300))
+        && (!('verifiedBy' in data) || (data.verifiedBy is string && data.verifiedBy.size() <= 120))
+        && (!('verifiedAt' in data) || data.verifiedAt is timestamp)
+        && (!('favoriteWorkerIds' in data) || (data.favoriteWorkerIds is list && data.favoriteWorkerIds.size() <= 50))
+        && (!('trustedContacts' in data) || isValidTrustedContactsList(data.trustedContacts))
+        && (!('savedPlaces' in data) || isValidSavedPlacesList(data.savedPlaces))
+        && (!('referralCode' in data) || (data.referralCode is string && data.referralCode.size() <= 16))
+        && (!('referredByCode' in data) || (data.referredByCode is string && data.referredByCode.size() <= 16))
+        && (!('referralCreditPkr' in data) || (data.referralCreditPkr is number && data.referralCreditPkr >= 0 && data.referralCreditPkr <= 100000))
+        && (!('referralCount' in data) || (data.referralCount is number && data.referralCount >= 0 && data.referralCount <= 500))
+        && data.acceptedTermsAt is timestamp
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDispute(data) {
+      return data.keys().hasAll([
+          'id',
+          'jobId',
+          'jobTitle',
+          'reporterId',
+          'reporterName',
+          'reporterRole',
+          'reportedUserId',
+          'reportedUserName',
+          'category',
+          'description',
+          'status',
+          'resolutionNote',
+          'resolvedBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'jobId',
+          'jobTitle',
+          'reporterId',
+          'reporterName',
+          'reporterRole',
+          'reportedUserId',
+          'reportedUserName',
+          'category',
+          'description',
+          'status',
+          'resolutionNote',
+          'resolvedBy',
+          'createdAt',
+          'updatedAt',
+          'resolvedAt'
+        ])
+        && isValidId(data.id)
+        && data.jobId is string && data.jobId.size() <= 128
+        && data.jobTitle is string && data.jobTitle.size() >= 1 && data.jobTitle.size() <= 120
+        && isValidId(data.reporterId)
+        && data.reporterName is string && data.reporterName.size() >= 1 && data.reporterName.size() <= 80
+        && data.reporterRole in ['customer', 'worker']
+        && data.reportedUserId is string && data.reportedUserId.size() <= 128
+        && data.reportedUserName is string && data.reportedUserName.size() <= 80
+        && data.category in [
+          'pricing_dispute',
+          'no_show',
+          'work_quality',
+          'safety_conduct',
+          'payment_issue',
+          'other'
+        ]
+        && data.description is string && data.description.size() >= 10 && data.description.size() <= 800
+        && data.status in ['open', 'investigating', 'resolved', 'dismissed']
+        && data.resolutionNote is string && data.resolutionNote.size() <= 500
+        && data.resolvedBy is string && data.resolvedBy.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (!('resolvedAt' in data) || data.resolvedAt is timestamp);
+    }
+
+    function isValidContactMessage(data) {
+      return data.keys().hasAll([
+          'id',
+          'senderUid',
+          'senderName',
+          'senderEmail',
+          'senderPhone',
+          'category',
+          'subject',
+          'message',
+          'status',
+          'adminNote',
+          'handledBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'senderUid',
+          'senderName',
+          'senderEmail',
+          'senderPhone',
+          'category',
+          'subject',
+          'message',
+          'status',
+          'adminNote',
+          'handledBy',
+          'createdAt',
+          'updatedAt',
+          'resolvedAt'
+        ])
+        && isValidId(data.id)
+        && data.senderUid is string && data.senderUid.size() <= 128
+        && data.senderName is string && data.senderName.size() >= 2 && data.senderName.size() <= 80
+        && data.senderEmail is string && data.senderEmail.size() >= 5 && data.senderEmail.size() <= 120
+        && data.senderPhone is string && data.senderPhone.size() <= 30
+        && data.category in [
+          'complaint',
+          'safety_report',
+          'account_support',
+          'general_inquiry',
+          'feedback'
+        ]
+        && data.subject is string && data.subject.size() >= 3 && data.subject.size() <= 120
+        && data.message is string && data.message.size() >= 10 && data.message.size() <= 1200
+        && data.status in ['new', 'in_review', 'resolved']
+        && data.adminNote is string && data.adminNote.size() <= 500
+        && data.handledBy is string && data.handledBy.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (!('resolvedAt' in data) || data.resolvedAt is timestamp);
+    }
+
+    function isValidImageDataUrl(val) {
+      return val is string
+        && val.size() >= 30
+        && val.size() <= 350000
+        && val.matches('^data:image/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$');
+    }
+
+    function isValidTaskPhotoDataUrl(val) {
+      return val is string
+        && val.size() >= 30
+        && val.size() <= 130000
+        && val.matches('^data:image/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$');
+    }
+
+    function isValidTaskPhotoList(list) {
+      return list is list
+        && list.size() <= 2
+        && (list.size() == 0 || isValidTaskPhotoDataUrl(list[0]))
+        && (list.size() < 2 || isValidTaskPhotoDataUrl(list[1]));
+    }
+
+    function isValidVoiceDataUrl(val) {
+      return val is string
+        && val.size() >= 30
+        && val.size() <= 450000
+        && val.matches('^data:audio/(webm|ogg|mp4|mpeg|wav|aac)(;codecs=[a-zA-Z0-9._-]+)?;base64,[A-Za-z0-9+/=]+$');
+    }
+
+    function isValidReferralCodeStr(val) {
+      return val is string
+        && val.size() >= 4
+        && val.size() <= 16
+        && val.matches('^[A-Z0-9]{4,16}$');
+    }
+
+    function isValidUserKyc(data) {
+      return data.keys().hasAll([
+          'uid',
+          'cnicFrontDataUrl',
+          'cnicBackDataUrl',
+          'submittedAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'cnicFrontDataUrl',
+          'cnicBackDataUrl',
+          'submittedAt',
+          'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && isValidImageDataUrl(data.cnicFrontDataUrl)
+        && isValidImageDataUrl(data.cnicBackDataUrl)
+        && data.submittedAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCredentialItem(item) {
+      return item is map
+        && item.keys().hasAll(['id', 'docType', 'title', 'issuer', 'imageDataUrl'])
+        && item.keys().hasOnly(['id', 'docType', 'title', 'issuer', 'imageDataUrl'])
+        && isValidId(item.id)
+        && item.docType in ['cnic_id', 'trade_certificate', 'diploma', 'license', 'experience_letter']
+        && item.title is string && item.title.size() >= 2 && item.title.size() <= 80
+        && item.issuer is string && item.issuer.size() <= 80
+        && isValidImageDataUrl(item.imageDataUrl);
+    }
+
+    function isValidWorkerCredentials(data) {
+      return data.keys().hasAll([
+          'uid',
+          'docs',
+          'status',
+          'reviewNote',
+          'reviewedBy',
+          'submittedAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'docs',
+          'status',
+          'reviewNote',
+          'reviewedBy',
+          'submittedAt',
+          'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.docs is list
+        && data.docs.size() >= 1 && data.docs.size() <= 3
+        && isValidCredentialItem(data.docs[0])
+        && (data.docs.size() < 2 || isValidCredentialItem(data.docs[1]))
+        && (data.docs.size() < 3 || isValidCredentialItem(data.docs[2]))
+        && data.status in ['pending', 'verified', 'rejected']
+        && data.reviewNote is string && data.reviewNote.size() <= 300
+        && data.reviewedBy is string && data.reviewedBy.size() <= 120
+        && data.submittedAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorkerFcm(data) {
+      return data.keys().hasAll([
+          'uid',
+          'token',
+          'permission',
+          'pushEnabled',
+          'subscribedTrades',
+          'userAgent',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'token',
+          'permission',
+          'pushEnabled',
+          'subscribedTrades',
+          'roleMode',
+          'subscribedCity',
+          'subscribedArea',
+          'userAgent',
+          'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.token is string && data.token.size() <= 512
+        && data.permission in ['default', 'granted', 'denied']
+        && data.pushEnabled is bool
+        && data.subscribedTrades is list
+        && data.subscribedTrades.size() <= 9
+        && (data.subscribedTrades.size() == 0 || data.subscribedTrades[0] is string)
+        && data.subscribedTrades.hasOnly([
+          'plumber',
+          'carpenter',
+          'cleaner',
+          'ironer',
+          'electrician',
+          'painter',
+          'ac_repair',
+          'handyman',
+          'other'
+        ])
+        && (!('roleMode' in data) || data.roleMode in ['customer', 'worker', 'both'])
+        && (!('subscribedCity' in data) || (data.subscribedCity is string && data.subscribedCity.size() <= 60))
+        && (!('subscribedArea' in data) || (data.subscribedArea is string && data.subscribedArea.size() <= 100))
+        && data.userAgent is string && data.userAgent.size() <= 240
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorkerNotification(data) {
+      return data.keys().hasAll([
+          'id',
+          'uid',
+          'kind',
+          'title',
+          'body',
+          'jobId',
+          'conversationId',
+          'read',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'uid',
+          'kind',
+          'title',
+          'body',
+          'jobId',
+          'conversationId',
+          'read',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.uid)
+        && data.kind in [
+          'new_job_match',
+          'direct_job_request',
+          'inbox_offer',
+          'bid_accepted',
+          'worker_accepted_task',
+          'worker_offer_received',
+          'worker_started_task'
+        ]
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.body is string && data.body.size() >= 1 && data.body.size() <= 300
+        && data.jobId is string && data.jobId.size() <= 128
+        && data.conversationId is string && data.conversationId.size() <= 128
+        && data.read is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorker(data) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'workerTitle',
+          'photoUrl',
+          'primaryTrade',
+          'trades',
+          'city',
+          'area',
+          'baseRate',
+          'experienceYears',
+          'bio',
+          'isAvailable',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'workerTitle',
+          'photoUrl',
+          'primaryTrade',
+          'trades',
+          'city',
+          'area',
+          'lat',
+          'lng',
+          'locationName',
+          'baseRate',
+          'experienceYears',
+          'bio',
+          'isAvailable',
+          'isVerified',
+          'verificationBadgeStatus',
+          'certificationTitle',
+          'verificationDocCount',
+          'verificationFeedback',
+          'verifiedBy',
+          'verifiedAt',
+          'completedJobsCount',
+          'cancelledJobsCount',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 2 && data.displayName.size() <= 80
+        && data.workerTitle is string && data.workerTitle.size() >= 2 && data.workerTitle.size() <= 80
+        && data.photoUrl is string && data.photoUrl.size() <= 500
+        && isValidTrade(data.primaryTrade)
+        && data.trades is list
+        && data.trades.size() >= 1 && data.trades.size() <= 4
+        && data.trades[0] is string
+        && data.trades.hasOnly([
+          'plumber',
+          'carpenter',
+          'cleaner',
+          'ironer',
+          'electrician',
+          'painter',
+          'ac_repair',
+          'handyman',
+          'other'
+        ])
+        && data.city is string && data.city.size() >= 2 && data.city.size() <= 60
+        && data.area is string && data.area.size() >= 2 && data.area.size() <= 100
+        && (!('lat' in data) || (data.lat is number && data.lat >= -90 && data.lat <= 90))
+        && (!('lng' in data) || (data.lng is number && data.lng >= -180 && data.lng <= 180))
+        && (!('locationName' in data) || (data.locationName is string && data.locationName.size() <= 140))
+        && data.baseRate is number && data.baseRate >= 100 && data.baseRate <= 500000
+        && data.experienceYears is number && data.experienceYears >= 0 && data.experienceYears <= 60
+        && data.bio is string && data.bio.size() <= 300
+        && data.isAvailable is bool
+        && (!('isVerified' in data) || data.isVerified is bool)
+        && (!('verificationBadgeStatus' in data) || data.verificationBadgeStatus in ['unverified', 'pending', 'verified', 'rejected'])
+        && (!('certificationTitle' in data) || (data.certificationTitle is string && data.certificationTitle.size() <= 100))
+        && (!('verificationDocCount' in data) || (data.verificationDocCount is number && data.verificationDocCount >= 0 && data.verificationDocCount <= 3))
+        && (!('verificationFeedback' in data) || (data.verificationFeedback is string && data.verificationFeedback.size() <= 300))
+        && (!('verifiedBy' in data) || (data.verifiedBy is string && data.verifiedBy.size() <= 120))
+        && (!('verifiedAt' in data) || data.verifiedAt is timestamp)
+        && (!('completedJobsCount' in data) || (data.completedJobsCount is number && data.completedJobsCount >= 0 && data.completedJobsCount <= 100000))
+        && (!('cancelledJobsCount' in data) || (data.cancelledJobsCount is number && data.cancelledJobsCount >= 0 && data.cancelledJobsCount <= 100000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidJob(data) {
+      return data.keys().hasAll([
+          'id',
+          'customerId',
+          'customerName',
+          'serviceType',
+          'customServiceName',
+          'title',
+          'scopeItems',
+          'description',
+          'city',
+          'area',
+          'urgency',
+          'scheduledFor',
+          'offeredPrice',
+          'status',
+          'paymentStatus',
+          'assignedWorkerId',
+          'assignedWorkerName',
+          'agreedPrice',
+          'preferredWorkerId',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'customerId',
+          'customerName',
+          'serviceType',
+          'customServiceName',
+          'title',
+          'scopeItems',
+          'description',
+          'city',
+          'area',
+          'lat',
+          'lng',
+          'locationName',
+          'urgency',
+          'scheduledFor',
+          'offeredPrice',
+          'status',
+          'paymentStatus',
+          'assignedWorkerId',
+          'assignedWorkerName',
+          'agreedPrice',
+          'preferredWorkerId',
+          'sourceConversationId',
+          'sourceOfferId',
+          'siteAccessConfirmed',
+          'equipmentReadyConfirmed',
+          'readinessNote',
+          'issuePhotoDataUrls',
+          'completionPhotoDataUrls',
+          'voiceNoteDataUrl',
+          'voiceNoteDurationSec',
+          'timeWindow',
+          'recurrence',
+          'verifiedArrivalPin',
+          'paymentMethod',
+          'paymentReference',
+          'boostCount',
+          'cancellationReason',
+          'cancellationNote',
+          'cancelledByRole',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.customerId)
+        && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 80
+        && isValidTrade(data.serviceType)
+        && data.customServiceName is string && data.customServiceName.size() <= 80
+        && (data.serviceType != 'other' || data.customServiceName.size() >= 2)
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 120
+        && data.scopeItems is list
+        && data.scopeItems.size() >= 1 && data.scopeItems.size() <= 10
+        && data.scopeItems[0] is string && data.scopeItems[0].size() <= 120
+        && data.description is string && data.description.size() <= 600
+        && data.city is string && data.city.size() >= 2 && data.city.size() <= 60
+        && data.area is string && data.area.size() >= 2 && data.area.size() <= 100
+        && (!('lat' in data) || (data.lat is number && data.lat >= -90 && data.lat <= 90))
+        && (!('lng' in data) || (data.lng is number && data.lng >= -180 && data.lng <= 180))
+        && (!('locationName' in data) || (data.locationName is string && data.locationName.size() <= 140))
+        && data.urgency in ['now', 'today', 'scheduled']
+        && data.scheduledFor is string && data.scheduledFor.size() <= 40
+        && data.offeredPrice is number && data.offeredPrice >= 100 && data.offeredPrice <= 1000000
+        && data.status in ['open', 'accepted', 'in_progress', 'completed', 'cancelled']
+        && data.paymentStatus in ['unpaid', 'paid']
+        && data.assignedWorkerId is string && data.assignedWorkerId.size() <= 128
+        && data.assignedWorkerName is string && data.assignedWorkerName.size() <= 80
+        && data.agreedPrice is number && data.agreedPrice >= 0 && data.agreedPrice <= 1000000
+        && data.preferredWorkerId is string && data.preferredWorkerId.size() <= 128
+        && (!('sourceConversationId' in data) || (data.sourceConversationId is string && data.sourceConversationId.size() <= 128))
+        && (!('sourceOfferId' in data) || (data.sourceOfferId is string && data.sourceOfferId.size() <= 128))
+        && (!('siteAccessConfirmed' in data) || data.siteAccessConfirmed is bool)
+        && (!('equipmentReadyConfirmed' in data) || data.equipmentReadyConfirmed is bool)
+        && (!('readinessNote' in data) || (data.readinessNote is string && data.readinessNote.size() <= 200))
+        && (!('issuePhotoDataUrls' in data) || isValidTaskPhotoList(data.issuePhotoDataUrls))
+        && (!('completionPhotoDataUrls' in data) || isValidTaskPhotoList(data.completionPhotoDataUrls))
+        && (!('voiceNoteDataUrl' in data) || data.voiceNoteDataUrl == '' || isValidVoiceDataUrl(data.voiceNoteDataUrl))
+        && (!('voiceNoteDurationSec' in data) || (data.voiceNoteDurationSec is number && data.voiceNoteDurationSec >= 0 && data.voiceNoteDurationSec <= 60))
+        && (!('timeWindow' in data) || data.timeWindow in ['morning', 'afternoon', 'evening', 'night'])
+        && (!('recurrence' in data) || data.recurrence in ['once', 'weekly', 'biweekly', 'monthly'])
+        && (!('verifiedArrivalPin' in data) || (data.verifiedArrivalPin is string && data.verifiedArrivalPin.matches('^\\d{4}$')))
+        && (!('paymentMethod' in data) || data.paymentMethod in ['cash', 'jazzcash', 'easypaisa', 'bank_transfer'])
+        && (!('paymentReference' in data) || (data.paymentReference is string && data.paymentReference.size() <= 80))
+        && (!('boostCount' in data) || (data.boostCount is number && data.boostCount >= 0 && data.boostCount <= 50))
+        && (!('cancellationReason' in data) || data.cancellationReason in ['worker_delayed', 'found_elsewhere', 'price_changed', 'schedule_changed', 'customer_unresponsive', 'safety_concern', 'other'])
+        && (!('cancellationNote' in data) || (data.cancellationNote is string && data.cancellationNote.size() <= 200))
+        && (!('cancelledByRole' in data) || data.cancelledByRole in ['customer', 'worker'])
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidJobContact(data) {
+      return data.keys().hasAll(['customerId', 'address', 'phone', 'notes', 'updatedAt'])
+        && data.keys().hasOnly(['customerId', 'address', 'phone', 'notes', 'updatedAt'])
+        && isValidId(data.customerId)
+        && data.address is string && data.address.size() >= 2 && data.address.size() <= 200
+        && data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 30
+        && data.notes is string && data.notes.size() <= 250
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidJobArrivalPin(data) {
+      return data.keys().hasAll(['customerId', 'assignedWorkerId', 'pin', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['customerId', 'assignedWorkerId', 'pin', 'createdAt', 'updatedAt'])
+        && isValidId(data.customerId)
+        && isValidId(data.assignedWorkerId)
+        && data.pin is string && data.pin.matches('^\\d{4}$')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOffer(data) {
+      return data.keys().hasAll([
+          'workerId',
+          'workerName',
+          'workerTrade',
+          'jobId',
+          'customerId',
+          'proposedPrice',
+          'etaMinutes',
+          'note',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'workerId',
+          'workerName',
+          'workerTrade',
+          'jobId',
+          'customerId',
+          'proposedPrice',
+          'etaMinutes',
+          'note',
+          'status',
+          'expiresAtMs',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.workerId)
+        && data.workerName is string && data.workerName.size() >= 1 && data.workerName.size() <= 80
+        && isValidTrade(data.workerTrade)
+        && isValidId(data.jobId)
+        && isValidId(data.customerId)
+        && data.proposedPrice is number && data.proposedPrice >= 100 && data.proposedPrice <= 1000000
+        && data.etaMinutes is number && data.etaMinutes >= 5 && data.etaMinutes <= 1440
+        && data.note is string && data.note.size() <= 250
+        && data.status in ['pending', 'accepted', 'declined', 'withdrawn']
+        && (!('expiresAtMs' in data) || (data.expiresAtMs is number && data.expiresAtMs >= 0 && data.expiresAtMs <= 9999999999999))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll([
+          'jobId',
+          'workerId',
+          'customerId',
+          'customerName',
+          'serviceType',
+          'rating',
+          'comment',
+          'isPublic',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'jobId',
+          'workerId',
+          'customerId',
+          'customerName',
+          'serviceType',
+          'rating',
+          'comment',
+          'isPublic',
+          'createdAt'
+        ])
+        && isValidId(data.jobId)
+        && isValidId(data.workerId)
+        && isValidId(data.customerId)
+        && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 80
+        && isValidTrade(data.serviceType)
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && data.comment is string && data.comment.size() <= 300
+        && data.isPublic is bool && data.isPublic == true
+        && data.createdAt is timestamp;
+    }
+
+    function isValidConversation(data) {
+      return data.keys().hasAll([
+          'id',
+          'clientId',
+          'clientName',
+          'workerId',
+          'workerName',
+          'workerTitle',
+          'participantIds',
+          'lastMessageText',
+          'lastSenderId',
+          'lastMessageAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'clientId',
+          'clientName',
+          'workerId',
+          'workerName',
+          'workerTitle',
+          'participantIds',
+          'lastMessageText',
+          'lastSenderId',
+          'lastMessageAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.clientId)
+        && data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 80
+        && isValidId(data.workerId)
+        && data.workerName is string && data.workerName.size() >= 1 && data.workerName.size() <= 80
+        && data.workerTitle is string && data.workerTitle.size() <= 80
+        && data.participantIds is list
+        && data.participantIds.size() == 2
+        && data.participantIds[0] is string
+        && data.participantIds[1] is string
+        && data.clientId in data.participantIds
+        && data.workerId in data.participantIds
+        && data.lastMessageText is string && data.lastMessageText.size() <= 300
+        && data.lastSenderId is string && data.lastSenderId.size() <= 128
+        && data.lastMessageAt is timestamp
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInboxMessage(data) {
+      return data.keys().hasAll([
+          'id',
+          'conversationId',
+          'clientId',
+          'workerId',
+          'senderId',
+          'senderName',
+          'kind',
+          'text',
+          'offerServiceType',
+          'offerCustomServiceName',
+          'offerWorkTitle',
+          'offerWorkDetails',
+          'offerPrice',
+          'offerCity',
+          'offerArea',
+          'clientAccepted',
+          'workerAccepted',
+          'offerStatus',
+          'linkedJobId',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'conversationId',
+          'clientId',
+          'workerId',
+          'senderId',
+          'senderName',
+          'kind',
+          'text',
+          'offerServiceType',
+          'offerCustomServiceName',
+          'offerWorkTitle',
+          'offerWorkDetails',
+          'offerPrice',
+          'offerCity',
+          'offerArea',
+          'clientAccepted',
+          'workerAccepted',
+          'offerStatus',
+          'linkedJobId',
+          'voiceDataUrl',
+          'voiceDurationSec',
+          'photoDataUrl',
+          'photoTag',
+          'arrivalStatus',
+          'arrivalTimeLabel',
+          'arrivalEtaMinutes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.conversationId)
+        && isValidId(data.clientId)
+        && isValidId(data.workerId)
+        && isValidId(data.senderId)
+        && data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 80
+        && data.kind in ['text', 'custom_offer', 'voice_note', 'photo', 'arrival_update']
+        && data.text is string && data.text.size() <= 800
+        && isValidTrade(data.offerServiceType)
+        && data.offerCustomServiceName is string && data.offerCustomServiceName.size() <= 80
+        && data.offerWorkTitle is string && data.offerWorkTitle.size() <= 120
+        && data.offerWorkDetails is string && data.offerWorkDetails.size() <= 500
+        && data.offerPrice is number && data.offerPrice >= 0 && data.offerPrice <= 1000000
+        && data.offerCity is string && data.offerCity.size() <= 60
+        && data.offerArea is string && data.offerArea.size() <= 100
+        && data.clientAccepted is bool
+        && data.workerAccepted is bool
+        && data.offerStatus in ['none', 'pending', 'active', 'declined']
+        && data.linkedJobId is string && data.linkedJobId.size() <= 128
+        && (!('voiceDataUrl' in data) || data.voiceDataUrl == '' || isValidVoiceDataUrl(data.voiceDataUrl))
+        && (!('voiceDurationSec' in data) || (data.voiceDurationSec is number && data.voiceDurationSec >= 0 && data.voiceDurationSec <= 60))
+        && (!('photoDataUrl' in data) || data.photoDataUrl == '' || isValidTaskPhotoDataUrl(data.photoDataUrl))
+        && (!('photoTag' in data) || data.photoTag in ['issue_closeup', 'before_repair', 'in_progress', 'after_repair', 'parts_needed'])
+        && (!('arrivalStatus' in data) || data.arrivalStatus in ['proposing_time', 'on_the_way', 'arrived', 'rescheduled'])
+        && (!('arrivalTimeLabel' in data) || (data.arrivalTimeLabel is string && data.arrivalTimeLabel.size() <= 80))
+        && (!('arrivalEtaMinutes' in data) || (data.arrivalEtaMinutes is number && data.arrivalEtaMinutes >= 0 && data.arrivalEtaMinutes <= 1440))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReferralCode(data) {
+      return data.keys().hasAll(['code', 'uid', 'displayName', 'createdAt'])
+        && data.keys().hasOnly(['code', 'uid', 'displayName', 'createdAt'])
+        && isValidReferralCodeStr(data.code)
+        && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.createdAt is timestamp;
+    }
+
+    function isValidReferralClaim(data) {
+      return data.keys().hasAll([
+          'referredUid',
+          'referredName',
+          'referrerUid',
+          'code',
+          'bonusPkr',
+          'status',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'referredUid',
+          'referredName',
+          'referrerUid',
+          'code',
+          'bonusPkr',
+          'status',
+          'createdAt'
+        ])
+        && isValidId(data.referredUid)
+        && data.referredName is string && data.referredName.size() >= 1 && data.referredName.size() <= 80
+        && isValidId(data.referrerUid)
+        && isValidReferralCodeStr(data.code)
+        && data.bonusPkr == 200
+        && data.status == 'credited'
+        && data.createdAt is timestamp;
+    }
+
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && (isOwner(adminId) || isStaff());
+      allow list: if isStaff();
+      allow create: if isStaff()
+        && isValidId(adminId)
+        && isValidAdmin(incoming())
+        && incoming().uid == adminId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isStaff()
+        && isValidId(adminId)
+        && isValidAdmin(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'email',
+          'role',
+          'active',
+          'updatedAt'
+        ]);
+      allow delete: if isStaff() && isValidId(adminId) && adminId != request.auth.uid;
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isStaff());
+      allow list: if isStaff();
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUser(incoming())
+        && incoming().uid == request.auth.uid
+        && (!('verificationStatus' in incoming()) || incoming().verificationStatus == 'pending')
+        && (!('verificationNotes' in incoming()) || incoming().verificationNotes == '')
+        && (!('verifiedBy' in incoming()) || incoming().verifiedBy == '')
+        && !('verifiedAt' in incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isValidUser(incoming())
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().acceptedTermsAt == existing().acceptedTermsAt
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            isOwner(userId)
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName',
+              'phone',
+              'defaultArea',
+              'address',
+              'accountType',
+              'cnicSubmitted',
+              'verificationStatus',
+              'verificationNotes',
+              'favoriteWorkerIds',
+              'trustedContacts',
+              'savedPlaces',
+              'referralCode',
+              'referredByCode',
+              'referralCreditPkr',
+              'updatedAt'
+            ])
+            && (
+              !('verificationStatus' in incoming().diff(existing()).affectedKeys())
+              || incoming().verificationStatus == 'pending'
+            )
+            && (
+              !('verificationNotes' in incoming().diff(existing()).affectedKeys())
+              || incoming().verificationNotes == ''
+            )
+            && (
+              !('referralCode' in incoming().diff(existing()).affectedKeys())
+              || (
+                (!('referralCode' in existing()) || existing().referralCode == '')
+                && isValidReferralCodeStr(incoming().referralCode)
+              )
+            )
+            && (
+              !('referredByCode' in incoming().diff(existing()).affectedKeys())
+              || (
+                (!('referredByCode' in existing()) || existing().referredByCode == '')
+                && existsAfter(/databases/$(database)/documents/referrals/$(userId))
+              )
+            )
+            && (
+              !('referralCreditPkr' in incoming().diff(existing()).affectedKeys())
+              || (
+                existsAfter(/databases/$(database)/documents/referrals/$(userId))
+                && incoming().referralCreditPkr == (
+                  ('referralCreditPkr' in existing() ? existing().referralCreditPkr : 0) + 200
+                )
+              )
+            )
+          )
+          || (
+            isStaff()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'verificationStatus',
+              'verificationNotes',
+              'verifiedBy',
+              'verifiedAt',
+              'updatedAt'
+            ])
+          )
+        );
+      allow delete: if false;
+
+      match /private/{docId} {
+        allow get: if isSignedIn()
+          && isValidId(userId)
+          && isValidId(docId)
+          && (
+            (isOwner(userId) && (docId == 'kyc' || docId == 'fcm' || docId == 'workerCredentials'))
+            || (isStaff() && (docId == 'kyc' || docId == 'workerCredentials'))
+          );
+        allow list: if false;
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(docId)
+          && isOwner(userId)
+          && existsAfter(/databases/$(database)/documents/users/$(userId))
+          && (
+            (
+              docId == 'kyc'
+              && isValidUserKyc(incoming())
+              && incoming().uid == request.auth.uid
+              && incoming().submittedAt == request.time
+              && incoming().updatedAt == request.time
+            )
+            || (
+              docId == 'fcm'
+              && isValidWorkerFcm(incoming())
+              && incoming().uid == request.auth.uid
+              && incoming().updatedAt == request.time
+            )
+            || (
+              docId == 'workerCredentials'
+              && isValidWorkerCredentials(incoming())
+              && incoming().uid == request.auth.uid
+              && incoming().status == 'pending'
+              && incoming().reviewNote == ''
+              && incoming().reviewedBy == ''
+              && incoming().submittedAt == request.time
+              && incoming().updatedAt == request.time
+            )
+          );
+        allow update: if isVerified()
+          && isValidId(userId)
+          && isValidId(docId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && (
+            (
+              isOwner(userId)
+              && docId == 'kyc'
+              && isValidUserKyc(incoming())
+              && incoming().uid == existing().uid
+              && incoming().submittedAt == existing().submittedAt
+              && incoming().updatedAt == request.time
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'cnicFrontDataUrl',
+                'cnicBackDataUrl',
+                'updatedAt'
+              ])
+            )
+            || (
+              isOwner(userId)
+              && docId == 'fcm'
+              && isValidWorkerFcm(incoming())
+              && incoming().uid == existing().uid
+              && incoming().updatedAt == request.time
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'token',
+                'permission',
+                'pushEnabled',
+                'subscribedTrades',
+                'roleMode',
+                'subscribedCity',
+                'subscribedArea',
+                'userAgent',
+                'updatedAt'
+              ])
+            )
+            || (
+              isOwner(userId)
+              && docId == 'workerCredentials'
+              && isValidWorkerCredentials(incoming())
+              && incoming().uid == existing().uid
+              && incoming().submittedAt == existing().submittedAt
+              && incoming().updatedAt == request.time
+              && incoming().status == 'pending'
+              && incoming().reviewNote == ''
+              && incoming().reviewedBy == ''
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'docs',
+                'status',
+                'reviewNote',
+                'reviewedBy',
+                'updatedAt'
+              ])
+            )
+            || (
+              isStaff()
+              && docId == 'workerCredentials'
+              && isValidWorkerCredentials(incoming())
+              && incoming().uid == existing().uid
+              && incoming().docs == existing().docs
+              && incoming().submittedAt == existing().submittedAt
+              && incoming().updatedAt == request.time
+              && incoming().status in ['verified', 'rejected']
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'status',
+                'reviewNote',
+                'reviewedBy',
+                'updatedAt'
+              ])
+            )
+          );
+        allow delete: if false;
+      }
+
+      match /notifications/{notificationId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(notificationId) && isOwner(userId);
+        allow list: if isSignedIn() && isOwner(userId) && resource.data.uid == request.auth.uid;
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(notificationId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidWorkerNotification(incoming())
+          && incoming().id == notificationId
+          && incoming().uid == request.auth.uid
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerified()
+          && isValidId(userId)
+          && isValidId(notificationId)
+          && isOwner(userId)
+          && isValidWorkerNotification(incoming())
+          && incoming().id == existing().id
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['read', 'updatedAt']);
+        allow delete: if isVerified() && isValidId(userId) && isValidId(notificationId) && isOwner(userId);
+      }
+    }
+
+    match /workers/{workerId} {
+      allow get: if isValidId(workerId) && (
+        (resource != null && existing().isAvailable is bool)
+        || isOwner(workerId)
+        || isStaff()
+      );
+      allow list: if resource.data.isAvailable is bool
+        || (isSignedIn() && (
+          resource.data.uid == request.auth.uid
+          || isStaff()
+        ));
+      allow create: if isVerified()
+        && isValidId(workerId)
+        && isOwner(workerId)
+        && isValidWorker(incoming())
+        && incoming().uid == request.auth.uid
+        && (!('isVerified' in incoming()) || incoming().isVerified == false)
+        && (!('verificationBadgeStatus' in incoming()) || incoming().verificationBadgeStatus in ['unverified', 'pending'])
+        && (!('verificationFeedback' in incoming()) || incoming().verificationFeedback == '')
+        && (!('verifiedBy' in incoming()) || incoming().verifiedBy == '')
+        && !('verifiedAt' in incoming())
+        && (
+          !('verificationBadgeStatus' in incoming())
+          || incoming().verificationBadgeStatus != 'pending'
+          || existsAfter(/databases/$(database)/documents/users/$(workerId)/private/workerCredentials)
+        )
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(workerId)
+        && isValidWorker(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            isOwner(workerId)
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName',
+              'workerTitle',
+              'photoUrl',
+              'primaryTrade',
+              'trades',
+              'city',
+              'area',
+              'lat',
+              'lng',
+              'locationName',
+              'baseRate',
+              'experienceYears',
+              'bio',
+              'isAvailable',
+              'isVerified',
+              'verificationBadgeStatus',
+              'certificationTitle',
+              'verificationDocCount',
+              'verificationFeedback',
+              'completedJobsCount',
+              'cancelledJobsCount',
+              'updatedAt'
+            ])
+            && (
+              !('isVerified' in incoming().diff(existing()).affectedKeys())
+              || incoming().isVerified == false
+            )
+            && (
+              !('verificationBadgeStatus' in incoming().diff(existing()).affectedKeys())
+              || (
+                incoming().verificationBadgeStatus == 'pending'
+                && existsAfter(/databases/$(database)/documents/users/$(workerId)/private/workerCredentials)
+              )
+            )
+            && (
+              !('verificationFeedback' in incoming().diff(existing()).affectedKeys())
+              || incoming().verificationFeedback == ''
+            )
+          )
+          || (
+            isStaff()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'isAvailable',
+              'isVerified',
+              'verificationBadgeStatus',
+              'certificationTitle',
+              'verificationFeedback',
+              'verifiedBy',
+              'verifiedAt',
+              'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isVerified() && isValidId(workerId) && isOwner(workerId);
+    }
+
+    match /disputes/{disputeId} {
+      allow get: if isSignedIn() && isValidId(disputeId) && resource != null && (
+        existing().reporterId == request.auth.uid
+        || existing().reportedUserId == request.auth.uid
+        || isStaff()
+      );
+      allow list: if isSignedIn() && (
+        resource.data.reporterId == request.auth.uid
+        || resource.data.reportedUserId == request.auth.uid
+        || isStaff()
+      );
+      allow create: if isVerified()
+        && isValidId(disputeId)
+        && isValidDispute(incoming())
+        && incoming().id == disputeId
+        && incoming().reporterId == request.auth.uid
+        && incoming().status == 'open'
+        && incoming().resolutionNote == ''
+        && incoming().resolvedBy == ''
+        && !('resolvedAt' in incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          incoming().jobId == ''
+          || (
+            isValidId(incoming().jobId)
+            && exists(/databases/$(database)/documents/jobs/$(incoming().jobId))
+            && (
+              get(/databases/$(database)/documents/jobs/$(incoming().jobId)).data.customerId == request.auth.uid
+              || get(/databases/$(database)/documents/jobs/$(incoming().jobId)).data.assignedWorkerId == request.auth.uid
+            )
+          )
+        );
+      allow update: if isVerified()
+        && isValidId(disputeId)
+        && isValidDispute(incoming())
+        && isStaff()
+        && incoming().id == existing().id
+        && incoming().jobId == existing().jobId
+        && incoming().reporterId == existing().reporterId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status',
+          'resolutionNote',
+          'resolvedBy',
+          'resolvedAt',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /contactMessages/{messageId} {
+      allow get: if isValidId(messageId) && (
+        isStaff()
+        || (isSignedIn() && resource != null && existing().senderUid == request.auth.uid)
+      );
+      allow list: if isStaff() || (isSignedIn() && resource.data.senderUid == request.auth.uid);
+      allow create: if isValidId(messageId)
+        && isValidContactMessage(incoming())
+        && incoming().id == messageId
+        && incoming().status == 'new'
+        && incoming().adminNote == ''
+        && incoming().handledBy == ''
+        && !('resolvedAt' in incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          incoming().senderUid == ''
+          || (isSignedIn() && incoming().senderUid == request.auth.uid)
+        );
+      allow update: if isStaff()
+        && isValidId(messageId)
+        && isValidContactMessage(incoming())
+        && incoming().id == existing().id
+        && incoming().senderUid == existing().senderUid
+        && incoming().senderName == existing().senderName
+        && incoming().senderEmail == existing().senderEmail
+        && incoming().senderPhone == existing().senderPhone
+        && incoming().category == existing().category
+        && incoming().subject == existing().subject
+        && incoming().message == existing().message
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status',
+          'adminNote',
+          'handledBy',
+          'resolvedAt',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /jobs/{jobId} {
+      allow get: if isSignedIn() && isValidId(jobId) && resource != null && (
+        existing().status == 'open'
+        || existing().customerId == request.auth.uid
+        || existing().assignedWorkerId == request.auth.uid
+        || isStaff()
+      );
+      allow list: if isSignedIn() && (
+        resource.data.status == 'open'
+        || resource.data.customerId == request.auth.uid
+        || resource.data.assignedWorkerId == request.auth.uid
+        || isStaff()
+      );
+      allow create: if isVerified()
+        && isValidId(jobId)
+        && isValidJob(incoming())
+        && incoming().id == jobId
+        && incoming().paymentStatus == 'unpaid'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (
+            incoming().customerId == request.auth.uid
+            && incoming().status == 'open'
+            && incoming().assignedWorkerId == ''
+            && incoming().assignedWorkerName == ''
+            && incoming().agreedPrice == 0
+            && incoming().siteAccessConfirmed == true
+            && incoming().equipmentReadyConfirmed == true
+          )
+          || (
+            (incoming().customerId == request.auth.uid || incoming().assignedWorkerId == request.auth.uid)
+            && incoming().status == 'in_progress'
+            && isValidId(incoming().assignedWorkerId)
+            && incoming().agreedPrice >= 100
+            && 'sourceConversationId' in incoming()
+            && 'sourceOfferId' in incoming()
+            && isValidId(incoming().sourceConversationId)
+            && isValidId(incoming().sourceOfferId)
+            && exists(/databases/$(database)/documents/conversations/$(incoming().sourceConversationId))
+            && get(/databases/$(database)/documents/conversations/$(incoming().sourceConversationId)).data.clientId == incoming().customerId
+            && get(/databases/$(database)/documents/conversations/$(incoming().sourceConversationId)).data.workerId == incoming().assignedWorkerId
+            && getAfter(/databases/$(database)/documents/conversations/$(incoming().sourceConversationId)/messages/$(incoming().sourceOfferId)).data.clientAccepted == true
+            && getAfter(/databases/$(database)/documents/conversations/$(incoming().sourceConversationId)/messages/$(incoming().sourceOfferId)).data.workerAccepted == true
+            && getAfter(/databases/$(database)/documents/conversations/$(incoming().sourceConversationId)/messages/$(incoming().sourceOfferId)).data.offerStatus == 'active'
+            && getAfter(/databases/$(database)/documents/conversations/$(incoming().sourceConversationId)/messages/$(incoming().sourceOfferId)).data.linkedJobId == jobId
+            && getAfter(/databases/$(database)/documents/conversations/$(incoming().sourceConversationId)/messages/$(incoming().sourceOfferId)).data.offerPrice == incoming().agreedPrice
+          )
+        );
+      allow update: if isVerified()
+        && isValidId(jobId)
+        && isValidJob(incoming())
+        && incoming().id == existing().id
+        && incoming().customerId == existing().customerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isStaff()
+          || (
+            existing().status != 'cancelled'
+            && !(existing().status == 'completed' && existing().paymentStatus == 'paid')
+            && (
+              (
+                existing().customerId == request.auth.uid
+                && existing().status == 'open'
+                && incoming().status == 'open'
+                && incoming().diff(existing()).affectedKeys().hasOnly([
+                  'offeredPrice',
+                  'boostCount',
+                  'description',
+                  'urgency',
+                  'scheduledFor',
+                  'updatedAt'
+                ])
+                && (
+                  !('boostCount' in incoming())
+                  || incoming().boostCount >= ('boostCount' in existing() ? existing().boostCount : 0)
+                )
+              )
+              || (
+                existing().customerId == request.auth.uid
+                && existing().status == 'open'
+                && incoming().status == 'accepted'
+                && isValidId(incoming().assignedWorkerId)
+                && incoming().agreedPrice >= 100
+                && exists(/databases/$(database)/documents/jobs/$(jobId)/offers/$(incoming().assignedWorkerId))
+                && getAfter(/databases/$(database)/documents/jobs/$(jobId)/offers/$(incoming().assignedWorkerId)).data.status == 'accepted'
+                && incoming().diff(existing()).affectedKeys().hasOnly([
+                  'status',
+                  'assignedWorkerId',
+                  'assignedWorkerName',
+                  'agreedPrice',
+                  'updatedAt'
+                ])
+              )
+              || (
+                existing().status == 'open'
+                && existing().preferredWorkerId == request.auth.uid
+                && exists(/databases/$(database)/documents/workers/$(request.auth.uid))
+                && incoming().status == 'accepted'
+                && incoming().assignedWorkerId == request.auth.uid
+                && incoming().assignedWorkerName.size() >= 1
+                && incoming().agreedPrice == existing().offeredPrice
+                && incoming().diff(existing()).affectedKeys().hasOnly([
+                  'status',
+                  'assignedWorkerId',
+                  'assignedWorkerName',
+                  'agreedPrice',
+                  'updatedAt'
+                ])
+              )
+              || (
+                (
+                  (
+                    existing().customerId == request.auth.uid
+                    && (existing().status == 'open' || existing().status == 'accepted')
+                    && (!('cancelledByRole' in incoming()) || incoming().cancelledByRole == 'customer')
+                  )
+                  || (
+                    existing().assignedWorkerId == request.auth.uid
+                    && existing().status == 'accepted'
+                    && incoming().cancelledByRole == 'worker'
+                  )
+                )
+                && incoming().status == 'cancelled'
+                && incoming().diff(existing()).affectedKeys().hasOnly([
+                  'status',
+                  'cancellationReason',
+                  'cancellationNote',
+                  'cancelledByRole',
+                  'updatedAt'
+                ])
+              )
+              || (
+                existing().assignedWorkerId == request.auth.uid
+                && existing().status == 'accepted'
+                && incoming().status == 'in_progress'
+                && (
+                  !exists(/databases/$(database)/documents/jobs/$(jobId)/private/pin)
+                  || (
+                    'verifiedArrivalPin' in incoming()
+                    && incoming().verifiedArrivalPin == get(/databases/$(database)/documents/jobs/$(jobId)/private/pin).data.pin
+                  )
+                )
+                && incoming().diff(existing()).affectedKeys().hasOnly([
+                  'status',
+                  'verifiedArrivalPin',
+                  'updatedAt'
+                ])
+              )
+              || (
+                (existing().assignedWorkerId == request.auth.uid || existing().customerId == request.auth.uid)
+                && (existing().status == 'accepted' || existing().status == 'in_progress')
+                && incoming().status == 'completed'
+                && incoming().diff(existing()).affectedKeys().hasOnly([
+                  'status',
+                  'paymentStatus',
+                  'paymentMethod',
+                  'paymentReference',
+                  'completionPhotoDataUrls',
+                  'updatedAt'
+                ])
+              )
+              || (
+                (existing().assignedWorkerId == request.auth.uid || existing().customerId == request.auth.uid)
+                && existing().status == 'completed'
+                && existing().paymentStatus == 'unpaid'
+                && incoming().status == 'completed'
+                && incoming().paymentStatus == 'paid'
+                && incoming().diff(existing()).affectedKeys().hasOnly([
+                  'paymentStatus',
+                  'paymentMethod',
+                  'paymentReference',
+                  'completionPhotoDataUrls',
+                  'updatedAt'
+                ])
+              )
+            )
+          )
+        );
+      allow delete: if false;
+
+      match /private/{docId} {
+        allow get: if isSignedIn() && isValidId(jobId) && (
+          (
+            docId == 'contact'
+            && (
+              get(/databases/$(database)/documents/jobs/$(jobId)).data.customerId == request.auth.uid
+              || get(/databases/$(database)/documents/jobs/$(jobId)).data.assignedWorkerId == request.auth.uid
+            )
+          )
+          || (
+            docId == 'pin'
+            && (
+              get(/databases/$(database)/documents/jobs/$(jobId)).data.customerId == request.auth.uid
+              || isStaff()
+            )
+          )
+        );
+        allow list: if false;
+        allow create: if isVerified()
+          && isValidId(jobId)
+          && (
+            (
+              docId == 'contact'
+              && isValidJobContact(incoming())
+              && incoming().customerId == request.auth.uid
+              && incoming().updatedAt == request.time
+              && getAfter(/databases/$(database)/documents/jobs/$(jobId)).data.customerId == request.auth.uid
+            )
+            || (
+              docId == 'pin'
+              && isValidJobArrivalPin(incoming())
+              && incoming().customerId == request.auth.uid
+              && incoming().createdAt == request.time
+              && incoming().updatedAt == request.time
+              && getAfter(/databases/$(database)/documents/jobs/$(jobId)).data.customerId == request.auth.uid
+              && getAfter(/databases/$(database)/documents/jobs/$(jobId)).data.status == 'accepted'
+            )
+          );
+        allow update: if isVerified()
+          && isValidId(jobId)
+          && docId == 'contact'
+          && isValidJobContact(incoming())
+          && incoming().customerId == request.auth.uid
+          && incoming().updatedAt == request.time
+          && getAfter(/databases/$(database)/documents/jobs/$(jobId)).data.customerId == request.auth.uid;
+        allow delete: if false;
+      }
+
+      match /offers/{workerId} {
+        allow get: if isSignedIn() && isValidId(jobId) && isValidId(workerId) && (
+          request.auth.uid == workerId
+          || get(/databases/$(database)/documents/jobs/$(jobId)).data.customerId == request.auth.uid
+        );
+        allow list: if isSignedIn() && (
+          resource.data.workerId == request.auth.uid
+          || resource.data.customerId == request.auth.uid
+        );
+        allow create: if isVerified()
+          && isValidId(jobId)
+          && isValidId(workerId)
+          && request.auth.uid == workerId
+          && isValidOffer(incoming())
+          && incoming().workerId == request.auth.uid
+          && incoming().jobId == jobId
+          && incoming().status == 'pending'
+          && exists(/databases/$(database)/documents/workers/$(workerId))
+          && get(/databases/$(database)/documents/jobs/$(jobId)).data.status == 'open'
+          && get(/databases/$(database)/documents/jobs/$(jobId)).data.customerId == incoming().customerId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerified()
+          && isValidId(jobId)
+          && isValidId(workerId)
+          && isValidOffer(incoming())
+          && incoming().workerId == existing().workerId
+          && incoming().jobId == existing().jobId
+          && incoming().customerId == existing().customerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && existing().status == 'pending'
+          && (
+            (
+              request.auth.uid == workerId
+              && (incoming().status == 'pending' || incoming().status == 'withdrawn')
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'proposedPrice',
+                'etaMinutes',
+                'expiresAtMs',
+                'note',
+                'status',
+                'updatedAt'
+              ])
+            )
+            || (
+              get(/databases/$(database)/documents/jobs/$(jobId)).data.customerId == request.auth.uid
+              && (
+                (
+                  incoming().status == 'declined'
+                  && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+                )
+                || (
+                  incoming().status == 'accepted'
+                  && getAfter(/databases/$(database)/documents/jobs/$(jobId)).data.assignedWorkerId == workerId
+                  && getAfter(/databases/$(database)/documents/jobs/$(jobId)).data.status == 'accepted'
+                  && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+                )
+              )
+            )
+          );
+        allow delete: if false;
+      }
+    }
+
+    match /reviews/{jobId} {
+      allow get: if isValidId(jobId) && resource != null && (
+        existing().isPublic == true
+        || (isSignedIn() && (
+          existing().customerId == request.auth.uid
+          || existing().workerId == request.auth.uid
+        ))
+      );
+      allow list: if resource.data.isPublic == true
+        || (isSignedIn() && (
+          resource.data.customerId == request.auth.uid
+          || resource.data.workerId == request.auth.uid
+        ));
+      allow create: if isVerified()
+        && isValidId(jobId)
+        && isValidReview(incoming())
+        && incoming().jobId == jobId
+        && incoming().customerId == request.auth.uid
+        && incoming().isPublic == true
+        && incoming().createdAt == request.time
+        && get(/databases/$(database)/documents/jobs/$(jobId)).data.status == 'completed'
+        && get(/databases/$(database)/documents/jobs/$(jobId)).data.customerId == request.auth.uid
+        && get(/databases/$(database)/documents/jobs/$(jobId)).data.assignedWorkerId == incoming().workerId;
+      allow update, delete: if false;
+    }
+
+    match /conversations/{conversationId} {
+      allow get: if isSignedIn() && isValidId(conversationId) && (
+        (resource == null && conversationId.matches('.*' + request.auth.uid + '.*'))
+        || (resource != null && request.auth.uid in existing().participantIds)
+      );
+      allow list: if isSignedIn() && (
+        request.auth.uid in resource.data.participantIds
+      );
+      allow create: if isVerified()
+        && isValidId(conversationId)
+        && isValidConversation(incoming())
+        && incoming().id == conversationId
+        && (request.auth.uid == incoming().clientId || request.auth.uid == incoming().workerId)
+        && incoming().clientId != incoming().workerId
+        && exists(/databases/$(database)/documents/workers/$(incoming().workerId))
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(conversationId)
+        && isValidConversation(incoming())
+        && request.auth.uid in existing().participantIds
+        && incoming().id == existing().id
+        && incoming().clientId == existing().clientId
+        && incoming().workerId == existing().workerId
+        && incoming().participantIds == existing().participantIds
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'lastMessageText',
+          'lastSenderId',
+          'lastMessageAt',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        allow get: if isSignedIn() && isValidId(conversationId) && isValidId(messageId) && (
+          request.auth.uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participantIds
+        );
+        allow list: if isSignedIn() && (
+          resource.data.clientId == request.auth.uid
+          || resource.data.workerId == request.auth.uid
+        );
+        allow create: if isVerified()
+          && isValidId(conversationId)
+          && isValidId(messageId)
+          && isValidInboxMessage(incoming())
+          && incoming().id == messageId
+          && incoming().conversationId == conversationId
+          && incoming().senderId == request.auth.uid
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && request.auth.uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participantIds
+          && incoming().clientId == get(/databases/$(database)/documents/conversations/$(conversationId)).data.clientId
+          && incoming().workerId == get(/databases/$(database)/documents/conversations/$(conversationId)).data.workerId
+          && (
+            (
+              incoming().kind == 'text'
+              && incoming().text.size() >= 1
+              && incoming().offerStatus == 'none'
+              && incoming().clientAccepted == false
+              && incoming().workerAccepted == false
+              && incoming().linkedJobId == ''
+            )
+            || (
+              incoming().kind == 'voice_note'
+              && 'voiceDataUrl' in incoming()
+              && isValidVoiceDataUrl(incoming().voiceDataUrl)
+              && incoming().offerStatus == 'none'
+              && incoming().clientAccepted == false
+              && incoming().workerAccepted == false
+              && incoming().linkedJobId == ''
+            )
+            || (
+              incoming().kind == 'photo'
+              && 'photoDataUrl' in incoming()
+              && isValidTaskPhotoDataUrl(incoming().photoDataUrl)
+              && (!('photoTag' in incoming()) || incoming().photoTag in ['issue_closeup', 'before_repair', 'in_progress', 'after_repair', 'parts_needed'])
+              && incoming().offerStatus == 'none'
+              && incoming().clientAccepted == false
+              && incoming().workerAccepted == false
+              && incoming().linkedJobId == ''
+            )
+            || (
+              incoming().kind == 'arrival_update'
+              && 'arrivalStatus' in incoming()
+              && incoming().arrivalStatus in ['proposing_time', 'on_the_way', 'arrived', 'rescheduled']
+              && 'arrivalTimeLabel' in incoming()
+              && incoming().arrivalTimeLabel is string
+              && incoming().arrivalTimeLabel.size() >= 2
+              && incoming().arrivalTimeLabel.size() <= 80
+              && incoming().offerStatus == 'none'
+              && incoming().clientAccepted == false
+              && incoming().workerAccepted == false
+              && incoming().linkedJobId == ''
+            )
+            || (
+              incoming().kind == 'custom_offer'
+              && incoming().offerStatus == 'pending'
+              && incoming().offerWorkTitle.size() >= 3
+              && incoming().offerPrice >= 100
+              && incoming().linkedJobId == ''
+              && (
+                (
+                  request.auth.uid == incoming().clientId
+                  && incoming().clientAccepted == true
+                  && incoming().workerAccepted == false
+                )
+                || (
+                  request.auth.uid == incoming().workerId
+                  && incoming().workerAccepted == true
+                  && incoming().clientAccepted == false
+                )
+              )
+            )
+          );
+        allow update: if isVerified()
+          && isValidId(conversationId)
+          && isValidId(messageId)
+          && isValidInboxMessage(incoming())
+          && request.auth.uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participantIds
+          && existing().kind == 'custom_offer'
+          && existing().offerStatus == 'pending'
+          && incoming().id == existing().id
+          && incoming().conversationId == existing().conversationId
+          && incoming().clientId == existing().clientId
+          && incoming().workerId == existing().workerId
+          && incoming().senderId == existing().senderId
+          && incoming().senderName == existing().senderName
+          && incoming().kind == existing().kind
+          && incoming().text == existing().text
+          && incoming().offerServiceType == existing().offerServiceType
+          && incoming().offerCustomServiceName == existing().offerCustomServiceName
+          && incoming().offerWorkTitle == existing().offerWorkTitle
+          && incoming().offerWorkDetails == existing().offerWorkDetails
+          && incoming().offerPrice == existing().offerPrice
+          && incoming().offerCity == existing().offerCity
+          && incoming().offerArea == existing().offerArea
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            (
+              incoming().offerStatus == 'declined'
+              && incoming().diff(existing()).affectedKeys().hasOnly(['offerStatus', 'updatedAt'])
+            )
+            || (
+              request.auth.uid == existing().clientId
+              && existing().workerAccepted == true
+              && incoming().clientAccepted == true
+              && incoming().workerAccepted == true
+              && incoming().offerStatus == 'active'
+              && isValidId(incoming().linkedJobId)
+              && existsAfter(/databases/$(database)/documents/jobs/$(incoming().linkedJobId))
+              && getAfter(/databases/$(database)/documents/jobs/$(incoming().linkedJobId)).data.status == 'in_progress'
+              && getAfter(/databases/$(database)/documents/jobs/$(incoming().linkedJobId)).data.agreedPrice == existing().offerPrice
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'clientAccepted',
+                'offerStatus',
+                'linkedJobId',
+                'updatedAt'
+              ])
+            )
+            || (
+              request.auth.uid == existing().workerId
+              && existing().clientAccepted == true
+              && incoming().workerAccepted == true
+              && incoming().clientAccepted == true
+              && incoming().offerStatus == 'active'
+              && isValidId(incoming().linkedJobId)
+              && existsAfter(/databases/$(database)/documents/jobs/$(incoming().linkedJobId))
+              && getAfter(/databases/$(database)/documents/jobs/$(incoming().linkedJobId)).data.status == 'in_progress'
+              && getAfter(/databases/$(database)/documents/jobs/$(incoming().linkedJobId)).data.agreedPrice == existing().offerPrice
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'workerAccepted',
+                'offerStatus',
+                'linkedJobId',
+                'updatedAt'
+              ])
+            )
+          );
+        allow delete: if false;
+      }
+    }
+
+    match /referralCodes/{code} {
+      allow get: if isSignedIn() && isValidReferralCodeStr(code);
+      allow list: if false;
+      allow create: if isVerified()
+        && isValidReferralCodeStr(code)
+        && isValidReferralCode(incoming())
+        && incoming().code == code
+        && incoming().uid == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /referrals/{referredUid} {
+      allow get: if isSignedIn() && isValidId(referredUid) && resource != null && (
+        isOwner(referredUid)
+        || existing().referrerUid == request.auth.uid
+        || isStaff()
+      );
+      allow list: if isSignedIn() && (
+        resource.data.referrerUid == request.auth.uid
+        || resource.data.referredUid == request.auth.uid
+        || isStaff()
+      );
+      allow create: if isVerified()
+        && isValidId(referredUid)
+        && isOwner(referredUid)
+        && isValidReferralClaim(incoming())
+        && incoming().referredUid == request.auth.uid
+        && incoming().referrerUid != request.auth.uid
+        && incoming().bonusPkr == 200
+        && incoming().status == 'credited'
+        && incoming().createdAt == request.time
+        && isValidReferralCodeStr(incoming().code)
+        && exists(/databases/$(database)/documents/referralCodes/$(incoming().code))
+        && get(/databases/$(database)/documents/referralCodes/$(incoming().code)).data.uid == incoming().referrerUid;
+      allow update, delete: if false;
+    }
+  }
+}

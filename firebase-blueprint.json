@@ -1,0 +1,1618 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account profile containing PII isolated from public marketplace listings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "defaultArea": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "address": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "accountType": {
+          "type": "string",
+          "enum": ["customer", "worker", "both"]
+        },
+        "cnicSubmitted": {
+          "type": "boolean"
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "verificationNotes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "verifiedBy": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "favoriteWorkerIds": {
+          "type": "array",
+          "description": "List of saved favorite worker UIDs for quick Book Again."
+        },
+        "trustedContacts": {
+          "type": "array",
+          "description": "Up to 5 trusted emergency contacts saved by the user for Safety Shield live visit sharing."
+        },
+        "savedPlaces": {
+          "type": "array",
+          "description": "Up to 6 saved service locations (Home, Office, etc.) with city, area, address, and optional lat/lng."
+        },
+        "referralCode": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 16
+        },
+        "referredByCode": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 16
+        },
+        "referralCreditPkr": {
+          "type": "number"
+        },
+        "referralCount": {
+          "type": "number"
+        },
+        "acceptedTermsAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "phone",
+        "defaultArea",
+        "address",
+        "accountType",
+        "acceptedTermsAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkerProfile": {
+      "title": "WorkerProfile",
+      "description": "Public skilled worker listing with worker title, trades, and optional live map coordinates, excluding private PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "workerTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "photoUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "primaryTrade": {
+          "type": "string",
+          "enum": [
+            "plumber",
+            "carpenter",
+            "cleaner",
+            "ironer",
+            "electrician",
+            "painter",
+            "ac_repair",
+            "handyman",
+            "other"
+          ]
+        },
+        "trades": {
+          "type": "array",
+          "description": "Up to 4 service trades offered by the worker."
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "area": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "locationName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 140
+        },
+        "baseRate": {
+          "type": "number"
+        },
+        "experienceYears": {
+          "type": "number"
+        },
+        "bio": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "isAvailable": {
+          "type": "boolean"
+        },
+        "isVerified": {
+          "type": "boolean",
+          "description": "Server/staff-verified worker badge flag displayed on profile and marketplace."
+        },
+        "verificationBadgeStatus": {
+          "type": "string",
+          "enum": ["unverified", "pending", "verified", "rejected"]
+        },
+        "certificationTitle": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "verificationDocCount": {
+          "type": "number"
+        },
+        "verificationFeedback": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "verifiedBy": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completedJobsCount": {
+          "type": "number",
+          "description": "Total verified completed jobs synced for public completion rate calculation."
+        },
+        "cancelledJobsCount": {
+          "type": "number",
+          "description": "Total worker-attributed cancelled jobs synced for public completion rate calculation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "workerTitle",
+        "photoUrl",
+        "primaryTrade",
+        "trades",
+        "city",
+        "area",
+        "baseRate",
+        "experienceYears",
+        "bio",
+        "isAvailable",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ServiceJob": {
+      "title": "ServiceJob",
+      "description": "Customer service request with structured work scope, optional custom service name, map coordinates, offered price, and payment status.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "serviceType": {
+          "type": "string",
+          "enum": [
+            "plumber",
+            "carpenter",
+            "cleaner",
+            "ironer",
+            "electrician",
+            "painter",
+            "ac_repair",
+            "handyman",
+            "other"
+          ]
+        },
+        "customServiceName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "scopeItems": {
+          "type": "array",
+          "description": "Structured work checklist items (1 to 10)."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 600
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "area": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "locationName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 140
+        },
+        "urgency": {
+          "type": "string",
+          "enum": ["now", "today", "scheduled"]
+        },
+        "scheduledFor": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "offeredPrice": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "accepted", "in_progress", "completed", "cancelled"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["unpaid", "paid"]
+        },
+        "assignedWorkerId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "assignedWorkerName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "agreedPrice": {
+          "type": "number"
+        },
+        "preferredWorkerId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "sourceConversationId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "sourceOfferId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "siteAccessConfirmed": {
+          "type": "boolean",
+          "description": "Customer verified clear workspace and building/gate access before posting."
+        },
+        "equipmentReadyConfirmed": {
+          "type": "boolean",
+          "description": "Customer verified required customer-supplied materials/utilities or tool readiness before posting."
+        },
+        "readinessNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200,
+          "description": "Optional note about available ladders, parking, supplies, or access instructions shown to workers before bidding."
+        },
+        "issuePhotoDataUrls": {
+          "type": "array",
+          "description": "Up to 2 compressed issue photos uploaded by customer."
+        },
+        "completionPhotoDataUrls": {
+          "type": "array",
+          "description": "Up to 2 compressed completion proof photos uploaded by worker."
+        },
+        "voiceNoteDataUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 450000
+        },
+        "voiceNoteDurationSec": {
+          "type": "number"
+        },
+        "timeWindow": {
+          "type": "string",
+          "enum": ["morning", "afternoon", "evening", "night"]
+        },
+        "recurrence": {
+          "type": "string",
+          "enum": ["once", "weekly", "biweekly", "monthly"]
+        },
+        "verifiedArrivalPin": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 4
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cash", "jazzcash", "easypaisa", "bank_transfer"]
+        },
+        "paymentReference": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "boostCount": {
+          "type": "number",
+          "description": "Number of times the customer boosted the open job offeredPrice."
+        },
+        "cancellationReason": {
+          "type": "string",
+          "enum": [
+            "worker_delayed",
+            "found_elsewhere",
+            "price_changed",
+            "schedule_changed",
+            "customer_unresponsive",
+            "safety_concern",
+            "other"
+          ]
+        },
+        "cancellationNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "cancelledByRole": {
+          "type": "string",
+          "enum": ["customer", "worker"]
+        },
+        "photoVerificationVerdict": {
+          "type": "string",
+          "enum": ["looks_completed", "unclear", "doesnt_match"]
+        },
+        "photoVerificationSummary": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "photoVerificationAtMs": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "customerId",
+        "customerName",
+        "serviceType",
+        "customServiceName",
+        "title",
+        "scopeItems",
+        "description",
+        "city",
+        "area",
+        "urgency",
+        "scheduledFor",
+        "offeredPrice",
+        "status",
+        "paymentStatus",
+        "assignedWorkerId",
+        "assignedWorkerName",
+        "agreedPrice",
+        "preferredWorkerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JobContact": {
+      "title": "JobContact",
+      "description": "Isolated street address and phone number for a job, visible only to the customer and assigned worker.",
+      "type": "object",
+      "properties": {
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "address": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 250
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["customerId", "address", "phone", "notes", "updatedAt"]
+    },
+    "WorkerOffer": {
+      "title": "WorkerOffer",
+      "description": "Counter-offer submitted by a registered worker on an open service job.",
+      "type": "object",
+      "properties": {
+        "workerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "workerTrade": {
+          "type": "string",
+          "enum": [
+            "plumber",
+            "carpenter",
+            "cleaner",
+            "ironer",
+            "electrician",
+            "painter",
+            "ac_repair",
+            "handyman",
+            "other"
+          ]
+        },
+        "jobId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "proposedPrice": {
+          "type": "number"
+        },
+        "etaMinutes": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 250
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "declined", "withdrawn"]
+        },
+        "expiresAtMs": {
+          "type": "number",
+          "description": "Client-anchored epoch millisecond deadline for offer validity countdowns."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "workerId",
+        "workerName",
+        "workerTrade",
+        "jobId",
+        "customerId",
+        "proposedPrice",
+        "etaMinutes",
+        "note",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JobReview": {
+      "title": "JobReview",
+      "description": "Immutable rating and feedback submitted by a customer after a job is completed.",
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "serviceType": {
+          "type": "string",
+          "enum": [
+            "plumber",
+            "carpenter",
+            "cleaner",
+            "ironer",
+            "electrician",
+            "painter",
+            "ac_repair",
+            "handyman",
+            "other"
+          ]
+        },
+        "rating": {
+          "type": "number"
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "behaviorRating": {
+          "type": "number"
+        },
+        "behaviorComment": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "jobId",
+        "workerId",
+        "customerId",
+        "customerName",
+        "serviceType",
+        "rating",
+        "comment",
+        "isPublic",
+        "createdAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct messaging thread between a client and a registered worker.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "workerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "workerTitle": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "participantIds": {
+          "type": "array",
+          "description": "Exact 2-element array [clientId, workerId]."
+        },
+        "lastMessageText": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "lastSenderId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "clientId",
+        "clientName",
+        "workerId",
+        "workerName",
+        "workerTitle",
+        "participantIds",
+        "lastMessageText",
+        "lastSenderId",
+        "lastMessageAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InboxMessage": {
+      "title": "InboxMessage",
+      "description": "Chat message or dual-acceptance custom work & price offer inside a Conversation.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["text", "custom_offer", "voice_note", "photo", "arrival_update"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 800
+        },
+        "offerServiceType": {
+          "type": "string",
+          "enum": [
+            "plumber",
+            "carpenter",
+            "cleaner",
+            "ironer",
+            "electrician",
+            "painter",
+            "ac_repair",
+            "handyman",
+            "other"
+          ]
+        },
+        "offerCustomServiceName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "offerWorkTitle": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "offerWorkDetails": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "offerPrice": {
+          "type": "number"
+        },
+        "offerCity": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "offerArea": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "clientAccepted": {
+          "type": "boolean"
+        },
+        "workerAccepted": {
+          "type": "boolean"
+        },
+        "offerStatus": {
+          "type": "string",
+          "enum": ["none", "pending", "active", "declined"]
+        },
+        "linkedJobId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "voiceDataUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 450000
+        },
+        "voiceDurationSec": {
+          "type": "number"
+        },
+        "voiceTranscript": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 600
+        },
+        "photoDataUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 130000
+        },
+        "photoTag": {
+          "type": "string",
+          "enum": ["issue_closeup", "before_repair", "in_progress", "after_repair", "parts_needed"]
+        },
+        "arrivalStatus": {
+          "type": "string",
+          "enum": ["proposing_time", "on_the_way", "arrived", "rescheduled"]
+        },
+        "arrivalTimeLabel": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "arrivalEtaMinutes": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "conversationId",
+        "clientId",
+        "workerId",
+        "senderId",
+        "senderName",
+        "kind",
+        "text",
+        "offerServiceType",
+        "offerCustomServiceName",
+        "offerWorkTitle",
+        "offerWorkDetails",
+        "offerPrice",
+        "offerCity",
+        "offerArea",
+        "clientAccepted",
+        "workerAccepted",
+        "offerStatus",
+        "linkedJobId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserKyc": {
+      "title": "UserKyc",
+      "description": "Owner-only encrypted/compressed CNIC front and back identity images required for account verification.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cnicFrontDataUrl": {
+          "type": "string",
+          "minLength": 30,
+          "maxLength": 350000
+        },
+        "cnicBackDataUrl": {
+          "type": "string",
+          "minLength": 30,
+          "maxLength": 350000
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "cnicFrontDataUrl",
+        "cnicBackDataUrl",
+        "submittedAt",
+        "updatedAt"
+      ]
+    },
+    "WorkerCredentials": {
+      "title": "WorkerCredentials",
+      "description": "Private certification and ID documents uploaded by workers for Verified Badge approval.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "docs": {
+          "type": "array",
+          "description": "1 to 3 uploaded certifications or ID documents."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "verified", "rejected"]
+        },
+        "reviewNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "reviewedBy": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "docs", "status", "reviewNote", "reviewedBy", "submittedAt", "updatedAt"]
+    },
+    "WorkerFcmRegistration": {
+      "title": "WorkerFcmRegistration",
+      "description": "Owner-only Firebase Cloud Messaging device token, role mode, area, and trade subscription preferences for push notifications.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "token": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 512
+        },
+        "permission": {
+          "type": "string",
+          "enum": ["default", "granted", "denied"]
+        },
+        "pushEnabled": {
+          "type": "boolean"
+        },
+        "subscribedTrades": {
+          "type": "array",
+          "description": "Trade IDs the worker receives push notifications for."
+        },
+        "roleMode": {
+          "type": "string",
+          "enum": ["customer", "worker", "both"]
+        },
+        "subscribedCity": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "subscribedArea": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "userAgent": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "token",
+        "permission",
+        "pushEnabled",
+        "subscribedTrades",
+        "userAgent",
+        "updatedAt"
+      ]
+    },
+    "WorkerNotification": {
+      "title": "WorkerNotification",
+      "description": "Owner-only Firestore notification record generated for real-time customer task acceptance alerts and worker area-matched job offers.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "new_job_match",
+            "direct_job_request",
+            "inbox_offer",
+            "bid_accepted",
+            "worker_accepted_task",
+            "worker_offer_received",
+            "worker_started_task"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "jobId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "uid",
+        "kind",
+        "title",
+        "body",
+        "jobId",
+        "conversationId",
+        "read",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Verified platform staff access record controlling access to the Admin Dashboard.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "moderator"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "role",
+        "active",
+        "addedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DisputeReport": {
+      "title": "DisputeReport",
+      "description": "User-reported safety, quality, pricing, or conduct dispute reviewed by verified staff.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "jobId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "jobTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "reporterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reporterName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "reporterRole": {
+          "type": "string",
+          "enum": ["customer", "worker"]
+        },
+        "reportedUserId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "reportedUserName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "pricing_dispute",
+            "no_show",
+            "work_quality",
+            "safety_conduct",
+            "payment_issue",
+            "other"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 800
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "investigating", "resolved", "dismissed"]
+        },
+        "resolutionNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "resolvedBy": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "resolvedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "jobId",
+        "jobTitle",
+        "reporterId",
+        "reporterName",
+        "reporterRole",
+        "reportedUserId",
+        "reportedUserName",
+        "category",
+        "description",
+        "status",
+        "resolutionNote",
+        "resolvedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Public or signed-in user inquiry, feedback, or complaint routed to verified Kaam staff in Admin Dashboard.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderUid": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "senderEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "senderPhone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "complaint",
+            "safety_report",
+            "account_support",
+            "general_inquiry",
+            "feedback"
+          ]
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1200
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "in_review", "resolved"]
+        },
+        "adminNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "handledBy": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "resolvedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "senderUid",
+        "senderName",
+        "senderEmail",
+        "senderPhone",
+        "category",
+        "subject",
+        "message",
+        "status",
+        "adminNote",
+        "handledBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JobArrivalPin": {
+      "title": "JobArrivalPin",
+      "description": "Private 4-digit arrival verification PIN shared by customer upon worker arrival.",
+      "type": "object",
+      "properties": {
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assignedWorkerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "pin": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 4,
+          "pattern": "^\\d{4}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["customerId", "assignedWorkerId", "pin", "createdAt", "updatedAt"]
+    },
+    "ReferralCode": {
+      "title": "ReferralCode",
+      "description": "Public lookup record mapping a referral code to its owner UID.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16,
+          "pattern": "^[A-Z0-9]{4,16}$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["code", "uid", "displayName", "createdAt"]
+    },
+    "ReferralClaim": {
+      "title": "ReferralClaim",
+      "description": "Immutable referral reward claim record linking referred user to referrer.",
+      "type": "object",
+      "properties": {
+        "referredUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "referredName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "referrerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16
+        },
+        "bonusPkr": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["credited"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["referredUid", "referredName", "referrerUid", "code", "bonusPkr", "status", "createdAt"]
+    },
+    "SiteThemeConfig": {
+      "title": "SiteThemeConfig",
+      "description": "Global platform occasion theme configuration managed by verified admins.",
+      "type": "object",
+      "properties": {
+        "occasionTheme": {
+          "type": "string",
+          "enum": ["simple", "christmas", "iqbal_day", "quaid_day", "basant", "eid", "independence_day"]
+        },
+        "customNote": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["occasionTheme", "customNote", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Verified Kaam staff and admin roster controlling access to moderation tools."
+    },
+    "/siteConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SiteThemeConfig" },
+      "description": "Publicly readable platform theme setting (configId='theme') updated only by verified admins."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account documents owned by userId."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserKyc" },
+      "description": "Owner-only private KYC CNIC documents (docId='kyc'), worker credential uploads (docId='workerCredentials'), and FCM push registration tokens (docId='fcm')."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/WorkerNotification" },
+      "description": "Owner-only real-time notification feed for workers receiving new job offers and bid updates."
+    },
+    "/workers/{workerId}": {
+      "schema": { "$ref": "#/entities/WorkerProfile" },
+      "description": "Public worker directory listings keyed by worker UID."
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/ServiceJob" },
+      "description": "Service requests posted by customers or started from mutual inbox custom offers."
+    },
+    "/jobs/{jobId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/JobContact" },
+      "description": "Isolated customer address/phone (docId='contact') and arrival verification PIN (docId='pin')."
+    },
+    "/jobs/{jobId}/offers/{workerId}": {
+      "schema": { "$ref": "#/entities/WorkerOffer" },
+      "description": "Worker price offers submitted on a specific service job."
+    },
+    "/reviews/{jobId}": {
+      "schema": { "$ref": "#/entities/JobReview" },
+      "description": "Immutable verified reviews created once per completed job."
+    },
+    "/disputes/{disputeId}": {
+      "schema": { "$ref": "#/entities/DisputeReport" },
+      "description": "Safety, quality, and pricing dispute reports submitted by participants and moderated by verified staff."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact Us inquiries, support requests, and complaints routed to verified Kaam staff."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Private 1-to-1 client/worker conversation threads."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/InboxMessage" },
+      "description": "Messages, voice notes, and custom work+price offers inside a conversation."
+    },
+    "/referralCodes/{code}": {
+      "schema": { "$ref": "#/entities/ReferralCode" },
+      "description": "Referral code lookup records owned by verified users."
+    },
+    "/referrals/{referredUid}": {
+      "schema": { "$ref": "#/entities/ReferralClaim" },
+      "description": "Verified referral credit claims tracking Rs. 200 signup rewards."
+    }
+  }
+}

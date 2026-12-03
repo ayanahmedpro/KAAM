@@ -1,0 +1,8 @@
+{
+  "name": "Remix کام · Kaam",
+  "description": "Real-time skilled worker service marketplace where customers add structured work details, name their price, and receive live offers from nearby plumbers, carpenters, house cleaners, and ironers.",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

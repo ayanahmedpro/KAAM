@@ -1,0 +1,679 @@
+@import "tailwindcss";
+
+@theme {
+  --color-teal-50: #f0fdf4;
+  --color-teal-100: #dcfce7;
+  --color-teal-200: #bbf7d0;
+  --color-teal-300: #86efac;
+  --color-teal-400: #4ade80;
+  --color-teal-500: #22c55e;
+  --color-teal-600: #056d4b;
+  --color-teal-700: #045a3e;
+  --color-teal-800: #03452f;
+  --color-teal-900: #022c1d;
+  --color-teal-950: #011c12;
+
+  --color-emerald-50: #f0fdf4;
+  --color-emerald-100: #dcfce7;
+  --color-emerald-200: #bbf7d0;
+  --color-emerald-300: #86efac;
+  --color-emerald-400: #4ade80;
+  --color-emerald-500: #22c55e;
+  --color-emerald-600: #056d4b;
+  --color-emerald-700: #045a3e;
+  --color-emerald-800: #03452f;
+  --color-emerald-900: #022c1d;
+  --color-emerald-950: #011c12;
+
+  --color-green-50: #f0fdf4;
+  --color-green-100: #dcfce7;
+  --color-green-200: #bbf7d0;
+  --color-green-300: #86efac;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  --color-green-600: #056d4b;
+  --color-green-700: #045a3e;
+  --color-green-800: #03452f;
+  --color-green-900: #022c1d;
+  --color-green-950: #011c12;
+}
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --font-urdu: "Noto Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+
+    --kaam-page-bg: #fafaf9;
+    --kaam-surface-bg: #ffffff;
+    --kaam-card-tint: #fafaf9;
+    --kaam-border-subtle: #e2e8f0;
+    --kaam-header-bg: rgba(255, 255, 255, 0.95);
+    --kaam-footer-bg: #ffffff;
+    --kaam-accent-secondary: #056d4b;
+    --kaam-banner-bg: #045a3e;
+    --kaam-banner-border: #03452f;
+    --kaam-banner-text: #ffffff;
+    --kaam-banner-badge-bg: rgba(255, 255, 255, 0.16);
+    --kaam-admin-header-bg: #ffffff;
+    --kaam-admin-header-border: #e2e8f0;
+    --kaam-kpi-bg: #ffffff;
+  }
+
+  /* Christmas Occasion Theme: Holly Crimson + Evergreen Pine + Snow Cream */
+  html[data-occasion-theme="christmas"] {
+    --color-teal-50: #fef2f2;
+    --color-teal-100: #fee2e2;
+    --color-teal-200: #fecaca;
+    --color-teal-300: #fca5a5;
+    --color-teal-400: #f87171;
+    --color-teal-500: #dc2626;
+    --color-teal-600: #15803d;
+    --color-teal-700: #166534;
+    --color-teal-800: #14532d;
+    --color-teal-900: #052e16;
+    --color-teal-950: #021a0c;
+
+    --color-emerald-50: #f0fdf4;
+    --color-emerald-100: #dcfce7;
+    --color-emerald-200: #bbf7d0;
+    --color-emerald-600: #b91c1c;
+    --color-emerald-700: #991b1b;
+    --color-emerald-800: #7f1d1d;
+
+    --color-green-50: #f0fdf4;
+    --color-green-100: #dcfce7;
+    --color-green-600: #15803d;
+    --color-green-700: #166534;
+    --color-green-800: #14532d;
+
+    --kaam-page-bg: #fcf9f5;
+    --kaam-surface-bg: #ffffff;
+    --kaam-card-tint: #fef7f4;
+    --kaam-border-subtle: #ead7d0;
+    --kaam-header-bg: rgba(255, 251, 248, 0.96);
+    --kaam-footer-bg: #fffaf7;
+    --kaam-accent-secondary: #b91c1c;
+    --kaam-banner-bg: #7f1d1d;
+    --kaam-banner-border: #991b1b;
+    --kaam-banner-text: #fffdf9;
+    --kaam-banner-badge-bg: rgba(255, 255, 255, 0.16);
+    --kaam-admin-header-bg: #fffaf7;
+    --kaam-admin-header-border: #f3c6c6;
+    --kaam-kpi-bg: #fffdfb;
+  }
+
+  /* Iqbal Day Theme: Heritage Forest + Antique Shaheen Gold + Warm Manuscript Ivory */
+  html[data-occasion-theme="iqbal_day"] {
+    --color-teal-50: #fefce8;
+    --color-teal-100: #fef3c7;
+    --color-teal-200: #fde68a;
+    --color-teal-300: #fcd34d;
+    --color-teal-400: #fbbf24;
+    --color-teal-500: #d97706;
+    --color-teal-600: #047857;
+    --color-teal-700: #064e3b;
+    --color-teal-800: #022c22;
+    --color-teal-900: #021f18;
+    --color-teal-950: #01140f;
+
+    --color-emerald-50: #fefce8;
+    --color-emerald-100: #fef3c7;
+    --color-emerald-200: #fde68a;
+    --color-emerald-600: #b45309;
+    --color-emerald-700: #92400e;
+    --color-emerald-800: #78350f;
+
+    --color-green-50: #ecfdf5;
+    --color-green-100: #d1fae5;
+    --color-green-600: #047857;
+    --color-green-700: #065f46;
+    --color-green-800: #064e3b;
+
+    --kaam-page-bg: #fdfaf2;
+    --kaam-surface-bg: #fffef9;
+    --kaam-card-tint: #fbf5e4;
+    --kaam-border-subtle: #e7dab9;
+    --kaam-header-bg: rgba(254, 252, 245, 0.96);
+    --kaam-footer-bg: #fcf7ea;
+    --kaam-accent-secondary: #b45309;
+    --kaam-banner-bg: #022c22;
+    --kaam-banner-border: #d97706;
+    --kaam-banner-text: #fef3c7;
+    --kaam-banner-badge-bg: rgba(217, 119, 6, 0.25);
+    --kaam-admin-header-bg: #fbf6e8;
+    --kaam-admin-header-border: #e2c77d;
+    --kaam-kpi-bg: #fffdf7;
+  }
+
+  /* Quaid-e-Azam Day Theme: Sovereign Pakistan Green + Crisp Ivory + Crescent Gold */
+  html[data-occasion-theme="quaid_day"] {
+    --color-teal-50: #ecfdf5;
+    --color-teal-100: #d1fae5;
+    --color-teal-200: #a7f3d0;
+    --color-teal-300: #6ee7b7;
+    --color-teal-400: #34d399;
+    --color-teal-500: #10b981;
+    --color-teal-600: #03662c;
+    --color-teal-700: #01411c;
+    --color-teal-800: #012b12;
+    --color-teal-900: #011d0c;
+    --color-teal-950: #001207;
+
+    --color-emerald-50: #ecfdf5;
+    --color-emerald-100: #d1fae5;
+    --color-emerald-200: #a7f3d0;
+    --color-emerald-600: #03662c;
+    --color-emerald-700: #01411c;
+    --color-emerald-800: #012b12;
+
+    --color-green-50: #ecfdf5;
+    --color-green-100: #d1fae5;
+    --color-green-600: #03662c;
+    --color-green-700: #01411c;
+    --color-green-800: #012b12;
+
+    --kaam-page-bg: #f4faf5;
+    --kaam-surface-bg: #ffffff;
+    --kaam-card-tint: #eef7f0;
+    --kaam-border-subtle: #c8e0ce;
+    --kaam-header-bg: rgba(249, 253, 250, 0.96);
+    --kaam-footer-bg: #f2f9f4;
+    --kaam-accent-secondary: #a16207;
+    --kaam-banner-bg: #01411c;
+    --kaam-banner-border: #ca8a04;
+    --kaam-banner-text: #ffffff;
+    --kaam-banner-badge-bg: rgba(255, 255, 255, 0.16);
+    --kaam-admin-header-bg: #eff8f1;
+    --kaam-admin-header-border: #86efac;
+    --kaam-kpi-bg: #ffffff;
+  }
+
+  /* Basant Festival Theme: Sunlit Marigold Yellow + Vibrant Kite Magenta */
+  html[data-occasion-theme="basant"] {
+    --color-teal-50: #fef9c3;
+    --color-teal-100: #fef08a;
+    --color-teal-200: #fde047;
+    --color-teal-300: #facc15;
+    --color-teal-400: #eab308;
+    --color-teal-500: #db2777;
+    --color-teal-600: #db2777;
+    --color-teal-700: #be185d;
+    --color-teal-800: #9d174d;
+    --color-teal-900: #831843;
+    --color-teal-950: #500724;
+
+    --color-emerald-50: #fef9c3;
+    --color-emerald-100: #fef08a;
+    --color-emerald-200: #fde047;
+    --color-emerald-600: #d97706;
+    --color-emerald-700: #b45309;
+    --color-emerald-800: #92400e;
+
+    --color-green-50: #fef9c3;
+    --color-green-100: #fef08a;
+    --color-green-600: #be185d;
+    --color-green-700: #9d174d;
+    --color-green-800: #831843;
+
+    --kaam-page-bg: #fffdf0;
+    --kaam-surface-bg: #ffffff;
+    --kaam-card-tint: #fef9c3;
+    --kaam-border-subtle: #f5d87e;
+    --kaam-header-bg: rgba(255, 253, 240, 0.96);
+    --kaam-footer-bg: #fefce8;
+    --kaam-accent-secondary: #d97706;
+    --kaam-banner-bg: #9d174d;
+    --kaam-banner-border: #eab308;
+    --kaam-banner-text: #fffbeb;
+    --kaam-banner-badge-bg: rgba(250, 204, 21, 0.25);
+    --kaam-admin-header-bg: #fef9c3;
+    --kaam-admin-header-border: #facc15;
+    --kaam-kpi-bg: #fffef7;
+  }
+
+  /* Eid Mubarak Theme: Jewel Emerald + Crescent Gold */
+  html[data-occasion-theme="eid"] {
+    --color-teal-50: #fefce8;
+    --color-teal-100: #fef3c7;
+    --color-teal-200: #fde68a;
+    --color-teal-300: #6ee7b7;
+    --color-teal-400: #34d399;
+    --color-teal-500: #10b981;
+    --color-teal-600: #059669;
+    --color-teal-700: #046c4e;
+    --color-teal-800: #03543f;
+    --color-teal-900: #064e3b;
+    --color-teal-950: #022c22;
+
+    --color-emerald-50: #fefce8;
+    --color-emerald-100: #fef3c7;
+    --color-emerald-200: #fde68a;
+    --color-emerald-600: #b45309;
+    --color-emerald-700: #92400e;
+    --color-emerald-800: #78350f;
+
+    --kaam-page-bg: #fcfaf3;
+    --kaam-surface-bg: #ffffff;
+    --kaam-card-tint: #f8f4e6;
+    --kaam-border-subtle: #e5d8b2;
+    --kaam-header-bg: rgba(252, 250, 243, 0.96);
+    --kaam-footer-bg: #faf6eb;
+    --kaam-accent-secondary: #b45309;
+    --kaam-banner-bg: #064e3b;
+    --kaam-banner-border: #d97706;
+    --kaam-banner-text: #fef3c7;
+    --kaam-banner-badge-bg: rgba(245, 158, 11, 0.22);
+    --kaam-admin-header-bg: #f8f3e3;
+    --kaam-admin-header-border: #d97706;
+    --kaam-kpi-bg: #fffdf8;
+  }
+
+  /* 14 August Independence Day Theme: Pakistan Flag Green + White Crescent & Star */
+  html[data-occasion-theme="independence_day"] {
+    --color-teal-50: #f0fdf4;
+    --color-teal-100: #dcfce7;
+    --color-teal-200: #bbf7d0;
+    --color-teal-300: #86efac;
+    --color-teal-400: #4ade80;
+    --color-teal-500: #16a34a;
+    --color-teal-600: #15803d;
+    --color-teal-700: #01411c;
+    --color-teal-800: #022c15;
+    --color-teal-900: #011c0c;
+    --color-teal-950: #001007;
+
+    --kaam-page-bg: #f2fbf4;
+    --kaam-surface-bg: #ffffff;
+    --kaam-card-tint: #eaf7ed;
+    --kaam-border-subtle: #b7dfc1;
+    --kaam-header-bg: rgba(245, 253, 247, 0.96);
+    --kaam-footer-bg: #eef9f1;
+    --kaam-accent-secondary: #15803d;
+    --kaam-banner-bg: #01411c;
+    --kaam-banner-border: #16a34a;
+    --kaam-banner-text: #ffffff;
+    --kaam-banner-badge-bg: rgba(255, 255, 255, 0.18);
+    --kaam-admin-header-bg: #eaf8ee;
+    --kaam-admin-header-border: #4ade80;
+    --kaam-kpi-bg: #ffffff;
+  }
+
+  html {
+    font-family: var(--font-body);
+    background-color: var(--kaam-page-bg);
+    color: #0f172a;
+    scroll-behavior: smooth;
+    transition:
+      background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body {
+    background-color: var(--kaam-page-bg);
+    color: #0f172a;
+    transition:
+      background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.kaam-page-canvas {
+  background-color: var(--kaam-page-bg);
+  transition:
+    background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kaam-header-bar {
+  background-color: var(--kaam-header-bg);
+  border-color: var(--kaam-border-subtle);
+  transition:
+    background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kaam-footer-bar {
+  background-color: var(--kaam-footer-bg);
+  border-color: var(--kaam-border-subtle);
+  transition:
+    background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kaam-admin-header-card {
+  background-color: var(--kaam-admin-header-bg);
+  border-color: var(--kaam-admin-header-border);
+  transition:
+    background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kaam-kpi-card {
+  background-color: var(--kaam-kpi-bg);
+  border-color: var(--kaam-border-subtle);
+  transition:
+    background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 160ms ease;
+}
+
+html[data-occasion-theme] [class*="rounded-xl"][class*="border"],
+html[data-occasion-theme] [class*="rounded-2xl"][class*="border"] {
+  transition:
+    background-color 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kaam-festival-banner {
+  background-color: var(--kaam-banner-bg);
+  border-color: var(--kaam-banner-border);
+  color: var(--kaam-banner-text);
+  transition:
+    background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kaam-hero-veil {
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--kaam-page-bg) 90%, transparent),
+    color-mix(in srgb, var(--kaam-page-bg) 62%, transparent),
+    color-mix(in srgb, var(--kaam-page-bg) 22%, transparent)
+  );
+  transition: background-color 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes kaam-success-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes kaam-check-circle {
+  0% {
+    stroke-dashoffset: 158;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes kaam-check-mark {
+  0% {
+    stroke-dashoffset: 48;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes kaam-fade-slide-up {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-kaam-success-pop {
+  animation: kaam-success-pop 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-kaam-check-circle {
+  stroke-dasharray: 158;
+  stroke-dashoffset: 158;
+  animation: kaam-check-circle 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-kaam-check-mark {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: kaam-check-mark 280ms cubic-bezier(0.16, 1, 0.3, 1) 160ms forwards;
+}
+
+.animate-kaam-fade-slide-up {
+  animation: kaam-fade-slide-up 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes kaam-kite-glide {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-7deg);
+  }
+  33% {
+    transform: translate3d(18px, -16px, 0) rotate(5deg);
+  }
+  66% {
+    transform: translate3d(-10px, -26px, 0) rotate(-4deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-7deg);
+  }
+}
+
+@keyframes kaam-kite-glide-alt {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(6deg);
+  }
+  50% {
+    transform: translate3d(-20px, -18px, 0) rotate(-6deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(6deg);
+  }
+}
+
+@keyframes kaam-kite-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(4deg);
+  }
+}
+
+@keyframes kaam-snow-fall {
+  0% {
+    transform: translate3d(0, -6vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(18px, 50vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(-8px, 108vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes kaam-lantern-sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes kaam-flag-wave {
+  0%,
+  100% {
+    transform: perspective(220px) rotateY(-5deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: perspective(220px) rotateY(7deg) translate3d(0, -2px, 0);
+  }
+}
+
+@keyframes kaam-shaheen-soar {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg) scale(1);
+  }
+  50% {
+    transform: translate3d(-22px, -14px, 0) rotate(4deg) scale(1.04);
+  }
+}
+
+@keyframes kaam-azadi-rise {
+  0%,
+  100% {
+    transform: translate3d(0, 6px, 0) scale(0.96);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.05);
+  }
+}
+
+@keyframes kaam-twinkle {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes kaam-slow-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-kaam-kite-glide {
+  animation: kaam-kite-glide 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-kaam-kite-glide-alt {
+  animation: kaam-kite-glide-alt 13s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-kaam-kite-bob {
+  animation: kaam-kite-bob 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-kaam-snow-fall {
+  animation: kaam-snow-fall 12s linear infinite;
+  will-change: transform;
+}
+
+.animate-kaam-lantern-sway {
+  animation: kaam-lantern-sway 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-kaam-flag-wave {
+  animation: kaam-flag-wave 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-kaam-shaheen-soar {
+  animation: kaam-shaheen-soar 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-kaam-azadi-rise {
+  animation: kaam-azadi-rise 8.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-kaam-twinkle {
+  animation: kaam-twinkle 2.8s ease-in-out infinite;
+}
+
+.animate-kaam-slow-orbit {
+  animation: kaam-slow-orbit 32s linear infinite;
+  will-change: transform;
+}
+
+@keyframes kaam-stage-crossfade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.kaam-stage-crossfade {
+  animation: kaam-stage-crossfade 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes kaam-toast-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-kaam-toast-in {
+  animation: kaam-toast-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
