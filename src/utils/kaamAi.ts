@@ -1426,4 +1426,68 @@ export function sanitizeGeminiContentsForModel<T extends SanitizableGeminiConten
   return sanitized;
 }
 
+export interface KaamAiAttemptPlanStep {
+  model: string;
+  stream: boolean;
+  backoffMs: number;
+  stripThought: boolean;
+  timeoutMs: number;
+}
+
+export function buildKaamAiModelAttemptPlan(options: {
+  fastModel: string;
+  fallbackModel: string;
+  wantStream: boolean;
+  fastModelCooldownActive: boolean;
+  fastTimeoutMs?: number;
+  fallbackTimeoutMs?: number;
+}): KaamAiAttemptPlanStep[] {
+  const fastTimeoutMs = options.fastTimeoutMs ?? 20_000;
+  const fallbackTimeoutMs = options.fallbackTimeoutMs ?? 22_000;
+
+  if (options.fastModelCooldownActive) {
+    return [
+      {
+        model: options.fallbackModel,
+        stream: options.wantStream,
+        backoffMs: 0,
+        stripThought: false,
+        timeoutMs: fallbackTimeoutMs,
+      },
+      {
+        model: options.fastModel,
+        stream: false,
+        backoffMs: 250,
+        stripThought: false,
+        timeoutMs: fastTimeoutMs,
+      },
+    ];
+  }
+
+  return [
+    {
+      model: options.fastModel,
+      stream: options.wantStream,
+      backoffMs: 0,
+      stripThought: false,
+      timeoutMs: fastTimeoutMs,
+    },
+    {
+      model: options.fallbackModel,
+      stream: false,
+      backoffMs: 200,
+      stripThought: false,
+      timeoutMs: fallbackTimeoutMs,
+    },
+    {
+      model: options.fastModel,
+      stream: false,
+      backoffMs: 500,
+      stripThought: false,
+      timeoutMs: fastTimeoutMs,
+    },
+  ];
+}
+
+
 

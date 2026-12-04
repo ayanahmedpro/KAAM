@@ -13,7 +13,7 @@ import {
   writeBatch,
   type Unsubscribe,
 } from 'firebase/firestore';
-import { db, handleFirestoreError, OperationType } from '../firebase';
+import { auth, db, handleFirestoreError, OperationType } from '../firebase';
 
 function dispatchServerPushEvent(params: {
   eventType:
@@ -86,6 +86,7 @@ import {
   normalizeOccasionThemeId,
   normalizeReferralCode,
   REFERRAL_BONUS_PKR,
+  prepareWorkerOfferWritePlan,
   resolveLocationCoordinates,
   sanitizeText,
   sanitizeThemeCustomNote,
@@ -796,56 +797,68 @@ export async function submitOrUpdateWorkerOffer(params: {
   note: string;
   expiresAtMs?: number;
 }): Promise<void> {
+  if (!auth.currentUser) {
+    throw new Error('Please sign in first to send a price offer.');
+  }
+  if (!auth.currentUser.emailVerified) {
+    throw new Error('Please verify your email address before sending a price offer.');
+  }
+  if (auth.currentUser.uid !== params.worker.uid) {
+    throw new Error('Your signed-in account does not match this worker profile.');
+  }
+  if (params.job.status !== 'open') {
+    throw new Error('This task is no longer open for new offers.');
+  }
+
   const path = `jobs/${params.job.id}/offers/${params.worker.uid}`;
   const offerRef = doc(db, 'jobs', params.job.id, 'offers', params.worker.uid);
-  const price = Math.min(1000000, Math.max(100, Math.round(params.proposedPrice)));
-  const eta = Math.min(1440, Math.max(5, Math.round(params.etaMinutes)));
-  const note = sanitizeText(params.note, 250);
-  const safeExpiry =
-    typeof params.expiresAtMs === 'number' &&
-    Number.isFinite(params.expiresAtMs) &&
-    params.expiresAtMs > 0
-      ? Math.min(9999999999999, Math.round(params.expiresAtMs))
-      : undefined;
+  const workerRef = doc(db, 'workers', params.worker.uid);
+
+  class OfferValidationError extends Error {}
 
   try {
-    const existing = await getDoc(offerRef);
-    if (existing.exists() && existing.data().status === 'pending') {
-      const updatePayload: Record<string, unknown> = {
-        proposedPrice: price,
-        etaMinutes: eta,
-        note,
-        status: 'pending',
+    const [workerSnap, existing] = await Promise.all([getDoc(workerRef), getDoc(offerRef)]);
+    if (!workerSnap.exists()) {
+      throw new OfferValidationError(
+        'Please save your worker profile before sending a price offer.'
+      );
+    }
+
+    const plan = prepareWorkerOfferWritePlan({
+      job: params.job,
+      worker: params.worker,
+      proposedPrice: params.proposedPrice,
+      etaMinutes: params.etaMinutes,
+      note: params.note,
+      expiresAtMs: params.expiresAtMs,
+      hasExistingOffer: existing.exists(),
+      existingOfferStatus: existing.exists() ? String(existing.data().status || '') : null,
+    });
+
+    if (!plan.ok) {
+      throw new OfferValidationError(plan.error);
+    }
+
+    if (plan.mode === 'update') {
+      await updateDoc(offerRef, {
+        ...plan.updateFields,
         updatedAt: serverTimestamp(),
-      };
-      if (safeExpiry !== undefined) {
-        updatePayload.expiresAtMs = safeExpiry;
-      }
-      await updateDoc(offerRef, updatePayload);
+      });
     } else {
-      const createPayload: Record<string, unknown> = {
-        workerId: params.worker.uid,
-        workerName: sanitizeText(params.worker.displayName, 80),
-        workerTrade: params.worker.primaryTrade,
-        jobId: params.job.id,
-        customerId: params.job.customerId,
-        proposedPrice: price,
-        etaMinutes: eta,
-        note,
-        status: 'pending',
+      await setDoc(offerRef, {
+        ...plan.createFields,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
-      };
-      if (safeExpiry !== undefined) {
-        createPayload.expiresAtMs = safeExpiry;
-      }
-      await setDoc(offerRef, createPayload);
+      });
     }
     void dispatchServerPushEvent({
       eventType: 'worker_offer_submitted',
       jobId: params.job.id,
     });
   } catch (error) {
+    if (error instanceof OfferValidationError) {
+      throw error;
+    }
     handleFirestoreError(error, OperationType.WRITE, path);
   }
 }

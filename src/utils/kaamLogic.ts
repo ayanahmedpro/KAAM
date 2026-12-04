@@ -6148,3 +6148,138 @@ export function partitionHiredJobs(
     completedHiredCount,
   };
 }
+
+const VALID_TRADE_ID_SET = new Set<ServiceTradeId>([
+  'plumber',
+  'carpenter',
+  'cleaner',
+  'ironer',
+  'electrician',
+  'painter',
+  'ac_repair',
+  'handyman',
+  'other',
+]);
+
+const SAFE_FIRESTORE_ID_REGEX = /^[a-zA-Z0-9_-]{1,128}$/;
+
+export interface WorkerOfferUpdateFields {
+  proposedPrice: number;
+  etaMinutes: number;
+  note: string;
+  status: 'pending';
+  expiresAtMs?: number;
+}
+
+export interface WorkerOfferCreateFields extends WorkerOfferUpdateFields {
+  workerId: string;
+  workerName: string;
+  workerTrade: ServiceTradeId;
+  jobId: string;
+  customerId: string;
+}
+
+export type PrepareWorkerOfferResult =
+  | {
+      ok: true;
+      mode: 'create' | 'update';
+      updateFields: WorkerOfferUpdateFields;
+      createFields: WorkerOfferCreateFields;
+    }
+  | {
+      ok: false;
+      error: string;
+    };
+
+export function prepareWorkerOfferWritePlan(params: {
+  job: Pick<ServiceJob, 'id' | 'customerId' | 'status' | 'offeredPrice'>;
+  worker: Pick<WorkerProfile, 'uid' | 'displayName' | 'primaryTrade'>;
+  proposedPrice: number;
+  etaMinutes: number;
+  note: string;
+  expiresAtMs?: number;
+  hasExistingOffer?: boolean;
+  existingOfferStatus?: string | null;
+}): PrepareWorkerOfferResult {
+  if (params.job.status !== 'open') {
+    return {
+      ok: false,
+      error: 'This task is no longer open for new offers.',
+    };
+  }
+  if (
+    !SAFE_FIRESTORE_ID_REGEX.test(params.job.id || '') ||
+    !SAFE_FIRESTORE_ID_REGEX.test(params.job.customerId || '') ||
+    !SAFE_FIRESTORE_ID_REGEX.test(params.worker.uid || '')
+  ) {
+    return {
+      ok: false,
+      error: 'Invalid task or worker profile identifier.',
+    };
+  }
+
+  let mode: 'create' | 'update' = 'create';
+  if (params.hasExistingOffer) {
+    if (params.existingOfferStatus === 'accepted') {
+      return {
+        ok: false,
+        error: 'Your offer has already been accepted for this task.',
+      };
+    }
+    if (params.existingOfferStatus === 'declined') {
+      return {
+        ok: false,
+        error: 'Your earlier offer was declined by the customer.',
+      };
+    }
+    mode = 'update';
+  }
+
+  const fallbackPrice =
+    typeof params.job.offeredPrice === 'number' && Number.isFinite(params.job.offeredPrice)
+      ? params.job.offeredPrice
+      : 500;
+  const rawPrice = Number.isFinite(params.proposedPrice) ? params.proposedPrice : fallbackPrice;
+  const price = Math.min(1000000, Math.max(100, Math.round(rawPrice)));
+
+  const rawEta = Number.isFinite(params.etaMinutes) ? params.etaMinutes : 30;
+  const eta = Math.min(1440, Math.max(5, Math.round(rawEta)));
+
+  const note = sanitizeText(params.note || '', 250);
+  const safeExpiry =
+    typeof params.expiresAtMs === 'number' &&
+    Number.isFinite(params.expiresAtMs) &&
+    params.expiresAtMs > 0
+      ? Math.min(9999999999999, Math.round(params.expiresAtMs))
+      : undefined;
+
+  const workerName = sanitizeText(params.worker.displayName || '', 80) || 'Skilled Worker';
+  const workerTrade: ServiceTradeId = VALID_TRADE_ID_SET.has(params.worker.primaryTrade)
+    ? params.worker.primaryTrade
+    : 'other';
+
+  const updateFields: WorkerOfferUpdateFields = {
+    proposedPrice: price,
+    etaMinutes: eta,
+    note,
+    status: 'pending',
+    ...(safeExpiry !== undefined ? { expiresAtMs: safeExpiry } : {}),
+  };
+
+  const createFields: WorkerOfferCreateFields = {
+    workerId: params.worker.uid,
+    workerName,
+    workerTrade,
+    jobId: params.job.id,
+    customerId: params.job.customerId,
+    ...updateFields,
+  };
+
+  return {
+    ok: true,
+    mode,
+    updateFields,
+    createFields,
+  };
+}
+

@@ -155,6 +155,7 @@ import {
   isValidOccasionThemeId,
   normalizeOccasionThemeId,
   sanitizeThemeCustomNote,
+  prepareWorkerOfferWritePlan,
 } from './kaamLogic';
 import { LANDING_FAQ_ITEMS } from '../data/faq';
 import type {
@@ -3119,3 +3120,88 @@ test('SAFETY_CHECKLIST_SECTIONS, normalizePhotoVerificationResult, formatNeighbo
   assert.equal(part.activeHiredCount, 2);
   assert.equal(part.completedHiredCount, 2);
 });
+
+test('prepareWorkerOfferWritePlan plans create vs update cleanly for withdrawn re-bids and blocks non-open or accepted/declined states', () => {
+  const openJob = {
+    id: 'job_6848d51fa2e847',
+    customerId: 'cust_123',
+    status: 'open' as const,
+    offeredPrice: 1500,
+  };
+  const worker = {
+    uid: '6OIwCrSpqCXSJC2l031ouzLRuBw2',
+    displayName: '  ',
+    primaryTrade: 'plumber' as const,
+  };
+
+  // Fresh offer -> create mode with sanitized fallback workerName
+  const freshPlan = prepareWorkerOfferWritePlan({
+    job: openJob,
+    worker,
+    proposedPrice: 1800,
+    etaMinutes: 25,
+    note: 'Available with tools',
+    expiresAtMs: Date.now() + 20 * 60 * 1000,
+    hasExistingOffer: false,
+  });
+  assert.equal(freshPlan.ok, true);
+  if (freshPlan.ok) {
+    assert.equal(freshPlan.mode, 'create');
+    assert.equal(freshPlan.createFields.workerName, 'Skilled Worker');
+    assert.equal(freshPlan.createFields.proposedPrice, 1800);
+    assert.equal(freshPlan.createFields.status, 'pending');
+  }
+
+  // Withdrawn existing offer -> update mode (never setDoc overwriting createdAt)
+  const withdrawnPlan = prepareWorkerOfferWritePlan({
+    job: openJob,
+    worker: { ...worker, displayName: 'Ustad Tariq' },
+    proposedPrice: Number.NaN,
+    etaMinutes: 2,
+    note: 'Updated rate after re-checking',
+    hasExistingOffer: true,
+    existingOfferStatus: 'withdrawn',
+  });
+  assert.equal(withdrawnPlan.ok, true);
+  if (withdrawnPlan.ok) {
+    assert.equal(withdrawnPlan.mode, 'update');
+    assert.equal(withdrawnPlan.updateFields.proposedPrice, 1500);
+    assert.equal(withdrawnPlan.updateFields.etaMinutes, 5);
+    assert.equal(withdrawnPlan.updateFields.status, 'pending');
+  }
+
+  // Declined & accepted offers are cleanly rejected before hitting Firestore
+  const declinedPlan = prepareWorkerOfferWritePlan({
+    job: openJob,
+    worker,
+    proposedPrice: 1400,
+    etaMinutes: 20,
+    note: '',
+    hasExistingOffer: true,
+    existingOfferStatus: 'declined',
+  });
+  assert.equal(declinedPlan.ok, false);
+
+  const acceptedPlan = prepareWorkerOfferWritePlan({
+    job: openJob,
+    worker,
+    proposedPrice: 1400,
+    etaMinutes: 20,
+    note: '',
+    hasExistingOffer: true,
+    existingOfferStatus: 'accepted',
+  });
+  assert.equal(acceptedPlan.ok, false);
+
+  // Non-open job is cleanly rejected before hitting Firestore
+  const closedJobPlan = prepareWorkerOfferWritePlan({
+    job: { ...openJob, status: 'accepted' },
+    worker,
+    proposedPrice: 1400,
+    etaMinutes: 20,
+    note: '',
+    hasExistingOffer: false,
+  });
+  assert.equal(closedJobPlan.ok, false);
+});
+

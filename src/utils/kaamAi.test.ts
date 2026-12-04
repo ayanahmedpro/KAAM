@@ -4,6 +4,7 @@ import type { ServiceJob, WorkerProfile } from '../types/kaam';
 import {
   buildCompletedJobHistorySummary,
   buildKaamAiCatalogPricingSnapshot,
+  buildKaamAiModelAttemptPlan,
   buildKaamAiSystemInstruction,
   buildKaamAiWorkerProfileContext,
   buildWorkerCompletedHistoryContext,
@@ -650,6 +651,42 @@ test('parseApiJsonResponse handles Vercel NOT_FOUND 404 text, HTML gateway respo
   assert.equal(parsedOk.ok, true);
   assert.equal(parsedOk.data?.transcript, 'Kitchen tap leaking');
 });
+
+test('buildKaamAiModelAttemptPlan prioritizes low-latency primary model, honors cooldown, and bounds attempt timeouts', () => {
+  const normalPlan = buildKaamAiModelAttemptPlan({
+    fastModel: 'gemini-3.1-flash-lite',
+    fallbackModel: 'gemini-4-hydrogen',
+    wantStream: true,
+    fastModelCooldownActive: false,
+    fastTimeoutMs: 20_000,
+    fallbackTimeoutMs: 22_000,
+  });
+
+  assert.equal(normalPlan.length, 3);
+  assert.equal(normalPlan[0].model, 'gemini-3.1-flash-lite');
+  assert.equal(normalPlan[0].stream, true);
+  assert.equal(normalPlan[0].timeoutMs, 20_000);
+  assert.equal(normalPlan[1].model, 'gemini-4-hydrogen');
+  assert.equal(normalPlan[1].stripThought, false);
+  assert.equal(normalPlan[2].model, 'gemini-3.1-flash-lite');
+  assert.equal(normalPlan[2].stripThought, false);
+
+  const cooldownPlan = buildKaamAiModelAttemptPlan({
+    fastModel: 'gemini-3.1-flash-lite',
+    fallbackModel: 'gemini-4-hydrogen',
+    wantStream: true,
+    fastModelCooldownActive: true,
+    fastTimeoutMs: 20_000,
+    fallbackTimeoutMs: 22_000,
+  });
+
+  assert.equal(cooldownPlan.length, 2);
+  assert.equal(cooldownPlan[0].model, 'gemini-4-hydrogen');
+  assert.equal(cooldownPlan[0].stream, true);
+  assert.equal(cooldownPlan[1].model, 'gemini-3.1-flash-lite');
+  assert.ok(cooldownPlan.reduce((sum, s) => sum + s.timeoutMs + s.backoffMs, 0) < 48_000);
+});
+
 
 
 

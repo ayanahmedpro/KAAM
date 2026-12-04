@@ -650,6 +650,9 @@ service cloud.firestore {
           'cancellationReason',
           'cancellationNote',
           'cancelledByRole',
+          'photoVerificationVerdict',
+          'photoVerificationSummary',
+          'photoVerificationAtMs',
           'createdAt',
           'updatedAt'
         ])
@@ -696,6 +699,9 @@ service cloud.firestore {
         && (!('cancellationReason' in data) || data.cancellationReason in ['worker_delayed', 'found_elsewhere', 'price_changed', 'schedule_changed', 'customer_unresponsive', 'safety_concern', 'other'])
         && (!('cancellationNote' in data) || (data.cancellationNote is string && data.cancellationNote.size() <= 200))
         && (!('cancelledByRole' in data) || data.cancelledByRole in ['customer', 'worker'])
+        && (!('photoVerificationVerdict' in data) || data.photoVerificationVerdict in ['looks_completed', 'unclear', 'doesnt_match'])
+        && (!('photoVerificationSummary' in data) || (data.photoVerificationSummary is string && data.photoVerificationSummary.size() <= 300))
+        && (!('photoVerificationAtMs' in data) || (data.photoVerificationAtMs is number && data.photoVerificationAtMs >= 0 && data.photoVerificationAtMs <= 9999999999999))
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -782,6 +788,8 @@ service cloud.firestore {
           'serviceType',
           'rating',
           'comment',
+          'behaviorRating',
+          'behaviorComment',
           'isPublic',
           'createdAt'
         ])
@@ -792,6 +800,8 @@ service cloud.firestore {
         && isValidTrade(data.serviceType)
         && data.rating is number && data.rating >= 1 && data.rating <= 5
         && data.comment is string && data.comment.size() <= 300
+        && (!('behaviorRating' in data) || (data.behaviorRating is number && data.behaviorRating >= 1 && data.behaviorRating <= 5))
+        && (!('behaviorComment' in data) || (data.behaviorComment is string && data.behaviorComment.size() <= 300))
         && data.isPublic is bool && data.isPublic == true
         && data.createdAt is timestamp;
     }
@@ -890,6 +900,7 @@ service cloud.firestore {
           'linkedJobId',
           'voiceDataUrl',
           'voiceDurationSec',
+          'voiceTranscript',
           'photoDataUrl',
           'photoTag',
           'arrivalStatus',
@@ -919,6 +930,7 @@ service cloud.firestore {
         && data.linkedJobId is string && data.linkedJobId.size() <= 128
         && (!('voiceDataUrl' in data) || data.voiceDataUrl == '' || isValidVoiceDataUrl(data.voiceDataUrl))
         && (!('voiceDurationSec' in data) || (data.voiceDurationSec is number && data.voiceDurationSec >= 0 && data.voiceDurationSec <= 60))
+        && (!('voiceTranscript' in data) || (data.voiceTranscript is string && data.voiceTranscript.size() <= 600))
         && (!('photoDataUrl' in data) || data.photoDataUrl == '' || isValidTaskPhotoDataUrl(data.photoDataUrl))
         && (!('photoTag' in data) || data.photoTag in ['issue_closeup', 'before_repair', 'in_progress', 'after_repair', 'parts_needed'])
         && (!('arrivalStatus' in data) || data.arrivalStatus in ['proposing_time', 'on_the_way', 'arrived', 'rescheduled'])
@@ -1465,6 +1477,18 @@ service cloud.firestore {
           isStaff()
           || (
             existing().status != 'cancelled'
+            && (existing().customerId == request.auth.uid || existing().assignedWorkerId == request.auth.uid)
+            && (existing().status == 'in_progress' || existing().status == 'completed')
+            && incoming().status == existing().status
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'photoVerificationVerdict',
+              'photoVerificationSummary',
+              'photoVerificationAtMs',
+              'updatedAt'
+            ])
+          )
+          || (
+            existing().status != 'cancelled'
             && !(existing().status == 'completed' && existing().paymentStatus == 'paid')
             && (
               (
@@ -1600,6 +1624,7 @@ service cloud.firestore {
             docId == 'pin'
             && (
               get(/databases/$(database)/documents/jobs/$(jobId)).data.customerId == request.auth.uid
+              || get(/databases/$(database)/documents/jobs/$(jobId)).data.assignedWorkerId == request.auth.uid
               || isStaff()
             )
           )
@@ -1618,10 +1643,14 @@ service cloud.firestore {
             || (
               docId == 'pin'
               && isValidJobArrivalPin(incoming())
-              && incoming().customerId == request.auth.uid
+              && (
+                incoming().customerId == request.auth.uid
+                || incoming().assignedWorkerId == request.auth.uid
+              )
               && incoming().createdAt == request.time
               && incoming().updatedAt == request.time
-              && getAfter(/databases/$(database)/documents/jobs/$(jobId)).data.customerId == request.auth.uid
+              && getAfter(/databases/$(database)/documents/jobs/$(jobId)).data.customerId == incoming().customerId
+              && getAfter(/databases/$(database)/documents/jobs/$(jobId)).data.assignedWorkerId == incoming().assignedWorkerId
               && getAfter(/databases/$(database)/documents/jobs/$(jobId)).data.status == 'accepted'
             )
           );
@@ -1666,11 +1695,23 @@ service cloud.firestore {
           && incoming().customerId == existing().customerId
           && incoming().createdAt == existing().createdAt
           && incoming().updatedAt == request.time
-          && existing().status == 'pending'
+          && existing().status != 'accepted'
+          && existing().status != 'declined'
           && (
             (
               request.auth.uid == workerId
-              && (incoming().status == 'pending' || incoming().status == 'withdrawn')
+              && exists(/databases/$(database)/documents/workers/$(workerId))
+              && (
+                (
+                  (existing().status == 'pending' || existing().status == 'withdrawn')
+                  && incoming().status == 'pending'
+                  && get(/databases/$(database)/documents/jobs/$(jobId)).data.status == 'open'
+                )
+                || (
+                  existing().status == 'pending'
+                  && incoming().status == 'withdrawn'
+                )
+              )
               && incoming().diff(existing()).affectedKeys().hasOnly([
                 'proposedPrice',
                 'etaMinutes',
@@ -1681,7 +1722,8 @@ service cloud.firestore {
               ])
             )
             || (
-              get(/databases/$(database)/documents/jobs/$(jobId)).data.customerId == request.auth.uid
+              existing().status == 'pending'
+              && get(/databases/$(database)/documents/jobs/$(jobId)).data.customerId == request.auth.uid
               && (
                 (
                   incoming().status == 'declined'
@@ -1847,8 +1889,6 @@ service cloud.firestore {
           && isValidId(messageId)
           && isValidInboxMessage(incoming())
           && request.auth.uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participantIds
-          && existing().kind == 'custom_offer'
-          && existing().offerStatus == 'pending'
           && incoming().id == existing().id
           && incoming().conversationId == existing().conversationId
           && incoming().clientId == existing().clientId
@@ -1868,42 +1908,52 @@ service cloud.firestore {
           && incoming().updatedAt == request.time
           && (
             (
-              incoming().offerStatus == 'declined'
-              && incoming().diff(existing()).affectedKeys().hasOnly(['offerStatus', 'updatedAt'])
+              existing().kind == 'voice_note'
+              && incoming().diff(existing()).affectedKeys().hasOnly(['voiceTranscript', 'updatedAt'])
             )
             || (
-              request.auth.uid == existing().clientId
-              && existing().workerAccepted == true
-              && incoming().clientAccepted == true
-              && incoming().workerAccepted == true
-              && incoming().offerStatus == 'active'
-              && isValidId(incoming().linkedJobId)
-              && existsAfter(/databases/$(database)/documents/jobs/$(incoming().linkedJobId))
-              && getAfter(/databases/$(database)/documents/jobs/$(incoming().linkedJobId)).data.status == 'in_progress'
-              && getAfter(/databases/$(database)/documents/jobs/$(incoming().linkedJobId)).data.agreedPrice == existing().offerPrice
-              && incoming().diff(existing()).affectedKeys().hasOnly([
-                'clientAccepted',
-                'offerStatus',
-                'linkedJobId',
-                'updatedAt'
-              ])
-            )
-            || (
-              request.auth.uid == existing().workerId
-              && existing().clientAccepted == true
-              && incoming().workerAccepted == true
-              && incoming().clientAccepted == true
-              && incoming().offerStatus == 'active'
-              && isValidId(incoming().linkedJobId)
-              && existsAfter(/databases/$(database)/documents/jobs/$(incoming().linkedJobId))
-              && getAfter(/databases/$(database)/documents/jobs/$(incoming().linkedJobId)).data.status == 'in_progress'
-              && getAfter(/databases/$(database)/documents/jobs/$(incoming().linkedJobId)).data.agreedPrice == existing().offerPrice
-              && incoming().diff(existing()).affectedKeys().hasOnly([
-                'workerAccepted',
-                'offerStatus',
-                'linkedJobId',
-                'updatedAt'
-              ])
+              existing().kind == 'custom_offer'
+              && existing().offerStatus == 'pending'
+              && (
+                (
+                  incoming().offerStatus == 'declined'
+                  && incoming().diff(existing()).affectedKeys().hasOnly(['offerStatus', 'updatedAt'])
+                )
+                || (
+                  request.auth.uid == existing().clientId
+                  && existing().workerAccepted == true
+                  && incoming().clientAccepted == true
+                  && incoming().workerAccepted == true
+                  && incoming().offerStatus == 'active'
+                  && isValidId(incoming().linkedJobId)
+                  && existsAfter(/databases/$(database)/documents/jobs/$(incoming().linkedJobId))
+                  && getAfter(/databases/$(database)/documents/jobs/$(incoming().linkedJobId)).data.status == 'in_progress'
+                  && getAfter(/databases/$(database)/documents/jobs/$(incoming().linkedJobId)).data.agreedPrice == existing().offerPrice
+                  && incoming().diff(existing()).affectedKeys().hasOnly([
+                    'clientAccepted',
+                    'offerStatus',
+                    'linkedJobId',
+                    'updatedAt'
+                  ])
+                )
+                || (
+                  request.auth.uid == existing().workerId
+                  && existing().clientAccepted == true
+                  && incoming().workerAccepted == true
+                  && incoming().clientAccepted == true
+                  && incoming().offerStatus == 'active'
+                  && isValidId(incoming().linkedJobId)
+                  && existsAfter(/databases/$(database)/documents/jobs/$(incoming().linkedJobId))
+                  && getAfter(/databases/$(database)/documents/jobs/$(incoming().linkedJobId)).data.status == 'in_progress'
+                  && getAfter(/databases/$(database)/documents/jobs/$(incoming().linkedJobId)).data.agreedPrice == existing().offerPrice
+                  && incoming().diff(existing()).affectedKeys().hasOnly([
+                    'workerAccepted',
+                    'offerStatus',
+                    'linkedJobId',
+                    'updatedAt'
+                  ])
+                )
+              )
             )
           );
         allow delete: if false;
@@ -1946,6 +1996,38 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/referralCodes/$(incoming().code))
         && get(/databases/$(database)/documents/referralCodes/$(incoming().code)).data.uid == incoming().referrerUid;
       allow update, delete: if false;
+    }
+
+    function isValidOccasionTheme(theme) {
+      return theme in [
+        'simple',
+        'christmas',
+        'iqbal_day',
+        'quaid_day',
+        'basant',
+        'eid',
+        'independence_day'
+      ];
+    }
+
+    function isValidSiteTheme(data) {
+      return data.keys().hasAll(['occasionTheme', 'customNote', 'updatedBy', 'updatedAt'])
+        && data.keys().hasOnly(['occasionTheme', 'customNote', 'updatedBy', 'updatedAt'])
+        && isValidOccasionTheme(data.occasionTheme)
+        && data.customNote is string && data.customNote.size() <= 140
+        && data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 120
+        && data.updatedAt is timestamp;
+    }
+
+    match /siteConfig/{configId} {
+      allow get: if configId == 'theme';
+      allow list: if false;
+      allow create, update: if isVerified()
+        && isStaff()
+        && configId == 'theme'
+        && isValidSiteTheme(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
     }
   }
 }

@@ -1695,11 +1695,23 @@ service cloud.firestore {
           && incoming().customerId == existing().customerId
           && incoming().createdAt == existing().createdAt
           && incoming().updatedAt == request.time
-          && existing().status == 'pending'
+          && existing().status != 'accepted'
+          && existing().status != 'declined'
           && (
             (
               request.auth.uid == workerId
-              && (incoming().status == 'pending' || incoming().status == 'withdrawn')
+              && exists(/databases/$(database)/documents/workers/$(workerId))
+              && (
+                (
+                  (existing().status == 'pending' || existing().status == 'withdrawn')
+                  && incoming().status == 'pending'
+                  && get(/databases/$(database)/documents/jobs/$(jobId)).data.status == 'open'
+                )
+                || (
+                  existing().status == 'pending'
+                  && incoming().status == 'withdrawn'
+                )
+              )
               && incoming().diff(existing()).affectedKeys().hasOnly([
                 'proposedPrice',
                 'etaMinutes',
@@ -1710,7 +1722,8 @@ service cloud.firestore {
               ])
             )
             || (
-              get(/databases/$(database)/documents/jobs/$(jobId)).data.customerId == request.auth.uid
+              existing().status == 'pending'
+              && get(/databases/$(database)/documents/jobs/$(jobId)).data.customerId == request.auth.uid
               && (
                 (
                   incoming().status == 'declined'

@@ -193,9 +193,12 @@ function OpenJobBidCard({
   };
 
   const handleWithdraw = async () => {
+    setError('');
     setSaving(true);
     try {
       await withdrawWorkerOffer(job.id, worker.uid);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to withdraw offer.');
     } finally {
       setSaving(false);
     }

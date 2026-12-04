@@ -168,7 +168,7 @@ async function executeKaamAiFetch(params: {
   onDelta: (accumulatedText: string) => void;
 }): Promise<KaamAiChatApiResponse> {
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 48_000);
+  const timeoutId = window.setTimeout(() => controller.abort(), 55_000);
 
   let res: Response;
   try {

@@ -1,6 +1,7 @@
+import { t as __exportAll } from "./assets/rolldown-runtime-D8jQpDG7.js";
 import { t as createLucideIcon } from "./assets/createLucideIcon-EzTpDrp8.js";
-import { An as validateContactMessageInput, C as buildFaqPageJsonLd, Hn as OTHER_PRESET_SERVICES, Jn as buildBreadcrumbListJsonLd, Kn as DEFAULT_OG_IMAGE_ALT, Qt as loadCachedOccasionTheme, Vn as CORE_SERVICES, Wn as SERVICE_BY_ID, Xn as getBreadcrumbsForRoute, Yn as buildOrganizationJsonLd, Zn as getPageSeo, b as applyRouteSeo, gn as saveCachedOccasionTheme, hn as sanitizeThemeCustomNote, ht as formatCurrencyRs, i as CONTACT_CATEGORY_LABELS, jt as getFaqCategoryCounts, ln as resolveLiveToastPresentation, qt as isValidOccasionThemeId, tn as normalizeOccasionThemeId, u as OCCASION_THEMES, vn as searchAndFilterFaqItems, x as areAllFaqItemsExpanded, xn as toggleAccordionItemId } from "./assets/kaamLogic-C7VI75V4.js";
-import { i as useAuth, r as savePendingReferralCode, t as AuthProvider } from "./assets/AuthContext-DRhFwz0D.js";
+import { $n as DEFAULT_OG_IMAGE_ALT, Dn as toggleAccordionItemId, In as validateContactMessageInput, Jn as OTHER_PRESET_SERVICES, Pt as getFaqCategoryCounts, S as areAllFaqItemsExpanded, Sn as saveCachedOccasionTheme, Xn as SERVICE_BY_ID, Xt as isValidOccasionThemeId, _t as formatCurrencyRs, cn as partitionHiredJobs, h as SAFETY_CHECKLIST_SECTIONS, hn as resolveLiveToastPresentation, i as CONTACT_CATEGORY_LABELS, in as normalizeOccasionThemeId, ir as getPageSeo, nr as buildOrganizationJsonLd, qn as CORE_SERVICES, rr as getBreadcrumbsForRoute, tn as loadCachedOccasionTheme, tr as buildBreadcrumbListJsonLd, u as OCCASION_THEMES, w as buildFaqPageJsonLd, wn as searchAndFilterFaqItems, x as applyRouteSeo, xn as sanitizeThemeCustomNote } from "./assets/kaamLogic-CZR4QLYr.js";
+import { i as useAuth, r as savePendingReferralCode, t as AuthProvider } from "./assets/AuthContext-Dvs2Bg5l.js";
 import { renderToString } from "react-dom/server";
 import React, { Suspense, createContext, lazy, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
@@ -114,6 +115,42 @@ var BellRing = createLucideIcon("bell-ring", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Bot = createLucideIcon("bot", [
+	["path", {
+		d: "M12 8V4H8",
+		key: "hb8ula"
+	}],
+	["rect", {
+		width: "16",
+		height: "12",
+		x: "4",
+		y: "8",
+		rx: "2",
+		key: "enze0r"
+	}],
+	["path", {
+		d: "M2 14h2",
+		key: "vft8re"
+	}],
+	["path", {
+		d: "M20 14h2",
+		key: "4cs60a"
+	}],
+	["path", {
+		d: "M15 13v2",
+		key: "1xurst"
+	}],
+	["path", {
+		d: "M9 13v2",
+		key: "rq6x2g"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Briefcase = createLucideIcon("briefcase", [["path", {
 	d: "M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16",
 	key: "jecpp"
@@ -210,6 +247,18 @@ var CircleQuestionMark = createLucideIcon("circle-question-mark", [
 		key: "p32p05"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Circle = createLucideIcon("circle", [["circle", {
+	cx: "12",
+	cy: "12",
+	r: "10",
+	key: "1mglay"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -435,6 +484,16 @@ var HardHat = createLucideIcon("hard-hat", [
 		key: "g3x8cw"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var HeartHandshake = createLucideIcon("heart-handshake", [["path", {
+	d: "M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762",
+	key: "17lmqv"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -1032,7 +1091,7 @@ var Zap = createLucideIcon("zap", [["path", {
 	key: "1xq2db"
 }]]);
 // src/components/Breadcrumbs.tsx
-var _jsxFileName$26 = "/app/applet/src/components/Breadcrumbs.tsx";
+var _jsxFileName$27 = "/app/applet/src/components/Breadcrumbs.tsx";
 function Breadcrumbs({ route, navigate, className = "" }) {
 	if (route === "/") return null;
 	const items = getBreadcrumbsForRoute(route);
@@ -1049,7 +1108,7 @@ function Breadcrumbs({ route, navigate, className = "" }) {
 						className: "w-3.5 h-3.5 text-slate-400 shrink-0",
 						"aria-hidden": "true"
 					}, void 0, false, {
-						fileName: _jsxFileName$26,
+						fileName: _jsxFileName$27,
 						lineNumber: 26,
 						columnNumber: 17
 					}, this), isLast ? /* @__PURE__ */ jsxDEV("span", {
@@ -1057,7 +1116,7 @@ function Breadcrumbs({ route, navigate, className = "" }) {
 						className: "font-semibold text-teal-700",
 						children: item.label
 					}, void 0, false, {
-						fileName: _jsxFileName$26,
+						fileName: _jsxFileName$27,
 						lineNumber: 32,
 						columnNumber: 17
 					}, this) : /* @__PURE__ */ jsxDEV("a", {
@@ -1071,38 +1130,38 @@ function Breadcrumbs({ route, navigate, className = "" }) {
 							className: "w-3.5 h-3.5 shrink-0",
 							"aria-hidden": "true"
 						}, void 0, false, {
-							fileName: _jsxFileName$26,
+							fileName: _jsxFileName$27,
 							lineNumber: 44,
 							columnNumber: 33
 						}, this), /* @__PURE__ */ jsxDEV("span", { children: item.label }, void 0, false, {
-							fileName: _jsxFileName$26,
+							fileName: _jsxFileName$27,
 							lineNumber: 45,
 							columnNumber: 19
 						}, this)]
 					}, void 0, true, {
-						fileName: _jsxFileName$26,
+						fileName: _jsxFileName$27,
 						lineNumber: 36,
 						columnNumber: 17
 					}, this)]
 				}, `${item.route}-${idx}`, true, {
-					fileName: _jsxFileName$26,
+					fileName: _jsxFileName$27,
 					lineNumber: 24,
 					columnNumber: 13
 				}, this);
 			})
 		}, void 0, false, {
-			fileName: _jsxFileName$26,
+			fileName: _jsxFileName$27,
 			lineNumber: 20,
 			columnNumber: 7
 		}, this)
 	}, void 0, false, {
-		fileName: _jsxFileName$26,
+		fileName: _jsxFileName$27,
 		lineNumber: 16,
 		columnNumber: 5
 	}, this);
 }
 // src/components/ErrorBoundary.tsx
-var _jsxFileName$25 = "/app/applet/src/components/ErrorBoundary.tsx";
+var _jsxFileName$26 = "/app/applet/src/components/ErrorBoundary.tsx";
 var ErrorBoundary = class extends React.Component {
 	constructor(props) {
 		super(props);
@@ -1131,19 +1190,19 @@ var ErrorBoundary = class extends React.Component {
 					/* @__PURE__ */ jsxDEV("div", {
 						className: "flex items-center gap-3 text-amber-700 mb-4",
 						children: [/* @__PURE__ */ jsxDEV(TriangleAlert, { className: "w-6 h-6 shrink-0" }, void 0, false, {
-							fileName: _jsxFileName$25,
+							fileName: _jsxFileName$26,
 							lineNumber: 37,
 							columnNumber: 15
 						}, this), /* @__PURE__ */ jsxDEV("h1", {
 							className: "text-xl font-bold font-display",
 							children: "Something interrupted Kaam (کام)"
 						}, void 0, false, {
-							fileName: _jsxFileName$25,
+							fileName: _jsxFileName$26,
 							lineNumber: 38,
 							columnNumber: 15
 						}, this)]
 					}, void 0, true, {
-						fileName: _jsxFileName$25,
+						fileName: _jsxFileName$26,
 						lineNumber: 36,
 						columnNumber: 13
 					}, this),
@@ -1151,7 +1210,7 @@ var ErrorBoundary = class extends React.Component {
 						className: "text-sm text-slate-600 leading-relaxed mb-6",
 						children: this.state.message
 					}, void 0, false, {
-						fileName: _jsxFileName$25,
+						fileName: _jsxFileName$26,
 						lineNumber: 40,
 						columnNumber: 13
 					}, this),
@@ -1160,23 +1219,23 @@ var ErrorBoundary = class extends React.Component {
 						onClick: () => window.location.reload(),
 						className: "inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors",
 						children: [/* @__PURE__ */ jsxDEV(RefreshCw, { className: "w-4 h-4" }, void 0, false, {
-							fileName: _jsxFileName$25,
+							fileName: _jsxFileName$26,
 							lineNumber: 46,
 							columnNumber: 15
 						}, this), "Reload Application"]
 					}, void 0, true, {
-						fileName: _jsxFileName$25,
+						fileName: _jsxFileName$26,
 						lineNumber: 41,
 						columnNumber: 13
 					}, this)
 				]
 			}, void 0, true, {
-				fileName: _jsxFileName$25,
+				fileName: _jsxFileName$26,
 				lineNumber: 35,
 				columnNumber: 11
 			}, this)
 		}, void 0, false, {
-			fileName: _jsxFileName$25,
+			fileName: _jsxFileName$26,
 			lineNumber: 34,
 			columnNumber: 9
 		}, this);
@@ -1184,7 +1243,7 @@ var ErrorBoundary = class extends React.Component {
 	}
 };
 // src/context/LanguageContext.tsx
-var _jsxFileName$24 = "/app/applet/src/context/LanguageContext.tsx";
+var _jsxFileName$25 = "/app/applet/src/context/LanguageContext.tsx";
 var LANG_STORAGE_KEY = "kaam_ui_lang_v1";
 var DICTIONARY = {
 	en: {
@@ -1193,6 +1252,7 @@ var DICTIONARY = {
 		navHowItWorks: "How It Works",
 		navCoverageMap: "Areas Map",
 		navMarketplace: "Marketplace",
+		navKaamAi: "Kaam AI",
 		navProfile: "Profile",
 		navAdmin: "Admin",
 		navClientPolicy: "Client Policy",
@@ -1265,6 +1325,7 @@ var DICTIONARY = {
 		postTaskSignUpCta: "Create Free Account",
 		workspaceTitle: "Kaam Marketplace",
 		tabRequestWork: "Post Task",
+		tabKaamAi: "Kaam AI",
 		tabInbox: "Inbox",
 		tabWorkerMode: "Worker Mode",
 		tabMyEarnings: "My Earnings",
@@ -1287,6 +1348,7 @@ var DICTIONARY = {
 		navHowItWorks: "طریقہ کار",
 		navCoverageMap: "علاقائی نقشہ",
 		navMarketplace: "مارکیٹ پلیس",
+		navKaamAi: "کام اے آئی",
 		navProfile: "پروفائل",
 		navAdmin: "ایڈمن",
 		navClientPolicy: "کلائنٹ پالیسی",
@@ -1359,6 +1421,7 @@ var DICTIONARY = {
 		postTaskSignUpCta: "مفت اکاؤنٹ بنائیں",
 		workspaceTitle: "کام مارکیٹ پلیس",
 		tabRequestWork: "کام پوسٹ کریں",
+		tabKaamAi: "کام اے آئی",
 		tabInbox: "ان باکس",
 		tabWorkerMode: "کاریگر موڈ",
 		tabMyEarnings: "میری کمائی",
@@ -1401,8 +1464,8 @@ function LanguageProvider({ children }) {
 		},
 		children
 	}, void 0, false, {
-		fileName: _jsxFileName$24,
-		lineNumber: 251,
+		fileName: _jsxFileName$25,
+		lineNumber: 255,
 		columnNumber: 5
 	}, this);
 }
@@ -1412,7 +1475,7 @@ function useLanguage() {
 	return ctx;
 }
 // src/context/ThemeContext.tsx
-var _jsxFileName$23 = "/app/applet/src/context/ThemeContext.tsx";
+var _jsxFileName$24 = "/app/applet/src/context/ThemeContext.tsx";
 var ThemeContext = createContext(null);
 function extractThemeFromUrl(initialUrl) {
 	let rawSearch = "";
@@ -1456,7 +1519,7 @@ function ThemeProvider({ children, initialUrl }) {
 		let timeoutHandle = null;
 		const connectThemeListener = () => {
 			if (!active) return;
-			import("./assets/firestoreService-DPHwMBz9.js").then(({ subscribeSiteTheme }) => {
+			import("./assets/firestoreService-Bi8PbcV-.js").then(({ subscribeSiteTheme }) => {
 				if (!active) return;
 				unsubscribe = subscribeSiteTheme((remote) => {
 					if (!remote) {
@@ -1499,7 +1562,7 @@ function ThemeProvider({ children, initialUrl }) {
 		if (options?.persist !== false && isStaff && user?.emailVerified && user.email) {
 			setSavingTheme(true);
 			try {
-				const { updateSiteOccasionTheme } = await import("./assets/firestoreService-DPHwMBz9.js");
+				const { updateSiteOccasionTheme } = await import("./assets/firestoreService-Bi8PbcV-.js");
 				await updateSiteOccasionTheme({
 					occasionTheme: normalized,
 					customNote: nextNote,
@@ -1542,7 +1605,7 @@ function ThemeProvider({ children, initialUrl }) {
 		value,
 		children
 	}, void 0, false, {
-		fileName: _jsxFileName$23,
+		fileName: _jsxFileName$24,
 		lineNumber: 236,
 		columnNumber: 10
 	}, this);
@@ -1563,7 +1626,7 @@ function useTheme() {
 	return ctx;
 }
 // src/components/OccasionMotifIcon.tsx
-var _jsxFileName$22 = "/app/applet/src/components/OccasionMotifIcon.tsx";
+var _jsxFileName$23 = "/app/applet/src/components/OccasionMotifIcon.tsx";
 function OccasionMotifIcon({ motif, className = "w-5 h-5" }) {
 	if (motif === "none") return null;
 	if (motif === "snowflakes") return /* @__PURE__ */ jsxDEV("svg", {
@@ -1577,7 +1640,7 @@ function OccasionMotifIcon({ motif, className = "w-5 h-5" }) {
 			strokeWidth: "1.9",
 			strokeLinecap: "round"
 		}, void 0, false, {
-			fileName: _jsxFileName$22,
+			fileName: _jsxFileName$23,
 			lineNumber: 18,
 			columnNumber: 9
 		}, this), /* @__PURE__ */ jsxDEV("circle", {
@@ -1586,12 +1649,12 @@ function OccasionMotifIcon({ motif, className = "w-5 h-5" }) {
 			r: "2.2",
 			fill: "currentColor"
 		}, void 0, false, {
-			fileName: _jsxFileName$22,
+			fileName: _jsxFileName$23,
 			lineNumber: 24,
 			columnNumber: 9
 		}, this)]
 	}, void 0, true, {
-		fileName: _jsxFileName$22,
+		fileName: _jsxFileName$23,
 		lineNumber: 17,
 		columnNumber: 7
 	}, this);
@@ -1606,7 +1669,7 @@ function OccasionMotifIcon({ motif, className = "w-5 h-5" }) {
 			strokeWidth: "1.8",
 			strokeLinejoin: "round"
 		}, void 0, false, {
-			fileName: _jsxFileName$22,
+			fileName: _jsxFileName$23,
 			lineNumber: 33,
 			columnNumber: 9
 		}, this), /* @__PURE__ */ jsxDEV("circle", {
@@ -1615,12 +1678,12 @@ function OccasionMotifIcon({ motif, className = "w-5 h-5" }) {
 			r: "1.5",
 			fill: "currentColor"
 		}, void 0, false, {
-			fileName: _jsxFileName$22,
+			fileName: _jsxFileName$23,
 			lineNumber: 39,
 			columnNumber: 9
 		}, this)]
 	}, void 0, true, {
-		fileName: _jsxFileName$22,
+		fileName: _jsxFileName$23,
 		lineNumber: 32,
 		columnNumber: 7
 	}, this);
@@ -1633,19 +1696,19 @@ function OccasionMotifIcon({ motif, className = "w-5 h-5" }) {
 			d: "M15.8 5.4A7.2 7.2 0 1 0 18.6 16a6 6 0 1 1-2.8-10.6z",
 			fill: "currentColor"
 		}, void 0, false, {
-			fileName: _jsxFileName$22,
+			fileName: _jsxFileName$23,
 			lineNumber: 48,
 			columnNumber: 9
 		}, this), /* @__PURE__ */ jsxDEV("path", {
 			d: "M17.5 6.8l.7 1.4 1.5.2-1.1 1.1.3 1.5-1.4-.7-1.4.7.3-1.5-1.1-1.1 1.5-.2.7-1.4z",
 			fill: "currentColor"
 		}, void 0, false, {
-			fileName: _jsxFileName$22,
+			fileName: _jsxFileName$23,
 			lineNumber: 52,
 			columnNumber: 9
 		}, this)]
 	}, void 0, true, {
-		fileName: _jsxFileName$22,
+		fileName: _jsxFileName$23,
 		lineNumber: 47,
 		columnNumber: 7
 	}, this);
@@ -1660,7 +1723,7 @@ function OccasionMotifIcon({ motif, className = "w-5 h-5" }) {
 			strokeWidth: "1.9",
 			strokeLinejoin: "round"
 		}, void 0, false, {
-			fileName: _jsxFileName$22,
+			fileName: _jsxFileName$23,
 			lineNumber: 64,
 			columnNumber: 9
 		}, this), /* @__PURE__ */ jsxDEV("path", {
@@ -1669,12 +1732,12 @@ function OccasionMotifIcon({ motif, className = "w-5 h-5" }) {
 			strokeWidth: "1.6",
 			strokeLinecap: "round"
 		}, void 0, false, {
-			fileName: _jsxFileName$22,
+			fileName: _jsxFileName$23,
 			lineNumber: 70,
 			columnNumber: 9
 		}, this)]
 	}, void 0, true, {
-		fileName: _jsxFileName$22,
+		fileName: _jsxFileName$23,
 		lineNumber: 63,
 		columnNumber: 7
 	}, this);
@@ -1690,7 +1753,7 @@ function OccasionMotifIcon({ motif, className = "w-5 h-5" }) {
 				strokeWidth: "1.8",
 				strokeLinejoin: "round"
 			}, void 0, false, {
-				fileName: _jsxFileName$22,
+				fileName: _jsxFileName$23,
 				lineNumber: 78,
 				columnNumber: 7
 			}, this),
@@ -1700,7 +1763,7 @@ function OccasionMotifIcon({ motif, className = "w-5 h-5" }) {
 				r: "1.6",
 				fill: "currentColor"
 			}, void 0, false, {
-				fileName: _jsxFileName$22,
+				fileName: _jsxFileName$23,
 				lineNumber: 84,
 				columnNumber: 7
 			}, this),
@@ -1710,19 +1773,19 @@ function OccasionMotifIcon({ motif, className = "w-5 h-5" }) {
 				strokeWidth: "1.8",
 				strokeLinecap: "round"
 			}, void 0, false, {
-				fileName: _jsxFileName$22,
+				fileName: _jsxFileName$23,
 				lineNumber: 85,
 				columnNumber: 7
 			}, this)
 		]
 	}, void 0, true, {
-		fileName: _jsxFileName$22,
+		fileName: _jsxFileName$23,
 		lineNumber: 77,
 		columnNumber: 5
 	}, this);
 }
 // src/components/BrandLogo.tsx
-var _jsxFileName$21 = "/app/applet/src/components/BrandLogo.tsx";
+var _jsxFileName$22 = "/app/applet/src/components/BrandLogo.tsx";
 function BrandLogo({ brandEn = "Kaam", size = "md" }) {
 	const { occasionTheme, themeDef } = useTheme();
 	const iconSize = size === "sm" ? "w-7 h-7" : size === "lg" ? "w-10 h-10" : "w-8 h-8";
@@ -1741,12 +1804,12 @@ function BrandLogo({ brandEn = "Kaam", size = "md" }) {
 				motif: themeDef.motif,
 				className: "w-4 h-4"
 			}, void 0, false, {
-				fileName: _jsxFileName$21,
+				fileName: _jsxFileName$22,
 				lineNumber: 27,
 				columnNumber: 11
 			}, this)
 		}, void 0, false, {
-			fileName: _jsxFileName$21,
+			fileName: _jsxFileName$22,
 			lineNumber: 19,
 			columnNumber: 9
 		}, this) : /* @__PURE__ */ jsxDEV("img", {
@@ -1755,7 +1818,7 @@ function BrandLogo({ brandEn = "Kaam", size = "md" }) {
 			"aria-hidden": "true",
 			className: `${iconSize} rounded-lg shrink-0 object-contain`
 		}, void 0, false, {
-			fileName: _jsxFileName$21,
+			fileName: _jsxFileName$22,
 			lineNumber: 30,
 			columnNumber: 9
 		}, this), /* @__PURE__ */ jsxDEV("span", {
@@ -1764,25 +1827,362 @@ function BrandLogo({ brandEn = "Kaam", size = "md" }) {
 				className: `font-urdu text-teal-700 font-bold leading-none ${urduSize}`,
 				children: "کام"
 			}, void 0, false, {
-				fileName: _jsxFileName$21,
+				fileName: _jsxFileName$22,
 				lineNumber: 38,
 				columnNumber: 9
 			}, this), /* @__PURE__ */ jsxDEV("span", {
 				className: `font-bold text-slate-900 leading-none ${enSize}`,
 				children: brandEn
 			}, void 0, false, {
-				fileName: _jsxFileName$21,
+				fileName: _jsxFileName$22,
 				lineNumber: 39,
 				columnNumber: 9
 			}, this)]
 		}, void 0, true, {
-			fileName: _jsxFileName$21,
+			fileName: _jsxFileName$22,
 			lineNumber: 37,
 			columnNumber: 7
 		}, this)]
 	}, void 0, true, {
-		fileName: _jsxFileName$21,
+		fileName: _jsxFileName$22,
 		lineNumber: 17,
+		columnNumber: 5
+	}, this);
+}
+// src/components/SafetyTips.tsx
+var SafetyTips_exports = /* @__PURE__ */ __exportAll({ SafetyTips: () => SafetyTips });
+var _jsxFileName$21 = "/app/applet/src/components/SafetyTips.tsx";
+function SafetyTips({ open, onClose, navigate }) {
+	const [activeSectionId, setActiveSectionId] = useState("all");
+	const [checkedIds, setCheckedIds] = useState({});
+	useEffect(() => {
+		if (!open) return;
+		const onKeyDown = (e) => {
+			if (e.key === "Escape") onClose();
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => window.removeEventListener("keydown", onKeyDown);
+	}, [open, onClose]);
+	if (!open) return null;
+	const allItems = SAFETY_CHECKLIST_SECTIONS.flatMap((s) => s.items);
+	const checkedCount = allItems.filter((item) => checkedIds[item.id]).length;
+	const visibleSections = activeSectionId === "all" ? SAFETY_CHECKLIST_SECTIONS : SAFETY_CHECKLIST_SECTIONS.filter((s) => s.id === activeSectionId);
+	const toggleItem = (id) => {
+		setCheckedIds((prev) => ({
+			...prev,
+			[id]: !prev[id]
+		}));
+	};
+	const sectionIcon = (id) => {
+		if (id === "worker") return /* @__PURE__ */ jsxDEV(UserCheck, { className: "w-4 h-4 text-teal-700 shrink-0" }, void 0, false, {
+			fileName: _jsxFileName$21,
+			lineNumber: 51,
+			columnNumber: 33
+		}, this);
+		if (id === "client") return /* @__PURE__ */ jsxDEV(HeartHandshake, { className: "w-4 h-4 text-amber-700 shrink-0" }, void 0, false, {
+			fileName: _jsxFileName$21,
+			lineNumber: 52,
+			columnNumber: 33
+		}, this);
+		return /* @__PURE__ */ jsxDEV(ShieldCheck, { className: "w-4 h-4 text-teal-700 shrink-0" }, void 0, false, {
+			fileName: _jsxFileName$21,
+			lineNumber: 53,
+			columnNumber: 12
+		}, this);
+	};
+	return /* @__PURE__ */ jsxDEV("div", {
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-labelledby": "safety-tips-modal-title",
+		"data-testid": "safety-tips-modal",
+		className: "fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4",
+		onClick: onClose,
+		children: /* @__PURE__ */ jsxDEV("div", {
+			className: "w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden bg-white border border-slate-200 rounded-2xl shadow-xl",
+			onClick: (e) => e.stopPropagation(),
+			children: [
+				/* @__PURE__ */ jsxDEV("header", {
+					className: "shrink-0 bg-white border-b border-slate-200 px-6 py-4 flex items-start justify-between gap-4",
+					children: [/* @__PURE__ */ jsxDEV("div", {
+						className: "space-y-1",
+						children: [/* @__PURE__ */ jsxDEV("div", {
+							className: "flex items-center gap-2",
+							children: [/* @__PURE__ */ jsxDEV(ShieldCheck, { className: "w-5 h-5 text-teal-700 shrink-0" }, void 0, false, {
+								fileName: _jsxFileName$21,
+								lineNumber: 72,
+								columnNumber: 15
+							}, this), /* @__PURE__ */ jsxDEV("h2", {
+								id: "safety-tips-modal-title",
+								className: "text-lg font-bold text-slate-900",
+								children: "Safety & Conduct Guidelines"
+							}, void 0, false, {
+								fileName: _jsxFileName$21,
+								lineNumber: 73,
+								columnNumber: 15
+							}, this)]
+						}, void 0, true, {
+							fileName: _jsxFileName$21,
+							lineNumber: 71,
+							columnNumber: 13
+						}, this), /* @__PURE__ */ jsxDEV("p", {
+							className: "text-xs text-slate-600",
+							children: "Respectful behavior, kindness, and safety safeguards for every Kaam worker and client visit."
+						}, void 0, false, {
+							fileName: _jsxFileName$21,
+							lineNumber: 80,
+							columnNumber: 13
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName$21,
+						lineNumber: 70,
+						columnNumber: 11
+					}, this), /* @__PURE__ */ jsxDEV("button", {
+						type: "button",
+						onClick: onClose,
+						"aria-label": "Close Safety & Conduct guidelines",
+						className: "p-2 rounded-lg border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-50 shrink-0",
+						children: /* @__PURE__ */ jsxDEV(X, { className: "w-4 h-4" }, void 0, false, {
+							fileName: _jsxFileName$21,
+							lineNumber: 90,
+							columnNumber: 13
+						}, this)
+					}, void 0, false, {
+						fileName: _jsxFileName$21,
+						lineNumber: 84,
+						columnNumber: 11
+					}, this)]
+				}, void 0, true, {
+					fileName: _jsxFileName$21,
+					lineNumber: 69,
+					columnNumber: 9
+				}, this),
+				/* @__PURE__ */ jsxDEV("div", {
+					className: "shrink-0 px-6 pt-4 pb-3 border-b border-slate-100 bg-white",
+					children: /* @__PURE__ */ jsxDEV("div", {
+						className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FAFAF9] border border-slate-200 rounded-xl p-3",
+						children: [/* @__PURE__ */ jsxDEV("div", {
+							role: "tablist",
+							"aria-label": "Filter safety and conduct guidelines",
+							className: "flex flex-wrap items-center gap-1",
+							children: [/* @__PURE__ */ jsxDEV("button", {
+								type: "button",
+								role: "tab",
+								"aria-selected": activeSectionId === "all",
+								onClick: () => setActiveSectionId("all"),
+								className: `px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${activeSectionId === "all" ? "bg-teal-700 text-white" : "bg-white text-slate-700 border border-slate-200 hover:border-teal-700"}`,
+								children: [
+									"All (",
+									allItems.length,
+									")"
+								]
+							}, void 0, true, {
+								fileName: _jsxFileName$21,
+								lineNumber: 102,
+								columnNumber: 15
+							}, this), SAFETY_CHECKLIST_SECTIONS.map((sec) => /* @__PURE__ */ jsxDEV("button", {
+								type: "button",
+								role: "tab",
+								"aria-selected": activeSectionId === sec.id,
+								onClick: () => setActiveSectionId(sec.id),
+								className: `px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${activeSectionId === sec.id ? "bg-teal-700 text-white" : "bg-white text-slate-700 border border-slate-200 hover:border-teal-700"}`,
+								children: sec.id === "worker" ? "Workers" : sec.id === "client" ? "Clients" : "Security"
+							}, sec.id, false, {
+								fileName: _jsxFileName$21,
+								lineNumber: 116,
+								columnNumber: 17
+							}, this))]
+						}, void 0, true, {
+							fileName: _jsxFileName$21,
+							lineNumber: 97,
+							columnNumber: 13
+						}, this), /* @__PURE__ */ jsxDEV("span", {
+							className: "text-xs font-semibold font-mono-tabular text-teal-800 whitespace-nowrap",
+							children: [
+								checkedCount,
+								"/",
+								allItems.length,
+								" reviewed"
+							]
+						}, void 0, true, {
+							fileName: _jsxFileName$21,
+							lineNumber: 137,
+							columnNumber: 13
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName$21,
+						lineNumber: 96,
+						columnNumber: 11
+					}, this)
+				}, void 0, false, {
+					fileName: _jsxFileName$21,
+					lineNumber: 94,
+					columnNumber: 9
+				}, this),
+				/* @__PURE__ */ jsxDEV("div", {
+					className: "flex-1 overflow-y-auto p-6 space-y-5",
+					children: /* @__PURE__ */ jsxDEV("div", {
+						className: "space-y-5",
+						children: visibleSections.map((section) => /* @__PURE__ */ jsxDEV("section", {
+							className: "space-y-2.5",
+							children: [/* @__PURE__ */ jsxDEV("div", {
+								className: "flex items-start gap-2",
+								children: [/* @__PURE__ */ jsxDEV("div", {
+									className: "mt-0.5",
+									children: sectionIcon(section.id)
+								}, void 0, false, {
+									fileName: _jsxFileName$21,
+									lineNumber: 149,
+									columnNumber: 19
+								}, this), /* @__PURE__ */ jsxDEV("div", { children: [/* @__PURE__ */ jsxDEV("h3", {
+									className: "text-sm font-bold text-slate-900",
+									children: section.label
+								}, void 0, false, {
+									fileName: _jsxFileName$21,
+									lineNumber: 151,
+									columnNumber: 21
+								}, this), /* @__PURE__ */ jsxDEV("p", {
+									className: "text-xs text-slate-500",
+									children: section.subtitle
+								}, void 0, false, {
+									fileName: _jsxFileName$21,
+									lineNumber: 152,
+									columnNumber: 21
+								}, this)] }, void 0, true, {
+									fileName: _jsxFileName$21,
+									lineNumber: 150,
+									columnNumber: 19
+								}, this)]
+							}, void 0, true, {
+								fileName: _jsxFileName$21,
+								lineNumber: 148,
+								columnNumber: 17
+							}, this), /* @__PURE__ */ jsxDEV("div", {
+								className: "space-y-2",
+								children: section.items.map((item) => {
+									const isChecked = Boolean(checkedIds[item.id]);
+									return /* @__PURE__ */ jsxDEV("button", {
+										type: "button",
+										role: "checkbox",
+										"aria-checked": isChecked,
+										onClick: () => toggleItem(item.id),
+										className: `w-full text-left p-3.5 rounded-xl border transition-colors flex items-start gap-3 ${isChecked ? "bg-teal-50/70 border-teal-300" : "bg-[#FAFAF9] border-slate-200 hover:border-slate-300"}`,
+										children: [isChecked ? /* @__PURE__ */ jsxDEV(CircleCheck, { className: "w-4 h-4 text-teal-700 shrink-0 mt-0.5" }, void 0, false, {
+											fileName: _jsxFileName$21,
+											lineNumber: 173,
+											columnNumber: 27
+										}, this) : /* @__PURE__ */ jsxDEV(Circle, { className: "w-4 h-4 text-slate-400 shrink-0 mt-0.5" }, void 0, false, {
+											fileName: _jsxFileName$21,
+											lineNumber: 175,
+											columnNumber: 27
+										}, this), /* @__PURE__ */ jsxDEV("div", {
+											className: "space-y-0.5 min-w-0",
+											children: [/* @__PURE__ */ jsxDEV("span", {
+												className: "block text-xs font-bold text-slate-900",
+												children: item.title
+											}, void 0, false, {
+												fileName: _jsxFileName$21,
+												lineNumber: 178,
+												columnNumber: 27
+											}, this), /* @__PURE__ */ jsxDEV("span", {
+												className: "block text-xs text-slate-600 leading-relaxed",
+												children: item.guidance
+											}, void 0, false, {
+												fileName: _jsxFileName$21,
+												lineNumber: 181,
+												columnNumber: 27
+											}, this)]
+										}, void 0, true, {
+											fileName: _jsxFileName$21,
+											lineNumber: 177,
+											columnNumber: 25
+										}, this)]
+									}, item.id, true, {
+										fileName: _jsxFileName$21,
+										lineNumber: 160,
+										columnNumber: 23
+									}, this);
+								})
+							}, void 0, false, {
+								fileName: _jsxFileName$21,
+								lineNumber: 156,
+								columnNumber: 17
+							}, this)]
+						}, section.id, true, {
+							fileName: _jsxFileName$21,
+							lineNumber: 147,
+							columnNumber: 15
+						}, this))
+					}, void 0, false, {
+						fileName: _jsxFileName$21,
+						lineNumber: 145,
+						columnNumber: 11
+					}, this)
+				}, void 0, false, {
+					fileName: _jsxFileName$21,
+					lineNumber: 143,
+					columnNumber: 9
+				}, this),
+				/* @__PURE__ */ jsxDEV("footer", {
+					className: "shrink-0 border-t border-slate-200 bg-[#FAFAF9] px-6 py-3.5 flex flex-wrap items-center justify-between gap-3",
+					children: [/* @__PURE__ */ jsxDEV("div", {
+						className: "flex flex-wrap items-center gap-4 text-xs",
+						children: navigate && /* @__PURE__ */ jsxDEV(Fragment, { children: [/* @__PURE__ */ jsxDEV("button", {
+							type: "button",
+							onClick: () => {
+								onClose();
+								navigate("/worker-policy");
+							},
+							className: "font-semibold text-teal-800 hover:underline",
+							children: "Full Worker Policy"
+						}, void 0, false, {
+							fileName: _jsxFileName$21,
+							lineNumber: 198,
+							columnNumber: 17
+						}, this), /* @__PURE__ */ jsxDEV("button", {
+							type: "button",
+							onClick: () => {
+								onClose();
+								navigate("/client-policy");
+							},
+							className: "font-semibold text-teal-800 hover:underline",
+							children: "Full Client Policy"
+						}, void 0, false, {
+							fileName: _jsxFileName$21,
+							lineNumber: 208,
+							columnNumber: 17
+						}, this)] }, void 0, true, {
+							fileName: _jsxFileName$21,
+							lineNumber: 197,
+							columnNumber: 15
+						}, this)
+					}, void 0, false, {
+						fileName: _jsxFileName$21,
+						lineNumber: 195,
+						columnNumber: 11
+					}, this), /* @__PURE__ */ jsxDEV("button", {
+						type: "button",
+						onClick: onClose,
+						className: "px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold whitespace-nowrap",
+						children: "Got It"
+					}, void 0, false, {
+						fileName: _jsxFileName$21,
+						lineNumber: 221,
+						columnNumber: 11
+					}, this)]
+				}, void 0, true, {
+					fileName: _jsxFileName$21,
+					lineNumber: 194,
+					columnNumber: 9
+				}, this)
+			]
+		}, void 0, true, {
+			fileName: _jsxFileName$21,
+			lineNumber: 65,
+			columnNumber: 7
+		}, this)
+	}, void 0, false, {
+		fileName: _jsxFileName$21,
+		lineNumber: 57,
 		columnNumber: 5
 	}, this);
 }
@@ -1792,9 +2192,10 @@ function Footer({ navigate }) {
 	const { isStaff } = useAuth();
 	const { language, t } = useLanguage();
 	const { occasionTheme, themeDef } = useTheme();
+	const [safetyTipsOpen, setSafetyTipsOpen] = useState(false);
 	return /* @__PURE__ */ jsxDEV("footer", {
 		className: "kaam-footer-bar border-t mt-16",
-		children: /* @__PURE__ */ jsxDEV("div", {
+		children: [/* @__PURE__ */ jsxDEV("div", {
 			className: "max-w-7xl mx-auto px-6 py-12",
 			children: [/* @__PURE__ */ jsxDEV("div", {
 				className: "grid grid-cols-1 md:grid-cols-4 gap-10",
@@ -1806,19 +2207,19 @@ function Footer({ navigate }) {
 							size: "md"
 						}, void 0, false, {
 							fileName: _jsxFileName$20,
-							lineNumber: 22,
+							lineNumber: 26,
 							columnNumber: 13
 						}, this), /* @__PURE__ */ jsxDEV("p", {
 							className: "text-sm text-slate-600 max-w-md leading-relaxed",
 							children: "Direct, transparent hiring for everyday household and trade work. Pick your service, add clear task details, name your price, track nearby workers on the live map, and negotiate custom offers in your inbox."
 						}, void 0, false, {
 							fileName: _jsxFileName$20,
-							lineNumber: 23,
+							lineNumber: 27,
 							columnNumber: 13
 						}, this)]
 					}, void 0, true, {
 						fileName: _jsxFileName$20,
-						lineNumber: 21,
+						lineNumber: 25,
 						columnNumber: 11
 					}, this),
 					/* @__PURE__ */ jsxDEV("div", {
@@ -1828,7 +2229,7 @@ function Footer({ navigate }) {
 							children: "Platform"
 						}, void 0, false, {
 							fileName: _jsxFileName$20,
-							lineNumber: 31,
+							lineNumber: 35,
 							columnNumber: 13
 						}, this), /* @__PURE__ */ jsxDEV("ul", {
 							className: "space-y-2 text-sm text-slate-600",
@@ -1843,11 +2244,45 @@ function Footer({ navigate }) {
 									children: t.navOpenMarketplace
 								}, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 34,
+									lineNumber: 38,
 									columnNumber: 17
 								}, this) }, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 33,
+									lineNumber: 37,
+									columnNumber: 15
+								}, this),
+								/* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("a", {
+									href: "/hired-jobs",
+									onClick: (e) => {
+										e.preventDefault();
+										navigate("/hired-jobs");
+									},
+									className: "hover:text-teal-700 transition-colors",
+									children: "Hired & Active Jobs"
+								}, void 0, false, {
+									fileName: _jsxFileName$20,
+									lineNumber: 50,
+									columnNumber: 17
+								}, this) }, void 0, false, {
+									fileName: _jsxFileName$20,
+									lineNumber: 49,
+									columnNumber: 15
+								}, this),
+								/* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("a", {
+									href: "/ai",
+									onClick: (e) => {
+										e.preventDefault();
+										navigate("/ai");
+									},
+									className: "hover:text-teal-700 font-semibold text-teal-800 transition-colors",
+									children: t.navKaamAi
+								}, void 0, false, {
+									fileName: _jsxFileName$20,
+									lineNumber: 62,
+									columnNumber: 17
+								}, this) }, void 0, false, {
+									fileName: _jsxFileName$20,
+									lineNumber: 61,
 									columnNumber: 15
 								}, this),
 								/* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("a", {
@@ -1860,11 +2295,11 @@ function Footer({ navigate }) {
 									children: t.navAbout
 								}, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 46,
+									lineNumber: 74,
 									columnNumber: 17
 								}, this) }, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 45,
+									lineNumber: 73,
 									columnNumber: 15
 								}, this),
 								/* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("a", {
@@ -1877,11 +2312,11 @@ function Footer({ navigate }) {
 									children: [t.navFounder, " (Ayan Ahmed)"]
 								}, void 0, true, {
 									fileName: _jsxFileName$20,
-									lineNumber: 58,
+									lineNumber: 86,
 									columnNumber: 17
 								}, this) }, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 57,
+									lineNumber: 85,
 									columnNumber: 15
 								}, this),
 								/* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("a", {
@@ -1899,11 +2334,11 @@ function Footer({ navigate }) {
 									children: "Help & FAQ"
 								}, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 70,
+									lineNumber: 98,
 									columnNumber: 17
 								}, this) }, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 69,
+									lineNumber: 97,
 									columnNumber: 15
 								}, this),
 								/* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("a", {
@@ -1916,11 +2351,11 @@ function Footer({ navigate }) {
 									children: t.navContact
 								}, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 89,
+									lineNumber: 117,
 									columnNumber: 17
 								}, this) }, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 88,
+									lineNumber: 116,
 									columnNumber: 15
 								}, this),
 								isStaff && /* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("a", {
@@ -1933,11 +2368,11 @@ function Footer({ navigate }) {
 									children: t.navAdmin
 								}, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 102,
+									lineNumber: 130,
 									columnNumber: 19
 								}, this) }, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 101,
+									lineNumber: 129,
 									columnNumber: 17
 								}, this),
 								/* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("a", {
@@ -1950,11 +2385,11 @@ function Footer({ navigate }) {
 									children: "My Profile & Tasks"
 								}, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 115,
+									lineNumber: 143,
 									columnNumber: 17
 								}, this) }, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 114,
+									lineNumber: 142,
 									columnNumber: 15
 								}, this),
 								/* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("a", {
@@ -1967,11 +2402,11 @@ function Footer({ navigate }) {
 									children: "Log In"
 								}, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 127,
+									lineNumber: 155,
 									columnNumber: 17
 								}, this) }, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 126,
+									lineNumber: 154,
 									columnNumber: 15
 								}, this),
 								/* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("a", {
@@ -1984,22 +2419,22 @@ function Footer({ navigate }) {
 									children: "Sign Up as Customer or Worker"
 								}, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 139,
+									lineNumber: 167,
 									columnNumber: 17
 								}, this) }, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 138,
+									lineNumber: 166,
 									columnNumber: 15
 								}, this)
 							]
 						}, void 0, true, {
 							fileName: _jsxFileName$20,
-							lineNumber: 32,
+							lineNumber: 36,
 							columnNumber: 13
 						}, this)]
 					}, void 0, true, {
 						fileName: _jsxFileName$20,
-						lineNumber: 30,
+						lineNumber: 34,
 						columnNumber: 11
 					}, this),
 					/* @__PURE__ */ jsxDEV("div", {
@@ -2009,7 +2444,7 @@ function Footer({ navigate }) {
 							children: "Policies & Legal"
 						}, void 0, false, {
 							fileName: _jsxFileName$20,
-							lineNumber: 154,
+							lineNumber: 182,
 							columnNumber: 13
 						}, this), /* @__PURE__ */ jsxDEV("ul", {
 							className: "space-y-2 text-sm text-slate-600",
@@ -2024,11 +2459,11 @@ function Footer({ navigate }) {
 									children: t.navClientPolicy
 								}, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 157,
+									lineNumber: 185,
 									columnNumber: 17
 								}, this) }, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 156,
+									lineNumber: 184,
 									columnNumber: 15
 								}, this),
 								/* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("a", {
@@ -2041,11 +2476,11 @@ function Footer({ navigate }) {
 									children: t.navWorkerPolicy
 								}, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 169,
+									lineNumber: 197,
 									columnNumber: 17
 								}, this) }, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 168,
+									lineNumber: 196,
 									columnNumber: 15
 								}, this),
 								/* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("a", {
@@ -2058,11 +2493,11 @@ function Footer({ navigate }) {
 									children: t.navPrivacy
 								}, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 181,
+									lineNumber: 209,
 									columnNumber: 17
 								}, this) }, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 180,
+									lineNumber: 208,
 									columnNumber: 15
 								}, this),
 								/* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("a", {
@@ -2075,28 +2510,51 @@ function Footer({ navigate }) {
 									children: t.navTerms
 								}, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 193,
+									lineNumber: 221,
 									columnNumber: 17
 								}, this) }, void 0, false, {
 									fileName: _jsxFileName$20,
-									lineNumber: 192,
+									lineNumber: 220,
+									columnNumber: 15
+								}, this),
+								/* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("button", {
+									type: "button",
+									"data-testid": "footer-safety-conduct-btn",
+									onClick: () => setSafetyTipsOpen(true),
+									className: "inline-flex items-center gap-1.5 font-semibold text-teal-800 hover:text-teal-700 hover:underline transition-colors",
+									children: [/* @__PURE__ */ jsxDEV(ShieldCheck, { className: "w-3.5 h-3.5 shrink-0" }, void 0, false, {
+										fileName: _jsxFileName$20,
+										lineNumber: 239,
+										columnNumber: 19
+									}, this), /* @__PURE__ */ jsxDEV("span", { children: "Safety & Conduct" }, void 0, false, {
+										fileName: _jsxFileName$20,
+										lineNumber: 240,
+										columnNumber: 19
+									}, this)]
+								}, void 0, true, {
+									fileName: _jsxFileName$20,
+									lineNumber: 233,
+									columnNumber: 17
+								}, this) }, void 0, false, {
+									fileName: _jsxFileName$20,
+									lineNumber: 232,
 									columnNumber: 15
 								}, this)
 							]
 						}, void 0, true, {
 							fileName: _jsxFileName$20,
-							lineNumber: 155,
+							lineNumber: 183,
 							columnNumber: 13
 						}, this)]
 					}, void 0, true, {
 						fileName: _jsxFileName$20,
-						lineNumber: 153,
+						lineNumber: 181,
 						columnNumber: 11
 					}, this)
 				]
 			}, void 0, true, {
 				fileName: _jsxFileName$20,
-				lineNumber: 20,
+				lineNumber: 24,
 				columnNumber: 9
 			}, this), /* @__PURE__ */ jsxDEV("div", {
 				className: "mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500",
@@ -2106,7 +2564,7 @@ function Footer({ navigate }) {
 					" کام · Kaam Services Marketplace. All rights reserved."
 				] }, void 0, true, {
 					fileName: _jsxFileName$20,
-					lineNumber: 209,
+					lineNumber: 248,
 					columnNumber: 11
 				}, this), /* @__PURE__ */ jsxDEV("div", {
 					className: "flex flex-wrap items-center gap-3",
@@ -2118,40 +2576,48 @@ function Footer({ navigate }) {
 							className: "w-3.5 h-3.5"
 						}, void 0, false, {
 							fileName: _jsxFileName$20,
-							lineNumber: 216,
+							lineNumber: 255,
 							columnNumber: 17
 						}, this), /* @__PURE__ */ jsxDEV("span", { children: language === "ur" ? themeDef.nameUr : themeDef.nameEn }, void 0, false, {
 							fileName: _jsxFileName$20,
-							lineNumber: 217,
+							lineNumber: 256,
 							columnNumber: 17
 						}, this)]
 					}, void 0, true, {
 						fileName: _jsxFileName$20,
-						lineNumber: 212,
+						lineNumber: 251,
 						columnNumber: 15
 					}, this), /* @__PURE__ */ jsxDEV("p", { children: "Privacy-first contact protection · Direct offer negotiation" }, void 0, false, {
 						fileName: _jsxFileName$20,
-						lineNumber: 222,
+						lineNumber: 261,
 						columnNumber: 13
 					}, this)]
 				}, void 0, true, {
 					fileName: _jsxFileName$20,
-					lineNumber: 210,
+					lineNumber: 249,
 					columnNumber: 11
 				}, this)]
 			}, void 0, true, {
 				fileName: _jsxFileName$20,
-				lineNumber: 208,
+				lineNumber: 247,
 				columnNumber: 9
 			}, this)]
 		}, void 0, true, {
 			fileName: _jsxFileName$20,
-			lineNumber: 19,
+			lineNumber: 23,
 			columnNumber: 7
-		}, this)
-	}, void 0, false, {
+		}, this), /* @__PURE__ */ jsxDEV(SafetyTips, {
+			open: safetyTipsOpen,
+			onClose: () => setSafetyTipsOpen(false),
+			navigate
+		}, void 0, false, {
+			fileName: _jsxFileName$20,
+			lineNumber: 266,
+			columnNumber: 7
+		}, this)]
+	}, void 0, true, {
 		fileName: _jsxFileName$20,
-		lineNumber: 18,
+		lineNumber: 22,
 		columnNumber: 5
 	}, this);
 }
@@ -2554,7 +3020,7 @@ function PWAInstallButton({ compact = false }) {
 // src/components/Navbar.tsx
 var _jsxFileName$17 = "/app/applet/src/components/Navbar.tsx";
 function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
-	const { user, isStaff, bidNotifications, unreadWorkerNotificationCount, unreadCustomerNotificationCount, logout } = useAuth();
+	const { user, isStaff, bidNotifications, customerJobs, workerAssignedJobs, unreadWorkerNotificationCount, unreadCustomerNotificationCount, logout } = useAuth();
 	const { language, toggleLanguage, t } = useLanguage();
 	const [mobileOpen, setMobileOpen] = useState(false);
 	useEffect(() => {
@@ -2566,6 +3032,7 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 		return () => window.removeEventListener("keydown", onKeyDown);
 	}, [mobileOpen]);
 	const newBidCount = user ? bidNotifications.unseenBidCount : 0;
+	const { activeHiredCount } = partitionHiredJobs(customerJobs, workerAssignedJobs);
 	const totalInboxUnread = user ? unreadWorkerNotificationCount + unreadCustomerNotificationCount + bidNotifications.unseenBidCount : 0;
 	const handleNav = (route, sectionHash) => {
 		setMobileOpen(false);
@@ -2609,18 +3076,40 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 						size: "md"
 					}, void 0, false, {
 						fileName: _jsxFileName$17,
-						lineNumber: 108,
+						lineNumber: 114,
 						columnNumber: 11
 					}, this)
 				}, void 0, false, {
 					fileName: _jsxFileName$17,
-					lineNumber: 98,
+					lineNumber: 104,
 					columnNumber: 9
 				}, this),
 				/* @__PURE__ */ jsxDEV("nav", {
 					"aria-label": "Primary navigation",
 					className: "hidden lg:flex items-center gap-3 xl:gap-4 text-[13px] xl:text-sm font-medium text-slate-600",
 					children: [
+						/* @__PURE__ */ jsxDEV("a", {
+							href: "/ai",
+							"aria-current": currentRoute === "/ai" ? "page" : void 0,
+							onClick: (e) => {
+								e.preventDefault();
+								handleNav("/ai");
+							},
+							className: `inline-flex items-center gap-1.5 ${navLinkBase} ${currentRoute === "/ai" ? "text-teal-700 font-semibold" : "text-teal-800 font-semibold"}`,
+							children: [/* @__PURE__ */ jsxDEV(Bot, { className: "w-3.5 h-3.5 shrink-0" }, void 0, false, {
+								fileName: _jsxFileName$17,
+								lineNumber: 135,
+								columnNumber: 13
+							}, this), /* @__PURE__ */ jsxDEV("span", { children: t.navKaamAi }, void 0, false, {
+								fileName: _jsxFileName$17,
+								lineNumber: 136,
+								columnNumber: 13
+							}, this)]
+						}, void 0, true, {
+							fileName: _jsxFileName$17,
+							lineNumber: 122,
+							columnNumber: 11
+						}, this),
 						/* @__PURE__ */ jsxDEV("a", {
 							href: "/about",
 							"aria-current": currentRoute === "/about" ? "page" : void 0,
@@ -2632,7 +3121,7 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 							children: t.navAbout
 						}, void 0, false, {
 							fileName: _jsxFileName$17,
-							lineNumber: 116,
+							lineNumber: 138,
 							columnNumber: 11
 						}, this),
 						/* @__PURE__ */ jsxDEV("a", {
@@ -2646,7 +3135,7 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 							children: t.navFounder
 						}, void 0, false, {
 							fileName: _jsxFileName$17,
-							lineNumber: 129,
+							lineNumber: 151,
 							columnNumber: 11
 						}, this),
 						/* @__PURE__ */ jsxDEV("a", {
@@ -2660,8 +3149,42 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 							children: t.navContact
 						}, void 0, false, {
 							fileName: _jsxFileName$17,
-							lineNumber: 142,
+							lineNumber: 164,
 							columnNumber: 11
+						}, this),
+						user && /* @__PURE__ */ jsxDEV("a", {
+							href: "/hired-jobs",
+							"aria-current": currentRoute === "/hired-jobs" ? "page" : void 0,
+							onClick: (e) => {
+								e.preventDefault();
+								handleNav("/hired-jobs");
+							},
+							className: `inline-flex items-center gap-1.5 ${navLinkBase} ${currentRoute === "/hired-jobs" ? "text-teal-700 font-semibold" : ""}`,
+							children: [
+								/* @__PURE__ */ jsxDEV(Briefcase, { className: "w-3.5 h-3.5 shrink-0" }, void 0, false, {
+									fileName: _jsxFileName$17,
+									lineNumber: 189,
+									columnNumber: 15
+								}, this),
+								/* @__PURE__ */ jsxDEV("span", { children: "Hired Jobs" }, void 0, false, {
+									fileName: _jsxFileName$17,
+									lineNumber: 190,
+									columnNumber: 15
+								}, this),
+								activeHiredCount > 0 && /* @__PURE__ */ jsxDEV("span", {
+									"data-testid": "nav-hired-count-badge",
+									className: "inline-flex items-center justify-center min-w-[1.2rem] h-5 px-1.5 rounded-full bg-teal-700 text-white text-[11px] font-bold font-mono-tabular leading-none",
+									children: activeHiredCount > 99 ? "99+" : activeHiredCount
+								}, void 0, false, {
+									fileName: _jsxFileName$17,
+									lineNumber: 192,
+									columnNumber: 17
+								}, this)
+							]
+						}, void 0, true, {
+							fileName: _jsxFileName$17,
+							lineNumber: 178,
+							columnNumber: 13
 						}, this),
 						user && /* @__PURE__ */ jsxDEV("a", {
 							href: "/profile",
@@ -2675,12 +3198,12 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 							children: [
 								/* @__PURE__ */ jsxDEV(User, { className: "w-3.5 h-3.5 shrink-0" }, void 0, false, {
 									fileName: _jsxFileName$17,
-									lineNumber: 176,
+									lineNumber: 222,
 									columnNumber: 15
 								}, this),
 								/* @__PURE__ */ jsxDEV("span", { children: t.navProfile }, void 0, false, {
 									fileName: _jsxFileName$17,
-									lineNumber: 177,
+									lineNumber: 223,
 									columnNumber: 15
 								}, this),
 								newBidCount > 0 && /* @__PURE__ */ jsxDEV("span", {
@@ -2689,13 +3212,13 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 									children: newBidCount > 99 ? "99+" : newBidCount
 								}, void 0, false, {
 									fileName: _jsxFileName$17,
-									lineNumber: 179,
+									lineNumber: 225,
 									columnNumber: 17
 								}, this)
 							]
 						}, void 0, true, {
 							fileName: _jsxFileName$17,
-							lineNumber: 156,
+							lineNumber: 202,
 							columnNumber: 13
 						}, this),
 						isStaff && /* @__PURE__ */ jsxDEV("a", {
@@ -2708,22 +3231,22 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 							className: `inline-flex items-center gap-1 hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700 ${currentRoute === "/admin" ? "text-teal-700 font-semibold" : "text-teal-800 font-semibold"}`,
 							children: [/* @__PURE__ */ jsxDEV(ShieldCheck, { className: "w-3.5 h-3.5 shrink-0" }, void 0, false, {
 								fileName: _jsxFileName$17,
-								lineNumber: 202,
+								lineNumber: 248,
 								columnNumber: 15
 							}, this), /* @__PURE__ */ jsxDEV("span", { children: t.navAdmin }, void 0, false, {
 								fileName: _jsxFileName$17,
-								lineNumber: 203,
+								lineNumber: 249,
 								columnNumber: 15
 							}, this)]
 						}, void 0, true, {
 							fileName: _jsxFileName$17,
-							lineNumber: 189,
+							lineNumber: 235,
 							columnNumber: 13
 						}, this)
 					]
 				}, void 0, true, {
 					fileName: _jsxFileName$17,
-					lineNumber: 112,
+					lineNumber: 118,
 					columnNumber: 9
 				}, this),
 				/* @__PURE__ */ jsxDEV("div", {
@@ -2742,7 +3265,7 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 							children: [
 								/* @__PURE__ */ jsxDEV(Inbox, { className: "w-4 h-4 shrink-0" }, void 0, false, {
 									fileName: _jsxFileName$17,
-									lineNumber: 230,
+									lineNumber: 276,
 									columnNumber: 15
 								}, this),
 								/* @__PURE__ */ jsxDEV("span", {
@@ -2750,7 +3273,7 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 									children: t.tabInbox
 								}, void 0, false, {
 									fileName: _jsxFileName$17,
-									lineNumber: 231,
+									lineNumber: 277,
 									columnNumber: 15
 								}, this),
 								totalInboxUnread > 0 && /* @__PURE__ */ jsxDEV("span", {
@@ -2759,25 +3282,25 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 									children: totalInboxUnread > 99 ? "99+" : totalInboxUnread
 								}, void 0, false, {
 									fileName: _jsxFileName$17,
-									lineNumber: 233,
+									lineNumber: 279,
 									columnNumber: 17
 								}, this)
 							]
 						}, void 0, true, {
 							fileName: _jsxFileName$17,
-							lineNumber: 211,
+							lineNumber: 257,
 							columnNumber: 13
 						}, this),
 						/* @__PURE__ */ jsxDEV("div", {
 							className: "hidden md:block",
 							children: /* @__PURE__ */ jsxDEV(PWAInstallButton, { compact: true }, void 0, false, {
 								fileName: _jsxFileName$17,
-								lineNumber: 248,
+								lineNumber: 294,
 								columnNumber: 13
 							}, this)
 						}, void 0, false, {
 							fileName: _jsxFileName$17,
-							lineNumber: 247,
+							lineNumber: 293,
 							columnNumber: 11
 						}, this),
 						/* @__PURE__ */ jsxDEV("button", {
@@ -2787,19 +3310,19 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 							className: "inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] text-xs font-semibold text-slate-700 bg-[#FAFAF9] hover:bg-slate-100 border border-slate-300 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700",
 							children: [/* @__PURE__ */ jsxDEV(Globe, { className: "w-3.5 h-3.5 text-teal-700 shrink-0" }, void 0, false, {
 								fileName: _jsxFileName$17,
-								lineNumber: 257,
+								lineNumber: 303,
 								columnNumber: 13
 							}, this), /* @__PURE__ */ jsxDEV("span", {
 								className: language === "en" ? "font-urdu text-sm leading-none" : "",
 								children: t.langSwitchLabel
 							}, void 0, false, {
 								fileName: _jsxFileName$17,
-								lineNumber: 258,
+								lineNumber: 304,
 								columnNumber: 13
 							}, this)]
 						}, void 0, true, {
 							fileName: _jsxFileName$17,
-							lineNumber: 251,
+							lineNumber: 297,
 							columnNumber: 11
 						}, this),
 						/* @__PURE__ */ jsxDEV("button", {
@@ -2809,7 +3332,7 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 							children: primaryLabel
 						}, void 0, false, {
 							fileName: _jsxFileName$17,
-							lineNumber: 263,
+							lineNumber: 309,
 							columnNumber: 11
 						}, this),
 						/* @__PURE__ */ jsxDEV("button", {
@@ -2820,28 +3343,28 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 							className: "lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700",
 							children: mobileOpen ? /* @__PURE__ */ jsxDEV(X, { className: "w-5 h-5" }, void 0, false, {
 								fileName: _jsxFileName$17,
-								lineNumber: 278,
+								lineNumber: 324,
 								columnNumber: 27
 							}, this) : /* @__PURE__ */ jsxDEV(Menu, { className: "w-5 h-5" }, void 0, false, {
 								fileName: _jsxFileName$17,
-								lineNumber: 278,
+								lineNumber: 324,
 								columnNumber: 55
 							}, this)
 						}, void 0, false, {
 							fileName: _jsxFileName$17,
-							lineNumber: 271,
+							lineNumber: 317,
 							columnNumber: 11
 						}, this)
 					]
 				}, void 0, true, {
 					fileName: _jsxFileName$17,
-					lineNumber: 209,
+					lineNumber: 255,
 					columnNumber: 9
 				}, this)
 			]
 		}, void 0, true, {
 			fileName: _jsxFileName$17,
-			lineNumber: 96,
+			lineNumber: 102,
 			columnNumber: 7
 		}, this), mobileOpen && /* @__PURE__ */ jsxDEV("div", {
 			className: "lg:hidden bg-white border-t border-slate-200 px-6 py-4 space-y-1.5",
@@ -2856,7 +3379,7 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 					children: t.navServices
 				}, void 0, false, {
 					fileName: _jsxFileName$17,
-					lineNumber: 285,
+					lineNumber: 331,
 					columnNumber: 11
 				}, this),
 				/* @__PURE__ */ jsxDEV("a", {
@@ -2869,7 +3392,7 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 					children: t.navCoverageMap
 				}, void 0, false, {
 					fileName: _jsxFileName$17,
-					lineNumber: 295,
+					lineNumber: 341,
 					columnNumber: 11
 				}, this),
 				/* @__PURE__ */ jsxDEV("a", {
@@ -2882,7 +3405,7 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 					children: t.navHowItWorks
 				}, void 0, false, {
 					fileName: _jsxFileName$17,
-					lineNumber: 305,
+					lineNumber: 351,
 					columnNumber: 11
 				}, this),
 				/* @__PURE__ */ jsxDEV("a", {
@@ -2895,8 +3418,64 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 					children: t.navMarketplace
 				}, void 0, false, {
 					fileName: _jsxFileName$17,
-					lineNumber: 315,
+					lineNumber: 361,
 					columnNumber: 11
+				}, this),
+				/* @__PURE__ */ jsxDEV("a", {
+					href: "/ai",
+					onClick: (e) => {
+						e.preventDefault();
+						handleNav("/ai");
+					},
+					className: "flex items-center gap-2 py-2 text-sm font-semibold text-teal-800 hover:text-teal-700",
+					children: [/* @__PURE__ */ jsxDEV(Bot, { className: "w-4 h-4 text-teal-700 shrink-0" }, void 0, false, {
+						fileName: _jsxFileName$17,
+						lineNumber: 379,
+						columnNumber: 13
+					}, this), /* @__PURE__ */ jsxDEV("span", { children: t.navKaamAi }, void 0, false, {
+						fileName: _jsxFileName$17,
+						lineNumber: 380,
+						columnNumber: 13
+					}, this)]
+				}, void 0, true, {
+					fileName: _jsxFileName$17,
+					lineNumber: 371,
+					columnNumber: 11
+				}, this),
+				user && /* @__PURE__ */ jsxDEV("a", {
+					href: "/hired-jobs",
+					onClick: (e) => {
+						e.preventDefault();
+						handleNav("/hired-jobs");
+					},
+					className: "flex items-center justify-between py-2 text-sm font-medium text-slate-800 hover:text-teal-700",
+					children: [/* @__PURE__ */ jsxDEV("span", {
+						className: "inline-flex items-center gap-2",
+						children: [/* @__PURE__ */ jsxDEV(Briefcase, { className: "w-4 h-4 text-teal-700" }, void 0, false, {
+							fileName: _jsxFileName$17,
+							lineNumber: 392,
+							columnNumber: 17
+						}, this), /* @__PURE__ */ jsxDEV("span", { children: "Hired Jobs" }, void 0, false, {
+							fileName: _jsxFileName$17,
+							lineNumber: 393,
+							columnNumber: 17
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName$17,
+						lineNumber: 391,
+						columnNumber: 15
+					}, this), activeHiredCount > 0 && /* @__PURE__ */ jsxDEV("span", {
+						className: "inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-teal-700 text-white text-[11px] font-bold font-mono-tabular leading-none",
+						children: activeHiredCount > 99 ? "99+" : activeHiredCount
+					}, void 0, false, {
+						fileName: _jsxFileName$17,
+						lineNumber: 396,
+						columnNumber: 17
+					}, this)]
+				}, void 0, true, {
+					fileName: _jsxFileName$17,
+					lineNumber: 383,
+					columnNumber: 13
 				}, this),
 				user && /* @__PURE__ */ jsxDEV("a", {
 					href: "/profile",
@@ -2910,28 +3489,28 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 						className: "inline-flex items-center gap-2",
 						children: [/* @__PURE__ */ jsxDEV(User, { className: "w-4 h-4 text-teal-700" }, void 0, false, {
 							fileName: _jsxFileName$17,
-							lineNumber: 340,
+							lineNumber: 417,
 							columnNumber: 17
 						}, this), /* @__PURE__ */ jsxDEV("span", { children: t.navProfile }, void 0, false, {
 							fileName: _jsxFileName$17,
-							lineNumber: 341,
+							lineNumber: 418,
 							columnNumber: 17
 						}, this)]
 					}, void 0, true, {
 						fileName: _jsxFileName$17,
-						lineNumber: 339,
+						lineNumber: 416,
 						columnNumber: 15
 					}, this), newBidCount > 0 && /* @__PURE__ */ jsxDEV("span", {
 						className: "inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-amber-600 text-white text-[11px] font-bold font-mono-tabular leading-none",
 						children: newBidCount > 99 ? "99+" : newBidCount
 					}, void 0, false, {
 						fileName: _jsxFileName$17,
-						lineNumber: 344,
+						lineNumber: 421,
 						columnNumber: 17
 					}, this)]
 				}, void 0, true, {
 					fileName: _jsxFileName$17,
-					lineNumber: 326,
+					lineNumber: 403,
 					columnNumber: 13
 				}, this),
 				/* @__PURE__ */ jsxDEV("a", {
@@ -2944,7 +3523,7 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 					children: t.navAbout
 				}, void 0, false, {
 					fileName: _jsxFileName$17,
-					lineNumber: 350,
+					lineNumber: 427,
 					columnNumber: 11
 				}, this),
 				/* @__PURE__ */ jsxDEV("a", {
@@ -2957,7 +3536,7 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 					children: t.navFounder
 				}, void 0, false, {
 					fileName: _jsxFileName$17,
-					lineNumber: 360,
+					lineNumber: 437,
 					columnNumber: 11
 				}, this),
 				/* @__PURE__ */ jsxDEV("a", {
@@ -2970,7 +3549,7 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 					children: t.navContact
 				}, void 0, false, {
 					fileName: _jsxFileName$17,
-					lineNumber: 370,
+					lineNumber: 447,
 					columnNumber: 11
 				}, this),
 				/* @__PURE__ */ jsxDEV("a", {
@@ -2983,7 +3562,7 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 					children: t.navClientPolicy
 				}, void 0, false, {
 					fileName: _jsxFileName$17,
-					lineNumber: 380,
+					lineNumber: 457,
 					columnNumber: 11
 				}, this),
 				/* @__PURE__ */ jsxDEV("a", {
@@ -2996,7 +3575,7 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 					children: t.navWorkerPolicy
 				}, void 0, false, {
 					fileName: _jsxFileName$17,
-					lineNumber: 390,
+					lineNumber: 467,
 					columnNumber: 11
 				}, this),
 				/* @__PURE__ */ jsxDEV("a", {
@@ -3009,7 +3588,7 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 					children: t.navPrivacy
 				}, void 0, false, {
 					fileName: _jsxFileName$17,
-					lineNumber: 400,
+					lineNumber: 477,
 					columnNumber: 11
 				}, this),
 				/* @__PURE__ */ jsxDEV("a", {
@@ -3022,7 +3601,7 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 					children: t.navTerms
 				}, void 0, false, {
 					fileName: _jsxFileName$17,
-					lineNumber: 410,
+					lineNumber: 487,
 					columnNumber: 11
 				}, this),
 				isStaff && /* @__PURE__ */ jsxDEV("a", {
@@ -3034,16 +3613,16 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 					className: "flex items-center gap-2 py-2 text-sm font-semibold text-teal-800 hover:text-teal-700",
 					children: [/* @__PURE__ */ jsxDEV(ShieldCheck, { className: "w-4 h-4 text-teal-700" }, void 0, false, {
 						fileName: _jsxFileName$17,
-						lineNumber: 429,
+						lineNumber: 506,
 						columnNumber: 15
 					}, this), /* @__PURE__ */ jsxDEV("span", { children: t.navAdmin }, void 0, false, {
 						fileName: _jsxFileName$17,
-						lineNumber: 430,
+						lineNumber: 507,
 						columnNumber: 15
 					}, this)]
 				}, void 0, true, {
 					fileName: _jsxFileName$17,
-					lineNumber: 421,
+					lineNumber: 498,
 					columnNumber: 13
 				}, this),
 				!user && /* @__PURE__ */ jsxDEV("a", {
@@ -3056,14 +3635,14 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 					children: "Sign Up"
 				}, void 0, false, {
 					fileName: _jsxFileName$17,
-					lineNumber: 434,
+					lineNumber: 511,
 					columnNumber: 13
 				}, this),
 				/* @__PURE__ */ jsxDEV("div", {
 					className: "pt-2 flex flex-col gap-2",
 					children: [/* @__PURE__ */ jsxDEV(PWAInstallButton, {}, void 0, false, {
 						fileName: _jsxFileName$17,
-						lineNumber: 446,
+						lineNumber: 523,
 						columnNumber: 13
 					}, this), /* @__PURE__ */ jsxDEV("button", {
 						type: "button",
@@ -3072,23 +3651,23 @@ function Navbar({ currentRoute, activeMarketplaceTab, navigate }) {
 						children: primaryLabel
 					}, void 0, false, {
 						fileName: _jsxFileName$17,
-						lineNumber: 447,
+						lineNumber: 524,
 						columnNumber: 13
 					}, this)]
 				}, void 0, true, {
 					fileName: _jsxFileName$17,
-					lineNumber: 445,
+					lineNumber: 522,
 					columnNumber: 11
 				}, this)
 			]
 		}, void 0, true, {
 			fileName: _jsxFileName$17,
-			lineNumber: 284,
+			lineNumber: 330,
 			columnNumber: 9
 		}, this)]
 	}, void 0, true, {
 		fileName: _jsxFileName$17,
-		lineNumber: 95,
+		lineNumber: 101,
 		columnNumber: 5
 	}, this);
 }
@@ -5387,24 +5966,85 @@ function ClientPolicyPage({ navigate }) {
 				}, this),
 				/* @__PURE__ */ jsxDEV("section", {
 					className: "space-y-2.5",
+					children: [
+						/* @__PURE__ */ jsxDEV("h2", {
+							className: "text-xl font-bold text-slate-900",
+							children: "5. Kind Behavior, Dignity & Mutual Courtesy (خوش اخلاقی اور باہمی احترام)"
+						}, void 0, false, {
+							fileName: _jsxFileName$11,
+							lineNumber: 74,
+							columnNumber: 11
+						}, this),
+						/* @__PURE__ */ jsxDEV("p", {
+							className: "text-sm text-slate-700 leading-relaxed",
+							children: "Every skilled technician and manual worker entering your home or site is an essential community partner deserving of dignity, hospitality, and kindness. Clients are expected to:"
+						}, void 0, false, {
+							fileName: _jsxFileName$11,
+							lineNumber: 77,
+							columnNumber: 11
+						}, this),
+						/* @__PURE__ */ jsxDEV("ul", {
+							className: "list-disc pl-5 text-sm text-slate-700 space-y-1.5 leading-relaxed",
+							children: [
+								/* @__PURE__ */ jsxDEV("li", { children: [/* @__PURE__ */ jsxDEV("strong", { children: "Speak with politeness and kindness:" }, void 0, false, {
+									fileName: _jsxFileName$11,
+									lineNumber: 83,
+									columnNumber: 15
+								}, this), " Greet workers courteously, communicate requirements clearly without condescending, harsh, or abusive language, and listen patiently."] }, void 0, true, {
+									fileName: _jsxFileName$11,
+									lineNumber: 82,
+									columnNumber: 13
+								}, this),
+								/* @__PURE__ */ jsxDEV("li", { children: [/* @__PURE__ */ jsxDEV("strong", { children: "Basic hospitality & human decency:" }, void 0, false, {
+									fileName: _jsxFileName$11,
+									lineNumber: 87,
+									columnNumber: 15
+								}, this), " Offer clean drinking water, especially during extreme summer heat or strenuous physical labor. Provide safe and reasonable working space."] }, void 0, true, {
+									fileName: _jsxFileName$11,
+									lineNumber: 86,
+									columnNumber: 13
+								}, this),
+								/* @__PURE__ */ jsxDEV("li", { children: [/* @__PURE__ */ jsxDEV("strong", { children: "Zero tolerance for mistreatment:" }, void 0, false, {
+									fileName: _jsxFileName$11,
+									lineNumber: 91,
+									columnNumber: 15
+								}, this), " Any form of verbal abuse, discrimination, threats, or unreasonable intimidation violates Kaam’s core ethos and leads to immediate account suspension."] }, void 0, true, {
+									fileName: _jsxFileName$11,
+									lineNumber: 90,
+									columnNumber: 13
+								}, this)
+							]
+						}, void 0, true, {
+							fileName: _jsxFileName$11,
+							lineNumber: 81,
+							columnNumber: 11
+						}, this)
+					]
+				}, void 0, true, {
+					fileName: _jsxFileName$11,
+					lineNumber: 73,
+					columnNumber: 9
+				}, this),
+				/* @__PURE__ */ jsxDEV("section", {
+					className: "space-y-2.5",
 					children: [/* @__PURE__ */ jsxDEV("h2", {
 						className: "text-xl font-bold text-slate-900",
-						children: "5. Cancellations, Respect & Workplace Safety"
+						children: "6. Cancellations & Workplace Safety"
 					}, void 0, false, {
 						fileName: _jsxFileName$11,
-						lineNumber: 74,
+						lineNumber: 98,
 						columnNumber: 11
 					}, this), /* @__PURE__ */ jsxDEV("p", {
 						className: "text-sm text-slate-700 leading-relaxed",
-						children: "Clients may cancel open requests at any time before a worker starts work. Safe access, honest communication, and respectful treatment of visiting tradespeople are mandatory on every booking."
+						children: "Clients may cancel open requests at any time before a worker starts work. Safe access, honest communication, and prompt release of payment upon verified completion are mandatory on every booking."
 					}, void 0, false, {
 						fileName: _jsxFileName$11,
-						lineNumber: 77,
+						lineNumber: 101,
 						columnNumber: 11
 					}, this)]
 				}, void 0, true, {
 					fileName: _jsxFileName$11,
-					lineNumber: 73,
+					lineNumber: 97,
 					columnNumber: 9
 				}, this),
 				/* @__PURE__ */ jsxDEV("footer", {
@@ -5421,7 +6061,7 @@ function ClientPolicyPage({ navigate }) {
 							children: "Read Worker Policy"
 						}, void 0, false, {
 							fileName: _jsxFileName$11,
-							lineNumber: 86,
+							lineNumber: 110,
 							columnNumber: 13
 						}, this), /* @__PURE__ */ jsxDEV("a", {
 							href: "/terms",
@@ -5433,12 +6073,12 @@ function ClientPolicyPage({ navigate }) {
 							children: "Terms & Conditions"
 						}, void 0, false, {
 							fileName: _jsxFileName$11,
-							lineNumber: 96,
+							lineNumber: 120,
 							columnNumber: 13
 						}, this)]
 					}, void 0, true, {
 						fileName: _jsxFileName$11,
-						lineNumber: 85,
+						lineNumber: 109,
 						columnNumber: 11
 					}, this), /* @__PURE__ */ jsxDEV("a", {
 						href: "/app",
@@ -5450,12 +6090,12 @@ function ClientPolicyPage({ navigate }) {
 						children: "Return to Marketplace"
 					}, void 0, false, {
 						fileName: _jsxFileName$11,
-						lineNumber: 107,
+						lineNumber: 131,
 						columnNumber: 11
 					}, this)]
 				}, void 0, true, {
 					fileName: _jsxFileName$11,
-					lineNumber: 84,
+					lineNumber: 108,
 					columnNumber: 9
 				}, this)
 			]
@@ -5513,7 +6153,7 @@ function ContactPage({ navigate }) {
 		setFieldErrors({});
 		setSubmitting(true);
 		try {
-			const { createContactMessage } = await import("./assets/firestoreService-DPHwMBz9.js");
+			const { createContactMessage } = await import("./assets/firestoreService-Bi8PbcV-.js");
 			const id = await createContactMessage({
 				senderUid: user?.uid || "",
 				senderName: check.sanitized.senderName,
@@ -7531,7 +8171,7 @@ function TradeIcon({ trade, className = "w-5 h-5" }) {
 var worker_fixing_ac_default = "/assets/worker_fixing_ac-BiLOlaLw.mp4";
 // src/pages/LandingPage.tsx
 var _jsxFileName$6 = "/app/applet/src/pages/LandingPage.tsx";
-var ServiceCoverageMapSection = lazy(() => import("./assets/ServiceCoverageMapSection-C12cpPVe.js").then((m) => ({ default: m.ServiceCoverageMapSection })));
+var ServiceCoverageMapSection = lazy(() => import("./assets/ServiceCoverageMapSection-CyRtOlyJ.js").then((m) => ({ default: m.ServiceCoverageMapSection })));
 function LandingPage({ navigate, onSelectService, onBookLocation }) {
 	const { language, t } = useLanguage();
 	const { occasionTheme, themeDef } = useTheme();
@@ -10078,24 +10718,85 @@ function WorkerPolicyPage({ navigate }) {
 				}, this),
 				/* @__PURE__ */ jsxDEV("section", {
 					className: "space-y-2.5",
+					children: [
+						/* @__PURE__ */ jsxDEV("h2", {
+							className: "text-xl font-bold text-slate-900",
+							children: "5. Kind Behavior, Courtesy & Respectful Demeanor (شائستہ گفتگو اور خوش اخلاقی)"
+						}, void 0, false, {
+							fileName: _jsxFileName$2,
+							lineNumber: 70,
+							columnNumber: 11
+						}, this),
+						/* @__PURE__ */ jsxDEV("p", {
+							className: "text-sm text-slate-700 leading-relaxed",
+							children: "Professionalism on Kaam begins with warm, humble, and kind behavior. When visiting homes, builder floor sites, or offices, workers are ambassadors of honest craftsmanship and must:"
+						}, void 0, false, {
+							fileName: _jsxFileName$2,
+							lineNumber: 73,
+							columnNumber: 11
+						}, this),
+						/* @__PURE__ */ jsxDEV("ul", {
+							className: "list-disc pl-5 text-sm text-slate-700 space-y-1.5 leading-relaxed",
+							children: [
+								/* @__PURE__ */ jsxDEV("li", { children: [/* @__PURE__ */ jsxDEV("strong", { children: "Courteous greetings & respectful tone:" }, void 0, false, {
+									fileName: _jsxFileName$2,
+									lineNumber: 79,
+									columnNumber: 15
+								}, this), " Greet clients and their families respectfully (Assalam-o-Alaikum / Hello), speak gently, and explain technical solutions calmly without displaying impatience or irritation."] }, void 0, true, {
+									fileName: _jsxFileName$2,
+									lineNumber: 78,
+									columnNumber: 13
+								}, this),
+								/* @__PURE__ */ jsxDEV("li", { children: [/* @__PURE__ */ jsxDEV("strong", { children: "Respect household privacy & cleanliness:" }, void 0, false, {
+									fileName: _jsxFileName$2,
+									lineNumber: 84,
+									columnNumber: 15
+								}, this), " Keep the work area clean, clean up debris, sawdust, or pipe trimmings after work is done, and observe household boundaries and modesty."] }, void 0, true, {
+									fileName: _jsxFileName$2,
+									lineNumber: 83,
+									columnNumber: 13
+								}, this),
+								/* @__PURE__ */ jsxDEV("li", { children: [/* @__PURE__ */ jsxDEV("strong", { children: "Patience & transparent communication:" }, void 0, false, {
+									fileName: _jsxFileName$2,
+									lineNumber: 88,
+									columnNumber: 15
+								}, this), " Answer client questions honestly, clarify part costs before purchase, and resolve misunderstandings with a calm, smiling, and cooperative attitude."] }, void 0, true, {
+									fileName: _jsxFileName$2,
+									lineNumber: 87,
+									columnNumber: 13
+								}, this)
+							]
+						}, void 0, true, {
+							fileName: _jsxFileName$2,
+							lineNumber: 77,
+							columnNumber: 11
+						}, this)
+					]
+				}, void 0, true, {
+					fileName: _jsxFileName$2,
+					lineNumber: 69,
+					columnNumber: 9
+				}, this),
+				/* @__PURE__ */ jsxDEV("section", {
+					className: "space-y-2.5",
 					children: [/* @__PURE__ */ jsxDEV("h2", {
 						className: "text-xl font-bold text-slate-900",
-						children: "5. Honest Completion, Paid Tracking & Quality Reviews"
+						children: "6. Honest Completion, Paid Tracking & Quality Reviews"
 					}, void 0, false, {
 						fileName: _jsxFileName$2,
-						lineNumber: 70,
+						lineNumber: 95,
 						columnNumber: 11
 					}, this), /* @__PURE__ */ jsxDEV("p", {
 						className: "text-sm text-slate-700 leading-relaxed",
 						children: "Mark jobs “Complete & Service Paid” only after work is finished and payment has been received. Every completed job updates your verified Completed Works record and makes you eligible for a public client star rating and review on your Kaam profile."
 					}, void 0, false, {
 						fileName: _jsxFileName$2,
-						lineNumber: 73,
+						lineNumber: 98,
 						columnNumber: 11
 					}, this)]
 				}, void 0, true, {
 					fileName: _jsxFileName$2,
-					lineNumber: 69,
+					lineNumber: 94,
 					columnNumber: 9
 				}, this),
 				/* @__PURE__ */ jsxDEV("footer", {
@@ -10112,7 +10813,7 @@ function WorkerPolicyPage({ navigate }) {
 							children: "Read Client Policy"
 						}, void 0, false, {
 							fileName: _jsxFileName$2,
-							lineNumber: 83,
+							lineNumber: 108,
 							columnNumber: 13
 						}, this), /* @__PURE__ */ jsxDEV("a", {
 							href: "/privacy",
@@ -10124,12 +10825,12 @@ function WorkerPolicyPage({ navigate }) {
 							children: "Privacy Policy"
 						}, void 0, false, {
 							fileName: _jsxFileName$2,
-							lineNumber: 93,
+							lineNumber: 118,
 							columnNumber: 13
 						}, this)]
 					}, void 0, true, {
 						fileName: _jsxFileName$2,
-						lineNumber: 82,
+						lineNumber: 107,
 						columnNumber: 11
 					}, this), /* @__PURE__ */ jsxDEV("a", {
 						href: "/app",
@@ -10141,12 +10842,12 @@ function WorkerPolicyPage({ navigate }) {
 						children: "Return to Marketplace"
 					}, void 0, false, {
 						fileName: _jsxFileName$2,
-						lineNumber: 104,
+						lineNumber: 129,
 						columnNumber: 11
 					}, this)]
 				}, void 0, true, {
 					fileName: _jsxFileName$2,
-					lineNumber: 81,
+					lineNumber: 106,
 					columnNumber: 9
 				}, this)
 			]
@@ -10163,11 +10864,13 @@ function WorkerPolicyPage({ navigate }) {
 }
 // src/App.tsx
 var _jsxFileName$1 = "/app/applet/src/App.tsx";
-var MarketplacePage = lazy(() => import("./assets/MarketplacePage-CX2_zJXH.js").then((m) => ({ default: m.MarketplacePage })));
-var AdminDashboardPage = lazy(() => import("./assets/AdminDashboardPage-gpcsqUxB.js").then((m) => ({ default: m.AdminDashboardPage })));
-var UserProfilePage = lazy(() => import("./assets/UserProfilePage-rSz3e-IW.js").then((m) => ({ default: m.UserProfilePage })));
-var LoginPage = lazy(() => import("./assets/LoginPage-BZigBL0F.js").then((m) => ({ default: m.LoginPage })));
-var SignupPage = lazy(() => import("./assets/SignupPage-DhOctZa5.js").then((m) => ({ default: m.SignupPage })));
+var MarketplacePage = lazy(() => import("./assets/MarketplacePage-C8JxUolL.js").then((m) => ({ default: m.MarketplacePage })));
+var AdminDashboardPage = lazy(() => import("./assets/AdminDashboardPage-mA4caDrC.js").then((m) => ({ default: m.AdminDashboardPage })));
+var UserProfilePage = lazy(() => import("./assets/UserProfilePage-DTmkUuw0.js").then((m) => ({ default: m.UserProfilePage })));
+var LoginPage = lazy(() => import("./assets/LoginPage-BzjRZSWD.js").then((m) => ({ default: m.LoginPage })));
+var SignupPage = lazy(() => import("./assets/SignupPage-tmZGWlzk.js").then((m) => ({ default: m.SignupPage })));
+var KaamAIPage = lazy(() => import("./assets/KaamAI-CYWBEUz4.js").then((m) => ({ default: m.KaamAI })));
+var HiredJobsPage = lazy(() => import("./assets/HiredJobsPage-gD9pdbJb.js").then((m) => ({ default: m.HiredJobsPage })));
 function RouteLoadingFallback() {
 	return /* @__PURE__ */ jsxDEV("div", {
 		className: "min-h-[calc(100vh-12rem)] kaam-page-canvas py-10 px-6",
@@ -10177,41 +10880,41 @@ function RouteLoadingFallback() {
 				className: "bg-white border border-slate-200 rounded-2xl p-6 space-y-3 animate-pulse",
 				children: [/* @__PURE__ */ jsxDEV("div", { className: "h-6 w-48 rounded-lg bg-slate-200" }, void 0, false, {
 					fileName: _jsxFileName$1,
-					lineNumber: 48,
+					lineNumber: 54,
 					columnNumber: 11
 				}, this), /* @__PURE__ */ jsxDEV("div", { className: "h-4 w-80 max-w-full rounded bg-slate-100" }, void 0, false, {
 					fileName: _jsxFileName$1,
-					lineNumber: 49,
+					lineNumber: 55,
 					columnNumber: 11
 				}, this)]
 			}, void 0, true, {
 				fileName: _jsxFileName$1,
-				lineNumber: 47,
+				lineNumber: 53,
 				columnNumber: 9
 			}, this), /* @__PURE__ */ jsxDEV("div", {
 				className: "grid grid-cols-1 lg:grid-cols-12 gap-6",
 				children: [/* @__PURE__ */ jsxDEV("div", { className: "lg:col-span-6 h-80 bg-white border border-slate-200 rounded-2xl p-6 animate-pulse" }, void 0, false, {
 					fileName: _jsxFileName$1,
-					lineNumber: 52,
+					lineNumber: 58,
 					columnNumber: 11
 				}, this), /* @__PURE__ */ jsxDEV("div", { className: "lg:col-span-6 h-80 bg-white border border-slate-200 rounded-2xl p-6 animate-pulse" }, void 0, false, {
 					fileName: _jsxFileName$1,
-					lineNumber: 53,
+					lineNumber: 59,
 					columnNumber: 11
 				}, this)]
 			}, void 0, true, {
 				fileName: _jsxFileName$1,
-				lineNumber: 51,
+				lineNumber: 57,
 				columnNumber: 9
 			}, this)]
 		}, void 0, true, {
 			fileName: _jsxFileName$1,
-			lineNumber: 46,
+			lineNumber: 52,
 			columnNumber: 7
 		}, this)
 	}, void 0, false, {
 		fileName: _jsxFileName$1,
-		lineNumber: 45,
+		lineNumber: 51,
 		columnNumber: 5
 	}, this);
 }
@@ -10241,6 +10944,7 @@ function parseRouteFromLocation(initialUrl) {
 	const tab = rawTab === "inbox" || rawTab === "worker" || rawTab === "earnings" || rawTab === "profile" ? rawTab : "customer";
 	const conversationId = params.get("conv")?.trim() || "";
 	const jobId = params.get("jobId")?.trim() || "";
+	const hiredView = params.get("view") === "worker" ? "worker" : "client";
 	if (path === "/login") return {
 		route: "/login",
 		service,
@@ -10251,7 +10955,8 @@ function parseRouteFromLocation(initialUrl) {
 		referralCode,
 		tab,
 		conversationId,
-		jobId
+		jobId,
+		hiredView
 	};
 	if (path === "/signup") return {
 		route: "/signup",
@@ -10263,7 +10968,8 @@ function parseRouteFromLocation(initialUrl) {
 		referralCode,
 		tab,
 		conversationId,
-		jobId
+		jobId,
+		hiredView
 	};
 	if (path === "/about") return {
 		route: "/about",
@@ -10275,7 +10981,8 @@ function parseRouteFromLocation(initialUrl) {
 		referralCode,
 		tab,
 		conversationId,
-		jobId
+		jobId,
+		hiredView
 	};
 	if (path === "/founder") return {
 		route: "/founder",
@@ -10287,7 +10994,8 @@ function parseRouteFromLocation(initialUrl) {
 		referralCode,
 		tab,
 		conversationId,
-		jobId
+		jobId,
+		hiredView
 	};
 	if (path === "/contact") return {
 		route: "/contact",
@@ -10299,7 +11007,8 @@ function parseRouteFromLocation(initialUrl) {
 		referralCode,
 		tab,
 		conversationId,
-		jobId
+		jobId,
+		hiredView
 	};
 	if (path === "/privacy") return {
 		route: "/privacy",
@@ -10311,7 +11020,8 @@ function parseRouteFromLocation(initialUrl) {
 		referralCode,
 		tab,
 		conversationId,
-		jobId
+		jobId,
+		hiredView
 	};
 	if (path === "/terms") return {
 		route: "/terms",
@@ -10323,7 +11033,8 @@ function parseRouteFromLocation(initialUrl) {
 		referralCode,
 		tab,
 		conversationId,
-		jobId
+		jobId,
+		hiredView
 	};
 	if (path === "/client-policy") return {
 		route: "/client-policy",
@@ -10335,7 +11046,8 @@ function parseRouteFromLocation(initialUrl) {
 		referralCode,
 		tab,
 		conversationId,
-		jobId
+		jobId,
+		hiredView
 	};
 	if (path === "/worker-policy") return {
 		route: "/worker-policy",
@@ -10347,7 +11059,8 @@ function parseRouteFromLocation(initialUrl) {
 		referralCode,
 		tab,
 		conversationId,
-		jobId
+		jobId,
+		hiredView
 	};
 	if (path === "/profile") return {
 		route: "/profile",
@@ -10359,7 +11072,8 @@ function parseRouteFromLocation(initialUrl) {
 		referralCode,
 		tab,
 		conversationId,
-		jobId
+		jobId,
+		hiredView
 	};
 	if (path === "/admin") return {
 		route: "/admin",
@@ -10371,7 +11085,34 @@ function parseRouteFromLocation(initialUrl) {
 		referralCode,
 		tab,
 		conversationId,
-		jobId
+		jobId,
+		hiredView
+	};
+	if (path === "/hired-jobs" || path === "/my-jobs" || path === "/active-jobs") return {
+		route: "/hired-jobs",
+		service,
+		city,
+		area,
+		focusTaskForm,
+		workerId,
+		referralCode,
+		tab,
+		conversationId,
+		jobId,
+		hiredView
+	};
+	if (path === "/ai" || path === "/kaam-ai" || path === "/kaamai") return {
+		route: "/ai",
+		service,
+		city,
+		area,
+		focusTaskForm,
+		workerId,
+		referralCode,
+		tab,
+		conversationId,
+		jobId,
+		hiredView
 	};
 	if (path === "/app" || path === "/" && params.get("autostart") === "1") return {
 		route: "/app",
@@ -10383,7 +11124,8 @@ function parseRouteFromLocation(initialUrl) {
 		referralCode,
 		tab,
 		conversationId,
-		jobId
+		jobId,
+		hiredView
 	};
 	if (path === "/") return {
 		route: "/",
@@ -10395,7 +11137,8 @@ function parseRouteFromLocation(initialUrl) {
 		referralCode,
 		tab,
 		conversationId,
-		jobId
+		jobId,
+		hiredView
 	};
 	return {
 		route: "/404",
@@ -10407,7 +11150,8 @@ function parseRouteFromLocation(initialUrl) {
 		referralCode,
 		tab,
 		conversationId,
-		jobId
+		jobId,
+		hiredView
 	};
 }
 function KaamRouter({ initialUrl }) {
@@ -10423,6 +11167,7 @@ function KaamRouter({ initialUrl }) {
 	const [navTick, setNavTick] = useState(0);
 	const [initialConversationId, setInitialConversationId] = useState(initial.conversationId);
 	const [initialJobId, setInitialJobId] = useState(initial.jobId);
+	const [hiredView, setHiredView] = useState(initial.hiredView);
 	const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
 	const [hasMounted, setHasMounted] = useState(false);
 	useEffect(() => {
@@ -10448,6 +11193,7 @@ function KaamRouter({ initialUrl }) {
 			setNavTick((n) => n + 1);
 			setInitialConversationId(next.conversationId);
 			setInitialJobId(next.jobId);
+			setHiredView(next.hiredView);
 			if (next.referralCode) savePendingReferralCode(next.referralCode);
 		};
 		const onQuotaExceeded = () => setMapsQuotaExceeded(true);
@@ -10473,6 +11219,7 @@ function KaamRouter({ initialUrl }) {
 			setNavTick((n) => n + 1);
 			setInitialConversationId(next.conversationId);
 			setInitialJobId(next.jobId);
+			setHiredView(next.hiredView);
 			if (next.referralCode) savePendingReferralCode(next.referralCode);
 			setRoute(nextRoute);
 			if (!query?.includes("jobId=")) window.scrollTo({
@@ -10503,7 +11250,7 @@ function KaamRouter({ initialUrl }) {
 				children: "Skip to main content"
 			}, void 0, false, {
 				fileName: _jsxFileName$1,
-				lineNumber: 234,
+				lineNumber: 251,
 				columnNumber: 7
 			}, this),
 			mapsQuotaExceeded && /* @__PURE__ */ jsxDEV("div", {
@@ -10519,19 +11266,19 @@ function KaamRouter({ initialUrl }) {
 						children: "maps developer site"
 					}, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 244,
+						lineNumber: 261,
 						columnNumber: 13
 					}, this),
 					" ",
 					"for instructions to update your account."
 				] }, void 0, true, {
 					fileName: _jsxFileName$1,
-					lineNumber: 242,
+					lineNumber: 259,
 					columnNumber: 11
 				}, this)
 			}, void 0, false, {
 				fileName: _jsxFileName$1,
-				lineNumber: 241,
+				lineNumber: 258,
 				columnNumber: 9
 			}, this),
 			/* @__PURE__ */ jsxDEV(Navbar, {
@@ -10540,12 +11287,12 @@ function KaamRouter({ initialUrl }) {
 				navigate
 			}, void 0, false, {
 				fileName: _jsxFileName$1,
-				lineNumber: 256,
+				lineNumber: 273,
 				columnNumber: 7
 			}, this),
 			/* @__PURE__ */ jsxDEV(OccasionBanner, {}, void 0, false, {
 				fileName: _jsxFileName$1,
-				lineNumber: 261,
+				lineNumber: 278,
 				columnNumber: 7
 			}, this),
 			/* @__PURE__ */ jsxDEV("main", {
@@ -10560,12 +11307,12 @@ function KaamRouter({ initialUrl }) {
 							navigate
 						}, void 0, false, {
 							fileName: _jsxFileName$1,
-							lineNumber: 265,
+							lineNumber: 282,
 							columnNumber: 13
 						}, this)
 					}, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 264,
+						lineNumber: 281,
 						columnNumber: 11
 					}, this),
 					route === "/" && /* @__PURE__ */ jsxDEV(LandingPage, {
@@ -10574,93 +11321,93 @@ function KaamRouter({ initialUrl }) {
 						onBookLocation: handleBookLocationFromLanding
 					}, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 269,
+						lineNumber: 286,
 						columnNumber: 11
 					}, this),
 					route === "/login" && (hasMounted ? /* @__PURE__ */ jsxDEV(Suspense, {
 						fallback: /* @__PURE__ */ jsxDEV(RouteLoadingFallback, {}, void 0, false, {
 							fileName: _jsxFileName$1,
-							lineNumber: 277,
+							lineNumber: 294,
 							columnNumber: 33
 						}, this),
 						children: /* @__PURE__ */ jsxDEV(LoginPage, { navigate }, void 0, false, {
 							fileName: _jsxFileName$1,
-							lineNumber: 278,
+							lineNumber: 295,
 							columnNumber: 15
 						}, this)
 					}, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 277,
+						lineNumber: 294,
 						columnNumber: 13
 					}, this) : /* @__PURE__ */ jsxDEV(RouteLoadingFallback, {}, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 281,
+						lineNumber: 298,
 						columnNumber: 13
 					}, this)),
 					route === "/signup" && (hasMounted ? /* @__PURE__ */ jsxDEV(Suspense, {
 						fallback: /* @__PURE__ */ jsxDEV(RouteLoadingFallback, {}, void 0, false, {
 							fileName: _jsxFileName$1,
-							lineNumber: 285,
+							lineNumber: 302,
 							columnNumber: 33
 						}, this),
 						children: /* @__PURE__ */ jsxDEV(SignupPage, { navigate }, void 0, false, {
 							fileName: _jsxFileName$1,
-							lineNumber: 286,
+							lineNumber: 303,
 							columnNumber: 15
 						}, this)
 					}, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 285,
+						lineNumber: 302,
 						columnNumber: 13
 					}, this) : /* @__PURE__ */ jsxDEV(RouteLoadingFallback, {}, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 289,
+						lineNumber: 306,
 						columnNumber: 13
 					}, this)),
 					route === "/profile" && (hasMounted ? /* @__PURE__ */ jsxDEV(Suspense, {
 						fallback: /* @__PURE__ */ jsxDEV(RouteLoadingFallback, {}, void 0, false, {
 							fileName: _jsxFileName$1,
-							lineNumber: 293,
+							lineNumber: 310,
 							columnNumber: 33
 						}, this),
 						children: /* @__PURE__ */ jsxDEV(UserProfilePage, { navigate }, void 0, false, {
 							fileName: _jsxFileName$1,
-							lineNumber: 294,
+							lineNumber: 311,
 							columnNumber: 15
 						}, this)
 					}, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 293,
+						lineNumber: 310,
 						columnNumber: 13
 					}, this) : /* @__PURE__ */ jsxDEV(RouteLoadingFallback, {}, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 297,
+						lineNumber: 314,
 						columnNumber: 13
 					}, this)),
 					route === "/admin" && (hasMounted ? /* @__PURE__ */ jsxDEV(Suspense, {
 						fallback: /* @__PURE__ */ jsxDEV(RouteLoadingFallback, {}, void 0, false, {
 							fileName: _jsxFileName$1,
-							lineNumber: 301,
+							lineNumber: 318,
 							columnNumber: 33
 						}, this),
 						children: /* @__PURE__ */ jsxDEV(AdminDashboardPage, { navigate }, void 0, false, {
 							fileName: _jsxFileName$1,
-							lineNumber: 302,
+							lineNumber: 319,
 							columnNumber: 15
 						}, this)
 					}, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 301,
+						lineNumber: 318,
 						columnNumber: 13
 					}, this) : /* @__PURE__ */ jsxDEV(RouteLoadingFallback, {}, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 305,
+						lineNumber: 322,
 						columnNumber: 13
 					}, this)),
 					route === "/app" && (hasMounted ? /* @__PURE__ */ jsxDEV(Suspense, {
 						fallback: /* @__PURE__ */ jsxDEV(RouteLoadingFallback, {}, void 0, false, {
 							fileName: _jsxFileName$1,
-							lineNumber: 309,
+							lineNumber: 326,
 							columnNumber: 33
 						}, this),
 						children: /* @__PURE__ */ jsxDEV(MarketplacePage, {
@@ -10677,93 +11424,141 @@ function KaamRouter({ initialUrl }) {
 							navigate
 						}, void 0, false, {
 							fileName: _jsxFileName$1,
-							lineNumber: 310,
+							lineNumber: 327,
 							columnNumber: 15
 						}, this)
 					}, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 309,
+						lineNumber: 326,
 						columnNumber: 13
 					}, this) : /* @__PURE__ */ jsxDEV(RouteLoadingFallback, {}, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 325,
+						lineNumber: 342,
+						columnNumber: 13
+					}, this)),
+					route === "/hired-jobs" && (hasMounted ? /* @__PURE__ */ jsxDEV(Suspense, {
+						fallback: /* @__PURE__ */ jsxDEV(RouteLoadingFallback, {}, void 0, false, {
+							fileName: _jsxFileName$1,
+							lineNumber: 346,
+							columnNumber: 33
+						}, this),
+						children: /* @__PURE__ */ jsxDEV(HiredJobsPage, {
+							initialJobId,
+							initialView: hiredView,
+							navigate
+						}, void 0, false, {
+							fileName: _jsxFileName$1,
+							lineNumber: 347,
+							columnNumber: 15
+						}, this)
+					}, void 0, false, {
+						fileName: _jsxFileName$1,
+						lineNumber: 346,
+						columnNumber: 13
+					}, this) : /* @__PURE__ */ jsxDEV(RouteLoadingFallback, {}, void 0, false, {
+						fileName: _jsxFileName$1,
+						lineNumber: 354,
+						columnNumber: 13
+					}, this)),
+					route === "/ai" && (hasMounted ? /* @__PURE__ */ jsxDEV(Suspense, {
+						fallback: /* @__PURE__ */ jsxDEV(RouteLoadingFallback, {}, void 0, false, {
+							fileName: _jsxFileName$1,
+							lineNumber: 358,
+							columnNumber: 33
+						}, this),
+						children: /* @__PURE__ */ jsxDEV(KaamAIPage, {
+							initialCity: selectedCity || "Lahore",
+							initialArea: selectedArea,
+							navigate
+						}, void 0, false, {
+							fileName: _jsxFileName$1,
+							lineNumber: 359,
+							columnNumber: 15
+						}, this)
+					}, void 0, false, {
+						fileName: _jsxFileName$1,
+						lineNumber: 358,
+						columnNumber: 13
+					}, this) : /* @__PURE__ */ jsxDEV(RouteLoadingFallback, {}, void 0, false, {
+						fileName: _jsxFileName$1,
+						lineNumber: 366,
 						columnNumber: 13
 					}, this)),
 					route === "/about" && /* @__PURE__ */ jsxDEV(AboutPage, { navigate }, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 327,
+						lineNumber: 368,
 						columnNumber: 32
 					}, this),
 					route === "/founder" && /* @__PURE__ */ jsxDEV(FounderPage, { navigate }, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 328,
+						lineNumber: 369,
 						columnNumber: 34
 					}, this),
 					route === "/contact" && /* @__PURE__ */ jsxDEV(ContactPage, { navigate }, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 329,
+						lineNumber: 370,
 						columnNumber: 34
 					}, this),
 					route === "/privacy" && /* @__PURE__ */ jsxDEV(PrivacyPolicyPage, { navigate }, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 330,
+						lineNumber: 371,
 						columnNumber: 34
 					}, this),
 					route === "/terms" && /* @__PURE__ */ jsxDEV(TermsConditionsPage, { navigate }, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 331,
+						lineNumber: 372,
 						columnNumber: 32
 					}, this),
 					route === "/client-policy" && /* @__PURE__ */ jsxDEV(ClientPolicyPage, { navigate }, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 332,
+						lineNumber: 373,
 						columnNumber: 40
 					}, this),
 					route === "/worker-policy" && /* @__PURE__ */ jsxDEV(WorkerPolicyPage, { navigate }, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 333,
+						lineNumber: 374,
 						columnNumber: 40
 					}, this),
 					route === "/404" && /* @__PURE__ */ jsxDEV(NotFoundPage, { navigate }, void 0, false, {
 						fileName: _jsxFileName$1,
-						lineNumber: 334,
+						lineNumber: 375,
 						columnNumber: 30
 					}, this)
 				]
 			}, void 0, true, {
 				fileName: _jsxFileName$1,
-				lineNumber: 262,
+				lineNumber: 279,
 				columnNumber: 7
 			}, this),
 			/* @__PURE__ */ jsxDEV(Footer, { navigate }, void 0, false, {
 				fileName: _jsxFileName$1,
-				lineNumber: 336,
+				lineNumber: 377,
 				columnNumber: 7
 			}, this),
 			/* @__PURE__ */ jsxDEV(OccasionStageLayer, {}, void 0, false, {
 				fileName: _jsxFileName$1,
-				lineNumber: 337,
+				lineNumber: 378,
 				columnNumber: 7
 			}, this),
 			/* @__PURE__ */ jsxDEV(LiveNotificationToasts, { navigate }, void 0, false, {
 				fileName: _jsxFileName$1,
-				lineNumber: 338,
+				lineNumber: 379,
 				columnNumber: 7
 			}, this),
 			/* @__PURE__ */ jsxDEV(ScrollToTopButton, {}, void 0, false, {
 				fileName: _jsxFileName$1,
-				lineNumber: 339,
+				lineNumber: 380,
 				columnNumber: 7
 			}, this),
 			/* @__PURE__ */ jsxDEV(OfflineIndicator, {}, void 0, false, {
 				fileName: _jsxFileName$1,
-				lineNumber: 340,
+				lineNumber: 381,
 				columnNumber: 7
 			}, this)
 		]
 	}, void 0, true, {
 		fileName: _jsxFileName$1,
-		lineNumber: 233,
+		lineNumber: 250,
 		columnNumber: 5
 	}, this);
 }
@@ -10772,24 +11567,24 @@ function App({ initialUrl } = {}) {
 		initialUrl,
 		children: /* @__PURE__ */ jsxDEV(KaamRouter, { initialUrl }, void 0, false, {
 			fileName: _jsxFileName$1,
-			lineNumber: 351,
+			lineNumber: 392,
 			columnNumber: 13
 		}, this)
 	}, void 0, false, {
 		fileName: _jsxFileName$1,
-		lineNumber: 350,
+		lineNumber: 391,
 		columnNumber: 11
 	}, this) }, void 0, false, {
 		fileName: _jsxFileName$1,
-		lineNumber: 349,
+		lineNumber: 390,
 		columnNumber: 9
 	}, this) }, void 0, false, {
 		fileName: _jsxFileName$1,
-		lineNumber: 348,
+		lineNumber: 389,
 		columnNumber: 7
 	}, this) }, void 0, false, {
 		fileName: _jsxFileName$1,
-		lineNumber: 347,
+		lineNumber: 388,
 		columnNumber: 5
 	}, this);
 }
@@ -10846,4 +11641,4 @@ function render(url, origin) {
 		headHtml: headParts.join("\n    ")
 	};
 }
-export { Download as A, Palette as C, IdCard as D, Mail as E, Briefcase as F, BellRing as I, BadgeCheck as L, CircleCheck as M, CircleAlert as N, History as O, ChevronDown as P, Award as R, Plus as S, MapPin as T, SlidersHorizontal as _, OccasionHeaderArtwork as a, Search as b, useTheme as c, Wrench as d, User as f, Sparkles as g, Star as h, service_carpentry_craft_1795509896355_default as i, Clock as j, ExternalLink as k, useLanguage as l, TriangleAlert as m, service_plumbing_craft_1795509895343_default as n, BrandLogo as o, UserCheck as p, service_home_cleaning_1795509896433_default as r, render, OccasionMotifIcon as s, TradeIcon as t, X as u, ShieldCheck as v, MessageSquare as w, RefreshCw as x, Send as y, ArrowRight as z };
+export { IdCard as A, Bot as B, Search as C, MessageSquare as D, Palette as E, CircleQuestionMark as F, BadgeCheck as H, CircleCheck as I, CircleAlert as L, ExternalLink as M, Download as N, MapPin as O, Clock as P, ChevronDown as R, Send as S, Plus as T, Award as U, BellRing as V, ArrowRight as W, TriangleAlert as _, OccasionHeaderArtwork as a, SlidersHorizontal as b, BrandLogo as c, useLanguage as d, Zap as f, UserCheck as g, User as h, service_carpentry_craft_1795509896355_default as i, History as j, Mail as k, OccasionMotifIcon as l, Wrench as m, service_plumbing_craft_1795509895343_default as n, SafetyTips as o, X as p, service_home_cleaning_1795509896433_default as r, render, SafetyTips_exports as s, TradeIcon as t, useTheme as u, Star as v, RefreshCw as w, ShieldCheck as x, Sparkles as y, Briefcase as z };

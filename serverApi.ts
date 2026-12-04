@@ -16,6 +16,7 @@ import {
 } from '@google/genai';
 import { buildRobotsTxt, buildSitemapXml } from './src/utils/seo.ts';
 import {
+  buildKaamAiModelAttemptPlan,
   buildKaamAiSystemInstruction,
   sanitizeGeminiContentsForModel,
   type SanitizableGeminiContent,
@@ -428,11 +429,11 @@ async function resolveVerifiedNotificationSpec(params: {
   return null;
 }
 
-const KAAM_AI_PRIMARY_MODEL = 'gemini-4-hydrogen';
-const KAAM_AI_FALLBACK_MODEL = 'gemini-3.1-flash-lite';
+const KAAM_AI_PRIMARY_MODEL = 'gemini-3.1-flash-lite';
+const KAAM_AI_FALLBACK_MODEL = 'gemini-4-hydrogen';
 const KAAM_AI_TRANSCRIBE_MODEL = 'gemini-3.5-transcribe';
-const KAAM_AI_PRIMARY_TIMEOUT_MS = 14_000;
-const KAAM_AI_FALLBACK_TIMEOUT_MS = 14_000;
+const KAAM_AI_PRIMARY_TIMEOUT_MS = 20_000;
+const KAAM_AI_FALLBACK_TIMEOUT_MS = 22_000;
 
 const KAAM_AI_TOOL_DECLARATIONS: FunctionDeclaration[] = [
   {
@@ -1305,68 +1306,14 @@ export function mountKaamApiRoutes(app: Express): void {
 
     const wantStream = body.stream === true;
     const now = Date.now();
-    interface ChatAttemptSpec {
-      model: string;
-      stream: boolean;
-      backoffMs: number;
-      stripThought: boolean;
-      timeoutMs: number;
-    }
-    const attemptPlan: ChatAttemptSpec[] =
-      now < geminiPrimaryCooldownUntilMs
-        ? [
-            {
-              model: KAAM_AI_FALLBACK_MODEL,
-              stream: false,
-              backoffMs: 0,
-              stripThought: false,
-              timeoutMs: KAAM_AI_FALLBACK_TIMEOUT_MS,
-            },
-            {
-              model: KAAM_AI_PRIMARY_MODEL,
-              stream: wantStream,
-              backoffMs: 250,
-              stripThought: false,
-              timeoutMs: KAAM_AI_PRIMARY_TIMEOUT_MS,
-            },
-            {
-              model: KAAM_AI_FALLBACK_MODEL,
-              stream: false,
-              backoffMs: 650,
-              stripThought: false,
-              timeoutMs: KAAM_AI_FALLBACK_TIMEOUT_MS,
-            },
-          ]
-        : [
-            {
-              model: KAAM_AI_PRIMARY_MODEL,
-              stream: wantStream,
-              backoffMs: 0,
-              stripThought: false,
-              timeoutMs: KAAM_AI_PRIMARY_TIMEOUT_MS,
-            },
-            {
-              model: KAAM_AI_FALLBACK_MODEL,
-              stream: false,
-              backoffMs: 200,
-              stripThought: false,
-              timeoutMs: KAAM_AI_FALLBACK_TIMEOUT_MS,
-            },
-            {
-              model: KAAM_AI_PRIMARY_MODEL,
-              stream: false,
-              backoffMs: 600,
-              stripThought: false,
-              timeoutMs: KAAM_AI_PRIMARY_TIMEOUT_MS,
-            },
-            {
-              model: KAAM_AI_FALLBACK_MODEL,
-              stream: false,
-              backoffMs: 900,
-              stripThought: false,
-              timeoutMs: KAAM_AI_FALLBACK_TIMEOUT_MS,
-            },
-          ];
+    const attemptPlan = buildKaamAiModelAttemptPlan({
+      fastModel: KAAM_AI_PRIMARY_MODEL,
+      fallbackModel: KAAM_AI_FALLBACK_MODEL,
+      wantStream,
+      fastModelCooldownActive: now < geminiPrimaryCooldownUntilMs,
+      fastTimeoutMs: KAAM_AI_PRIMARY_TIMEOUT_MS,
+      fallbackTimeoutMs: KAAM_AI_FALLBACK_TIMEOUT_MS,
+    });
 
     let lastError: unknown = null;
 
@@ -1384,7 +1331,7 @@ export function mountKaamApiRoutes(app: Express): void {
         abortSignal: AbortSignal.timeout(step.timeoutMs),
         thinkingConfig: {
           thinkingLevel:
-            targetModel === KAAM_AI_PRIMARY_MODEL ? ThinkingLevel.LOW : ThinkingLevel.MINIMAL,
+            targetModel === 'gemini-3.1-flash-lite' ? ThinkingLevel.MINIMAL : ThinkingLevel.LOW,
         },
       };
 
@@ -1425,15 +1372,8 @@ export function mountKaamApiRoutes(app: Express): void {
             const chunkParts = chunk.candidates?.[0]?.content?.parts;
             const chunkCalls = Array.isArray(chunk.functionCalls) ? chunk.functionCalls : [];
 
-            if (
-              chunkText ||
-              (Array.isArray(chunkParts) && chunkParts.length > 0) ||
-              chunkCalls.length > 0
-            ) {
-              ensureSseHeaders();
-            }
-
             if (chunkText) {
+              ensureSseHeaders();
               accumulatedText += chunkText;
               res.write(`data: ${JSON.stringify({ type: 'delta', text: chunkText })}\n\n`);
             }
@@ -1548,9 +1488,6 @@ export function mountKaamApiRoutes(app: Express): void {
       } catch (err) {
         lastError = err;
         const parsedErr = extractReadableGeminiErrorMessage(err);
-        console.warn(
-          `[KaamAI:Chat] attempt=${attempt + 1}/${attemptPlan.length} model=${targetModel} keySource=${keyInfo.source} status=${parsedErr.status} elapsedMs=${Date.now() - startedAt} error=${parsedErr.message}`
-        );
         const shouldTryFallback =
           !parsedErr.isAuthError &&
           (parsedErr.isTransient || parsedErr.status === 404 || parsedErr.status === 400);
@@ -1560,6 +1497,9 @@ export function mountKaamApiRoutes(app: Express): void {
         }
 
         if (res.headersSent) {
+          console.error(
+            `[KaamAI:Chat] stream aborted model=${targetModel} status=${parsedErr.status} elapsedMs=${Date.now() - startedAt}: ${parsedErr.message}`
+          );
           if (!res.writableEnded) {
             res.write(
               `data: ${JSON.stringify({
@@ -1757,9 +1697,11 @@ export function mountKaamApiRoutes(app: Express): void {
             },
             thinkingConfig: {
               thinkingLevel:
-                targetModel === KAAM_AI_PRIMARY_MODEL ? ThinkingLevel.LOW : ThinkingLevel.MINIMAL,
+                targetModel === 'gemini-3.1-flash-lite'
+                  ? ThinkingLevel.MINIMAL
+                  : ThinkingLevel.LOW,
             },
-            abortSignal: AbortSignal.timeout(18_000),
+            abortSignal: AbortSignal.timeout(20_000),
           },
         });
 
@@ -1795,9 +1737,6 @@ export function mountKaamApiRoutes(app: Express): void {
       } catch (err) {
         lastErr = err;
         const parsedErr = extractReadableGeminiErrorMessage(err);
-        console.warn(
-          `[KaamAI:SuggestJobs] model=${targetModel} keySource=${keyInfo.source} status=${parsedErr.status} elapsedMs=${Date.now() - startedAt} error=${parsedErr.message}`
-        );
         if (targetModel === KAAM_AI_PRIMARY_MODEL && parsedErr.isTransient) {
           geminiPrimaryCooldownUntilMs = Date.now() + GEMINI_COOLDOWN_MS;
         }
@@ -1808,6 +1747,9 @@ export function mountKaamApiRoutes(app: Express): void {
     }
 
     const finalParsed = extractReadableGeminiErrorMessage(lastErr);
+    console.error(
+      `[KaamAI:SuggestJobs] failed status=${finalParsed.status} keySource=${keyInfo.source} elapsedMs=${Date.now() - startedAt}: ${finalParsed.message}`
+    );
     res.status(finalParsed.status).json({
       ok: false,
       errorCode: finalParsed.isAuthError ? 'INVALID_API_KEY' : 'UPSTREAM_GEMINI_ERROR',
@@ -2136,9 +2078,11 @@ Return structured JSON with:
             },
             thinkingConfig: {
               thinkingLevel:
-                modelName === KAAM_AI_PRIMARY_MODEL ? ThinkingLevel.LOW : ThinkingLevel.MINIMAL,
+                modelName === 'gemini-3.1-flash-lite'
+                  ? ThinkingLevel.MINIMAL
+                  : ThinkingLevel.LOW,
             },
-            abortSignal: AbortSignal.timeout(18_000),
+            abortSignal: AbortSignal.timeout(22_000),
           },
         });
 
@@ -2173,9 +2117,6 @@ Return structured JSON with:
       } catch (err) {
         lastErr = err;
         const parsedErr = extractReadableGeminiErrorMessage(err);
-        console.warn(
-          `[KaamAI:VerifyWork] model=${modelName} keySource=${keyInfo.source} status=${parsedErr.status} elapsedMs=${Date.now() - startedAt} error=${parsedErr.message}`
-        );
         if (modelName === KAAM_AI_PRIMARY_MODEL && parsedErr.isTransient) {
           geminiPrimaryCooldownUntilMs = Date.now() + GEMINI_COOLDOWN_MS;
         }
@@ -2186,6 +2127,9 @@ Return structured JSON with:
     }
 
     const finalErr = extractReadableGeminiErrorMessage(lastErr);
+    console.error(
+      `[KaamAI:VerifyWork] failed status=${finalErr.status} keySource=${keyInfo.source} elapsedMs=${Date.now() - startedAt}: ${finalErr.message}`
+    );
     res.status(finalErr.status >= 400 ? finalErr.status : 503).json({
       ok: false,
       errorCode: finalErr.isAuthError ? 'INVALID_API_KEY' : 'UPSTREAM_GEMINI_ERROR',
@@ -2252,8 +2196,8 @@ Return structured JSON with:
 
     const modelsToTry = [
       KAAM_AI_TRANSCRIBE_MODEL,
-      KAAM_AI_FALLBACK_MODEL,
       KAAM_AI_PRIMARY_MODEL,
+      KAAM_AI_FALLBACK_MODEL,
     ] as const;
     let lastErr: unknown = null;
 
@@ -2279,10 +2223,10 @@ Return structured JSON with:
       } catch (err) {
         lastErr = err;
         const parsedErr = extractReadableGeminiErrorMessage(err);
-        console.warn(
-          `[KaamAI:Transcribe] stage=gemini_call failed model=${modelName} mimeType=${parsedAudio.mimeType} status=${parsedErr.status} authErr=${parsedErr.isAuthError} elapsedMs=${Date.now() - startedAt} error=${parsedErr.message}`
-        );
         if (parsedErr.isAuthError) {
+          console.error(
+            `[KaamAI:Transcribe] auth failed model=${modelName} status=${parsedErr.status} elapsedMs=${Date.now() - startedAt}: ${parsedErr.message}`
+          );
           res.status(parsedErr.status || 403).json({
             ok: false,
             stage: 'api_key_auth',
@@ -2295,6 +2239,9 @@ Return structured JSON with:
     }
 
     const finalErr = extractReadableGeminiErrorMessage(lastErr);
+    console.error(
+      `[KaamAI:Transcribe] failed status=${finalErr.status} mimeType=${parsedAudio.mimeType} elapsedMs=${Date.now() - startedAt}: ${finalErr.message}`
+    );
     res.status(finalErr.status >= 400 ? finalErr.status : 503).json({
       ok: false,
       stage: 'gemini_upstream',
