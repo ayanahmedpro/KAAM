@@ -4,23 +4,23 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/index.ts": {
+    "api/index.mjs": {
       "maxDuration": 60,
       "includeFiles": "firebase-applet-config.json"
     }
   },
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": "/api/index"
+      "source": "/api/((?!index$).*)",
+      "destination": "/api/index?__kaamPath=/api/$1"
     },
     {
       "source": "/robots.txt",
-      "destination": "/api/index"
+      "destination": "/api/index?__kaamPath=/robots.txt"
     },
     {
       "source": "/sitemap.xml",
-      "destination": "/api/index"
+      "destination": "/api/index?__kaamPath=/sitemap.xml"
     },
     {
       "source": "/((?!api/|assets/|src/assets/|pwa-|og-|firebase-messaging-sw\\.js|sw\\.js|workbox-|manifest\\.webmanifest|icon\\.svg|apple-touch-icon\\.png|robots\\.txt|sitemap\\.xml).*)",

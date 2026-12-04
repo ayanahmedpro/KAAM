@@ -31,7 +31,19 @@ interface FirebaseAppletConfig {
   firestoreDatabaseId?: string;
 }
 
+const DEFAULT_FIREBASE_CONFIG: FirebaseAppletConfig = {
+  projectId: 'gen-lang-client-0747941165',
+  firestoreDatabaseId: 'ai-studio-remixkaam-4a0cf352-cfd9-4b7c-8f0f-8b74152801d8',
+};
+
 function loadFirebaseAppletConfig(): FirebaseAppletConfig {
+  const envProjectId =
+    (process.env.FIREBASE_PROJECT_ID ||
+      process.env.GOOGLE_CLOUD_PROJECT ||
+      process.env.GCLOUD_PROJECT ||
+      '').trim();
+  const envDatabaseId = (process.env.FIREBASE_DATABASE_ID || '').trim();
+
   const currentDir = path.dirname(fileURLToPath(import.meta.url));
   const candidatePaths = [
     path.resolve(process.cwd(), 'firebase-applet-config.json'),
@@ -40,17 +52,38 @@ function loadFirebaseAppletConfig(): FirebaseAppletConfig {
   ];
   const configPath = candidatePaths.find((candidate) => fs.existsSync(candidate));
   if (!configPath) {
-    throw new Error('Could not locate firebase-applet-config.json on server runtime.');
+    console.warn(
+      '[KaamAI:Boot] firebase-applet-config.json not found on disk; using fallback Firebase config.'
+    );
+    return {
+      projectId: envProjectId || DEFAULT_FIREBASE_CONFIG.projectId,
+      firestoreDatabaseId: envDatabaseId || DEFAULT_FIREBASE_CONFIG.firestoreDatabaseId,
+    };
   }
-  const raw = fs.readFileSync(configPath, 'utf8');
-  const parsed = JSON.parse(raw) as Partial<FirebaseAppletConfig>;
-  if (!parsed.projectId || parsed.projectId === 'remixed-project-id') {
-    throw new Error('firebase-applet-config.json is missing a valid provisioned projectId.');
+
+  try {
+    const raw = fs.readFileSync(configPath, 'utf8');
+    const parsed = JSON.parse(raw) as Partial<FirebaseAppletConfig>;
+    if (!parsed.projectId || parsed.projectId === 'remixed-project-id') {
+      return {
+        projectId: envProjectId || DEFAULT_FIREBASE_CONFIG.projectId,
+        firestoreDatabaseId: envDatabaseId || DEFAULT_FIREBASE_CONFIG.firestoreDatabaseId,
+      };
+    }
+    return {
+      projectId: parsed.projectId,
+      firestoreDatabaseId: parsed.firestoreDatabaseId,
+    };
+  } catch (err) {
+    console.warn(
+      '[KaamAI:Boot] Failed reading firebase-applet-config.json; using fallback Firebase config:',
+      err instanceof Error ? err.message : String(err)
+    );
+    return {
+      projectId: envProjectId || DEFAULT_FIREBASE_CONFIG.projectId,
+      firestoreDatabaseId: envDatabaseId || DEFAULT_FIREBASE_CONFIG.firestoreDatabaseId,
+    };
   }
-  return {
-    projectId: parsed.projectId,
-    firestoreDatabaseId: parsed.firestoreDatabaseId,
-  };
 }
 
 const firebaseConfig = loadFirebaseAppletConfig();
@@ -2203,6 +2236,45 @@ Return structured JSON with:
 
   app.use('/api/*', (_req, res) => {
     res.status(404).json({ ok: false, errorCode: 'API_NOT_FOUND', error: 'API route not found.' });
+  });
+
+  app.use('/api', (err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+    const errObj = (err && typeof err === 'object' ? err : {}) as {
+      status?: unknown;
+      statusCode?: unknown;
+      type?: unknown;
+      message?: unknown;
+    };
+    const rawStatus =
+      typeof errObj.status === 'number'
+        ? errObj.status
+        : typeof errObj.statusCode === 'number'
+          ? errObj.statusCode
+          : 500;
+    const status = rawStatus >= 400 && rawStatus < 600 ? rawStatus : 500;
+    const isTooLarge = status === 413 || errObj.type === 'entity.too.large';
+    const isParseError = status === 400 && errObj.type === 'entity.parse.failed';
+    const errorCode = isTooLarge
+      ? 'PAYLOAD_TOO_LARGE'
+      : isParseError
+        ? 'INVALID_JSON_BODY'
+        : 'API_INTERNAL_ERROR';
+    const errorMessage = isTooLarge
+      ? 'Uploaded clip or photo exceeds the 2MB request size limit. Please record a shorter clip or smaller photo.'
+      : isParseError
+        ? 'Invalid JSON request payload.'
+        : typeof errObj.message === 'string' && errObj.message.trim()
+          ? errObj.message.trim()
+          : 'Unexpected API server error.';
+
+    console.error(`[KaamAI:MiddlewareError] status=${status} code=${errorCode} msg=${errorMessage}`);
+    if (!res.headersSent) {
+      res.status(status).json({
+        ok: false,
+        errorCode,
+        error: errorMessage,
+      });
+    }
   });
 
   app.get('/robots.txt', (req, res) => {
