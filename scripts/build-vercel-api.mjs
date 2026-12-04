@@ -4,10 +4,10 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const apiDir = path.resolve(rootDir, 'api');
-const outFile = path.resolve(apiDir, 'index.mjs');
+const outDir = path.resolve(rootDir, 'dist-server');
+const outFile = path.resolve(outDir, 'vercel-api.mjs');
 
-fs.mkdirSync(apiDir, { recursive: true });
+fs.mkdirSync(outDir, { recursive: true });
 
 await build({
   entryPoints: [path.resolve(rootDir, 'serverVercel.ts')],
