@@ -23,6 +23,7 @@ import {
   selectSuggestedForYouJobs,
   type SanitizableGeminiContent,
 } from './kaamAi';
+import { classifyNonJsonApiFailure, parseApiJsonResponse } from './apiClient';
 
 function makeWorker(overrides: Partial<WorkerProfile> & { uid: string }): WorkerProfile {
   return {
@@ -611,6 +612,45 @@ test('findHistoryMatchedOpenJobsForWorker and selectSuggestedForYouJobs cross-re
   assert.equal(selected[0].job.id, 'open-geyser-similar');
   assert.match(selected[0].reason, /Directly matches/);
 });
+
+test('parseApiJsonResponse handles Vercel NOT_FOUND 404 text, HTML gateway responses, and structured JSON cleanly', async () => {
+  const edge404 = classifyNonJsonApiFailure({
+    rawText: 'The page could not be found NOT_FOUND bom1::qnxkr-1796324853538-fd7c1d4ad580',
+    status: 404,
+    endpointLabel: 'Kaam AI',
+  });
+  assert.equal(edge404.errorCode, 'ENDPOINT_NOT_FOUND');
+  assert.match(edge404.errorMessage, /HTTP 404/);
+  assert.doesNotMatch(edge404.errorMessage, /qnxkr-1796324853538/);
+
+  const html502 = classifyNonJsonApiFailure({
+    rawText: '<!doctype html><html><body>502 Bad Gateway</body></html>',
+    status: 502,
+    endpointLabel: 'Voice Transcription',
+  });
+  assert.equal(html502.errorCode, 'GATEWAY_UNAVAILABLE');
+  assert.match(html502.errorMessage, /HTTP 502/);
+
+  const vercelRes = new Response(
+    'The page could not be found NOT_FOUND bom1::qnxkr-1796324853538-fd7c1d4ad580',
+    { status: 404, headers: { 'Content-Type': 'text/plain' } }
+  );
+  const parsed404 = await parseApiJsonResponse(vercelRes, 'Kaam AI');
+  assert.equal(parsed404.ok, false);
+  assert.equal(parsed404.errorCode, 'ENDPOINT_NOT_FOUND');
+
+  const okRes = new Response(JSON.stringify({ ok: true, transcript: 'Kitchen tap leaking' }), {
+    status: 200,
+    headers: { 'Content-Type': 'application/json' },
+  });
+  const parsedOk = await parseApiJsonResponse<{ ok: boolean; transcript: string }>(
+    okRes,
+    'Voice Transcription'
+  );
+  assert.equal(parsedOk.ok, true);
+  assert.equal(parsedOk.data?.transcript, 'Kitchen tap leaking');
+});
+
 
 
 

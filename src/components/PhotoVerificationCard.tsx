@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { saveJobPhotoVerification } from '../services/firestoreService';
 import type { ServiceJob } from '../types/kaam';
 import { normalizePhotoVerificationResult } from '../utils/kaamLogic';
+import { parseApiJsonResponse } from '../utils/apiClient';
 
 interface PhotoVerificationCardProps {
   job: ServiceJob;
@@ -57,21 +58,18 @@ export function PhotoVerificationCard({
           afterPhotos: effectiveAfterPhotos.slice(0, 2),
         }),
       });
-      const text = await response.text();
-      let json: {
+      const parsed = await parseApiJsonResponse<{
         ok?: boolean;
         verdict?: string;
         summary?: string;
         error?: string;
-      };
-      try {
-        json = JSON.parse(text) as typeof json;
-      } catch {
-        throw new Error(text.trim().startsWith('<') ? 'Service is starting up. Please tap Retry.' : text.slice(0, 180) || 'Could not verify photos.');
+      }>(response, 'Kaam AI Photo Verification');
+      if (!parsed.ok || !parsed.data) {
+        throw new Error(
+          parsed.errorMessage || 'Could not verify Before & After photos right now.'
+        );
       }
-      if (!response.ok || !json.ok) {
-        throw new Error(json.error || 'Could not verify Before & After photos right now.');
-      }
+      const json = parsed.data;
 
       const normalized = normalizePhotoVerificationResult(json.verdict, json.summary);
       setLocalResult(normalized);

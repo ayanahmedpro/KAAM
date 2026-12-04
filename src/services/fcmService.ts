@@ -1,6 +1,7 @@
 import { getMessaging, getToken, isSupported, onMessage, type MessagePayload } from 'firebase/messaging';
 import { app, auth, firebaseClientConfig } from '../firebase';
 import type { PushPermissionState, WorkerNotificationKind } from '../types/kaam';
+import { parseApiJsonResponse } from '../utils/apiClient';
 
 export type ServerPushEventType =
   | 'job_posted'
@@ -275,8 +276,11 @@ export async function dispatchServerPushEvent(params: {
         previewText: params.previewText || '',
       }),
     });
-    const data = (await res.json()) as ServerPushDispatchResult;
-    return data;
+    const parsed = await parseApiJsonResponse<ServerPushDispatchResult & Record<string, unknown>>(
+      res,
+      'Push Notification Dispatch'
+    );
+    return parsed.data || { ok: false, skipped: true };
   } catch {
     return { ok: false, skipped: true };
   }
@@ -293,7 +297,11 @@ export async function fetchServerPushStatus(): Promise<ServerPushStatusResult> {
         Authorization: `Bearer ${idToken}`,
       },
     });
-    return (await res.json()) as ServerPushStatusResult;
+    const parsed = await parseApiJsonResponse<ServerPushStatusResult & Record<string, unknown>>(
+      res,
+      'Push Server Status'
+    );
+    return parsed.data || { ok: false, adminSdkReady: false };
   } catch {
     return { ok: false, adminSdkReady: false };
   }

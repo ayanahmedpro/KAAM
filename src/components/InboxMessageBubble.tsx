@@ -33,6 +33,7 @@ export function InboxMessageBubble({
   const [zoomPhotoOpen, setZoomPhotoOpen] = useState(false);
   const [photoError, setPhotoError] = useState(false);
   const [transcribing, setTranscribing] = useState(false);
+  const [transcribeError, setTranscribeError] = useState('');
 
   useEffect(() => {
     if (!zoomPhotoOpen) return;
@@ -240,36 +241,58 @@ export function InboxMessageBubble({
               </p>
             ) : (
               onTranscribeVoice && (
-                <button
-                  type="button"
-                  disabled={transcribing}
-                  data-testid={`transcribe-voice-btn-${message.id}`}
-                  onClick={async () => {
-                    setTranscribing(true);
-                    try {
-                      await onTranscribeVoice(message);
-                    } finally {
-                      setTranscribing(false);
-                    }
-                  }}
-                  className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-semibold border transition-colors disabled:opacity-60 ${
-                    isMine
-                      ? 'bg-teal-800 text-teal-50 border-teal-500 hover:bg-teal-900'
-                      : 'bg-[#FAFAF9] text-teal-800 border-slate-200 hover:border-teal-700'
-                  }`}
-                >
-                  {transcribing ? (
-                    <>
-                      <Loader2 className="w-3 h-3 animate-spin" />
-                      <span>Transcribing...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Sparkles className="w-3 h-3" />
-                      <span>Transcribe Audio</span>
-                    </>
+                <div className="space-y-1">
+                  <button
+                    type="button"
+                    disabled={transcribing}
+                    data-testid={`transcribe-voice-btn-${message.id}`}
+                    onClick={async () => {
+                      setTranscribeError('');
+                      setTranscribing(true);
+                      try {
+                        await onTranscribeVoice(message);
+                      } catch (err) {
+                        setTranscribeError(
+                          err instanceof Error
+                            ? err.message
+                            : 'Voice transcription failed. Please try again.'
+                        );
+                      } finally {
+                        setTranscribing(false);
+                      }
+                    }}
+                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-semibold border transition-colors disabled:opacity-60 ${
+                      isMine
+                        ? 'bg-teal-800 text-teal-50 border-teal-500 hover:bg-teal-900'
+                        : 'bg-[#FAFAF9] text-teal-800 border-slate-200 hover:border-teal-700'
+                    }`}
+                  >
+                    {transcribing ? (
+                      <>
+                        <Loader2 className="w-3 h-3 animate-spin" />
+                        <span>Transcribing...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Sparkles className="w-3 h-3" />
+                        <span>Transcribe Audio</span>
+                      </>
+                    )}
+                  </button>
+                  {transcribeError && (
+                    <p
+                      role="alert"
+                      data-testid={`transcribe-voice-error-${message.id}`}
+                      className={`text-[10px] leading-snug rounded-md px-2 py-1 ${
+                        isMine
+                          ? 'bg-rose-950/60 text-rose-100 border border-rose-400/50'
+                          : 'bg-rose-50 text-rose-800 border border-rose-200'
+                      }`}
+                    >
+                      {transcribeError}
+                    </p>
                   )}
-                </button>
+                </div>
               )
             )}
           </div>

@@ -13,7 +13,7 @@ import {
   QUICK_ARRIVAL_PRESETS,
   REPAIR_PHOTO_TAG_LABELS,
 } from '../utils/kaamLogic';
-import { VoiceRecorderControl } from './VoiceRecorderControl';
+import { VoiceRecorderControl, type VoiceTranscriptionStage } from './VoiceRecorderControl';
 
 interface ChatMediaToolbarProps {
   role?: 'customer' | 'worker';
@@ -36,6 +36,10 @@ interface ChatMediaToolbarProps {
     note: string;
   }) => Promise<void>;
   onError: (msg: string) => void;
+  voiceTranscriptionState?: {
+    status: VoiceTranscriptionStage;
+    error?: string;
+  };
 }
 
 export function ChatMediaToolbar({
@@ -50,6 +54,7 @@ export function ChatMediaToolbar({
   onSendPhoto,
   onSendArrivalUpdate,
   onError,
+  voiceTranscriptionState,
 }: ChatMediaToolbarProps) {
   const { language } = useLanguage();
   const quickChips = getQuickReplyChatChips(role, language).slice(0, compact ? 3 : 4);
@@ -421,6 +426,8 @@ export function ChatMediaToolbar({
         disabled={disabled || sending}
         value=""
         durationSec={0}
+        transcriptionStatus={voiceTranscriptionState?.status}
+        transcriptionError={voiceTranscriptionState?.error}
         onChange={(url, sec) => {
           if (url) void onSendVoiceNote(url, sec);
         }}

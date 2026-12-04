@@ -19,6 +19,8 @@ import type {
 import { canChatOnAcceptedJob, formatCurrencyRs } from '../utils/kaamLogic';
 import { ChatMediaToolbar } from './ChatMediaToolbar';
 import { InboxMessageBubble } from './InboxMessageBubble';
+import type { VoiceTranscriptionStage } from './VoiceRecorderControl';
+import { transcribeVoiceNoteAudio } from '../utils/apiClient';
 
 interface AcceptedJobChatPanelProps {
   job: ServiceJob;
@@ -44,6 +46,10 @@ export function AcceptedJobChatPanel({
   const [loading, setLoading] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
+  const [voiceTranscriptionState, setVoiceTranscriptionState] = useState<{
+    status: VoiceTranscriptionStage;
+    error?: string;
+  }>({ status: 'idle' });
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
 
   const isEligible = canChatOnAcceptedJob(job, currentUserId);
@@ -125,27 +131,6 @@ export function AcceptedJobChatPanel({
 
   if (!isEligible) return null;
 
-  const requestVoiceTranscript = async (voiceDataUrl: string): Promise<string> => {
-    try {
-      const response = await fetch('/api/kaam-ai/transcribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ audioDataUrl: voiceDataUrl }),
-      });
-      if (!response.ok) return '';
-      const text = await response.text();
-      let json: { ok?: boolean; transcript?: string };
-      try {
-        json = JSON.parse(text) as typeof json;
-      } catch {
-        return '';
-      }
-      return json.ok && typeof json.transcript === 'string' ? json.transcript.trim() : '';
-    } catch {
-      return '';
-    }
-  };
-
   const handleSendVoiceNote = async (dataUrl: string, durationSec: number) => {
     if (!dataUrl || !conversation) return;
     if (!emailVerified) {
@@ -153,19 +138,30 @@ export function AcceptedJobChatPanel({
       return;
     }
     setError('');
+    setVoiceTranscriptionState({ status: 'transcribing' });
     setSending(true);
     try {
-      const transcript = await requestVoiceTranscript(dataUrl);
+      const txResult = await transcribeVoiceNoteAudio(dataUrl, durationSec);
       await sendInboxVoiceMessage({
         conversation,
         senderId: currentUserId,
         senderName: currentUserName || 'Kaam Member',
         voiceDataUrl: dataUrl,
         voiceDurationSec: durationSec,
-        voiceTranscript: transcript || undefined,
+        voiceTranscript: txResult.ok && txResult.transcript ? txResult.transcript : undefined,
       });
+      if (txResult.ok) {
+        setVoiceTranscriptionState({ status: 'done' });
+      } else {
+        setVoiceTranscriptionState({
+          status: 'error',
+          error: txResult.errorMessage || 'Could not transcribe voice note automatically.',
+        });
+      }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Voice note could not be sent.');
+      const msg = err instanceof Error ? err.message : 'Voice note could not be sent.';
+      setError(msg);
+      setVoiceTranscriptionState({ status: 'error', error: msg });
     } finally {
       setSending(false);
     }
@@ -174,28 +170,17 @@ export function AcceptedJobChatPanel({
   const handleTranscribeVoiceMessage = async (msg: InboxMessage) => {
     if (!conversation || !msg.voiceDataUrl) return;
     setError('');
-    try {
-      const response = await fetch('/api/kaam-ai/transcribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ audioDataUrl: msg.voiceDataUrl }),
-      });
-      const json = (await response.json()) as {
-        ok?: boolean;
-        transcript?: string;
-        error?: string;
-      };
-      if (!response.ok || !json.ok || !json.transcript) {
-        throw new Error(json.error || 'Could not transcribe this audio clip right now.');
-      }
-      await updateInboxVoiceTranscript({
-        conversationId: conversation.id,
-        messageId: msg.id,
-        voiceTranscript: json.transcript,
-      });
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Voice note transcription failed.');
+    const txResult = await transcribeVoiceNoteAudio(msg.voiceDataUrl, msg.voiceDurationSec);
+    if (!txResult.ok || !txResult.transcript) {
+      const errMsg = txResult.errorMessage || 'Could not transcribe this audio clip right now.';
+      setError(errMsg);
+      throw new Error(errMsg);
     }
+    await updateInboxVoiceTranscript({
+      conversationId: conversation.id,
+      messageId: msg.id,
+      voiceTranscript: txResult.transcript,
+    });
   };
 
   const handleSendPhoto = async (params: {
@@ -416,6 +401,7 @@ export function AcceptedJobChatPanel({
                 compact
                 disabled={!emailVerified || !conversation}
                 sending={sending}
+                voiceTranscriptionState={voiceTranscriptionState}
                 onSelectQuickPrompt={(txt) => setDraft(txt)}
                 onSendQuickReply={handleSendQuickReply}
                 onSendVoiceNote={handleSendVoiceNote}

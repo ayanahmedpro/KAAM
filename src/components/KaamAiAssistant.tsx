@@ -46,6 +46,7 @@ import {
   type SafetyHazardAlert,
 } from '../utils/kaamAi';
 import { formatCurrencyRs, sanitizeText } from '../utils/kaamLogic';
+import { parseApiJsonResponse } from '../utils/apiClient';
 
 interface GeminiPart {
   text?: string;
@@ -192,24 +193,19 @@ async function executeKaamAiFetch(params: {
   try {
     const contentType = res.headers.get('content-type') || '';
     if (!contentType.includes('text/event-stream') || !res.body) {
-      const text = await res.text();
-      let json: KaamAiChatApiResponse;
-      try {
-        json = JSON.parse(text) as KaamAiChatApiResponse;
-      } catch {
-        throw new Error(
-          text.trim().startsWith('<')
-            ? 'Kaam AI upstream service is starting up. Please tap Retry.'
-            : text.slice(0, 180) || 'Kaam AI service response error.'
-        );
-      }
-      if (!res.ok || !json.ok) {
-        const msg = json.error || 'Kaam AI could not process your request right now.';
-        const err = new Error(msg) as Error & { status?: number };
-        err.status = res.status;
+      const parsed = await parseApiJsonResponse<KaamAiChatApiResponse & Record<string, unknown>>(
+        res,
+        'Kaam AI'
+      );
+      if (!parsed.ok || !parsed.data) {
+        const err = new Error(
+          parsed.errorMessage || 'Kaam AI could not process your request right now.'
+        ) as Error & { status?: number; errorCode?: string };
+        err.status = parsed.status;
+        err.errorCode = parsed.errorCode;
         throw err;
       }
-      return json;
+      return parsed.data;
     }
 
     const reader = res.body.getReader();
@@ -531,7 +527,7 @@ export function KaamAiAssistant({
             : { city, area },
         }),
       });
-      const json = (await resp.json()) as {
+      const parsed = await parseApiJsonResponse<{
         ok?: boolean;
         error?: string;
         suggestions?: Array<{
@@ -540,11 +536,14 @@ export function KaamAiAssistant({
           reason?: string;
           matchConfidence?: string;
         }>;
-      };
+      }>(resp, 'Kaam AI Job Matcher');
 
-      if (!resp.ok || !json.ok) {
-        throw new Error(json.error || 'Unable to generate history-matched suggestions right now.');
+      if (!parsed.ok || !parsed.data) {
+        throw new Error(
+          parsed.errorMessage || 'Unable to generate history-matched suggestions right now.'
+        );
       }
+      const json = parsed.data;
 
       const curated = selectSuggestedForYouJobs(
         openJobsForSuggestions,
@@ -1059,22 +1058,23 @@ export function KaamAiAssistant({
           summary: typeof call.args.summary === 'string' ? call.args.summary : '',
         }),
       });
-      const data = (await resp.json()) as {
+      const parsedNotify = await parseApiJsonResponse<{
         ok?: boolean;
         notifiedCount?: number;
         fcmSuccessCount?: number;
         deliveryMode?: string;
         error?: string;
-      };
+      }>(resp, 'Kaam AI Worker Notify');
 
-      if (!resp.ok || !data.ok) {
+      if (!parsedNotify.ok || !parsedNotify.data) {
         return {
           ok: false,
           jobId: rawJobId,
           notifiedCount: 0,
-          error: data.error || 'Worker notification dispatch failed.',
+          error: parsedNotify.errorMessage || 'Worker notification dispatch failed.',
         };
       }
+      const data = parsedNotify.data;
 
       const count = typeof data.notifiedCount === 'number' ? data.notifiedCount : validIds.length;
       latestActionLog.push(
