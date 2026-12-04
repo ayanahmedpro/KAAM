@@ -1,16 +1,11 @@
-import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
-import { getApp, getApps, initializeApp, type App } from 'firebase-admin/app';
-import { getAuth as getAdminAuth, type DecodedIdToken } from 'firebase-admin/auth';
-import {
-  FieldValue,
-  getFirestore as getAdminFirestore,
-  type Firestore,
-} from 'firebase-admin/firestore';
-import { getMessaging as getAdminMessaging, type Messaging } from 'firebase-admin/messaging';
+import type { App } from 'firebase-admin/app';
+import type { Auth, DecodedIdToken } from 'firebase-admin/auth';
+import type { FieldValue, Firestore } from 'firebase-admin/firestore';
+import type { Messaging } from 'firebase-admin/messaging';
 import {
   GoogleGenAI,
   ThinkingLevel,
@@ -87,17 +82,55 @@ function loadFirebaseAppletConfig(): FirebaseAppletConfig {
 }
 
 const firebaseConfig = loadFirebaseAppletConfig();
-const adminApp: App = getApps().length
-  ? getApp()
-  : initializeApp({ projectId: firebaseConfig.projectId });
 
-const adminDb: Firestore =
-  firebaseConfig.firestoreDatabaseId && firebaseConfig.firestoreDatabaseId !== '(default)'
-    ? getAdminFirestore(adminApp, firebaseConfig.firestoreDatabaseId)
-    : getAdminFirestore(adminApp);
+interface FirebaseAdminServices {
+  adminApp: App;
+  adminDb: Firestore;
+  adminAuth: Auth;
+  adminMessaging: Messaging;
+  FieldValue: typeof FieldValue;
+}
 
-const adminAuth = getAdminAuth(adminApp);
-const adminMessaging: Messaging = getAdminMessaging(adminApp);
+let firebaseAdminPromise: Promise<FirebaseAdminServices> | null = null;
+
+async function getFirebaseAdminServices(): Promise<FirebaseAdminServices> {
+  if (!firebaseAdminPromise) {
+    firebaseAdminPromise = (async () => {
+      const [
+        { getApp, getApps, initializeApp },
+        { getAuth },
+        { FieldValue: FieldValueCls, getFirestore },
+        { getMessaging },
+      ] = await Promise.all([
+        import('firebase-admin/app'),
+        import('firebase-admin/auth'),
+        import('firebase-admin/firestore'),
+        import('firebase-admin/messaging'),
+      ]);
+
+      const appInstance: App = getApps().length
+        ? getApp()
+        : initializeApp({ projectId: firebaseConfig.projectId });
+
+      const dbInstance: Firestore =
+        firebaseConfig.firestoreDatabaseId && firebaseConfig.firestoreDatabaseId !== '(default)'
+          ? getFirestore(appInstance, firebaseConfig.firestoreDatabaseId)
+          : getFirestore(appInstance);
+
+      return {
+        adminApp: appInstance,
+        adminDb: dbInstance,
+        adminAuth: getAuth(appInstance),
+        adminMessaging: getMessaging(appInstance),
+        FieldValue: FieldValueCls,
+      };
+    })().catch((err) => {
+      firebaseAdminPromise = null;
+      throw err;
+    });
+  }
+  return firebaseAdminPromise;
+}
 
 const SAFE_ID_REGEX = /^[A-Za-z0-9_-]{3,128}$/;
 
@@ -142,6 +175,7 @@ async function requireFirebaseAuth(
     return;
   }
   try {
+    const { adminAuth } = await getFirebaseAdminServices();
     const decoded = await adminAuth.verifyIdToken(token);
     req.authUser = decoded;
     next();
@@ -205,6 +239,7 @@ async function resolveVerifiedNotificationSpec(params: {
   previewText: string;
 }): Promise<NotificationPayloadSpec | null> {
   const { callerUid, eventType, jobId, conversationId, previewText } = params;
+  const { adminDb } = await getFirebaseAdminServices();
 
   if (eventType === 'inbox_message') {
     if (!isValidDocId(conversationId)) return null;
@@ -865,6 +900,35 @@ export function getRequestOrigin(req: Request): string {
 
 export function mountKaamApiRoutes(app: Express): void {
   app.disable('x-powered-by');
+  app.use((req, res, next) => {
+    const rawReq = req as Request & { _body?: boolean; body?: unknown };
+    if (rawReq.body !== undefined && rawReq._body !== true) {
+      if (typeof rawReq.body === 'string' || Buffer.isBuffer(rawReq.body)) {
+        const text = Buffer.isBuffer(rawReq.body)
+          ? rawReq.body.toString('utf8').trim()
+          : rawReq.body.trim();
+        if (!text) {
+          rawReq.body = {};
+          rawReq._body = true;
+        } else {
+          try {
+            rawReq.body = JSON.parse(text);
+            rawReq._body = true;
+          } catch {
+            res.status(400).json({
+              ok: false,
+              errorCode: 'INVALID_JSON_BODY',
+              error: 'Invalid JSON request payload.',
+            });
+            return;
+          }
+        }
+      } else {
+        rawReq._body = true;
+      }
+    }
+    next();
+  });
   app.use('/api/kaam-ai/verify-work', express.json({ limit: '2mb' }));
   app.use('/api/kaam-ai/transcribe', express.json({ limit: '2mb' }));
   app.use(express.json({ limit: '256kb' }));
@@ -890,6 +954,7 @@ export function mountKaamApiRoutes(app: Express): void {
     requireFirebaseAuth,
     async (_req: AuthedRequest, res: Response) => {
       try {
+        const { adminDb } = await getFirebaseAdminServices();
         await adminDb.collection('workers').limit(1).get();
         res.json({ ok: true, adminSdkReady: true, iamPending: false });
       } catch (err) {
@@ -938,6 +1003,7 @@ export function mountKaamApiRoutes(app: Express): void {
       const previewText = cleanText(rawBody.previewText, 180);
 
       try {
+        const { adminDb, adminMessaging, FieldValue } = await getFirebaseAdminServices();
         const spec = await resolveVerifiedNotificationSpec({
           callerUid: authUser.uid,
           eventType,
@@ -1494,15 +1560,17 @@ export function mountKaamApiRoutes(app: Express): void {
         }
 
         if (res.headersSent) {
-          res.write(
-            `data: ${JSON.stringify({
-              type: 'error',
-              ok: false,
-              errorCode: parsedErr.isAuthError ? 'INVALID_API_KEY' : 'UPSTREAM_GEMINI_ERROR',
-              error: parsedErr.message,
-            })}\n\n`
-          );
-          res.end();
+          if (!res.writableEnded) {
+            res.write(
+              `data: ${JSON.stringify({
+                type: 'error',
+                ok: false,
+                errorCode: parsedErr.isAuthError ? 'INVALID_API_KEY' : 'UPSTREAM_GEMINI_ERROR',
+                error: parsedErr.message,
+              })}\n\n`
+            );
+            res.end();
+          }
           return;
         }
 
@@ -1794,6 +1862,7 @@ export function mountKaamApiRoutes(app: Express): void {
       }
 
       try {
+        const { adminDb, adminMessaging, FieldValue } = await getFirebaseAdminServices();
         const jobSnap = await adminDb.collection('jobs').doc(jobId).get();
         if (!jobSnap.exists) {
           res.status(404).json({ ok: false, error: 'Posted job not found.' });
